@@ -1,0 +1,22 @@
+name: Deploy to Apps Script
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    env:
+      CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+      SCRIPT_ID: ${{ secrets.SCRIPT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when secrets are missing
+        if: env.CLASPRC_JSON == '' || env.SCRIPT_ID == ''
+        run: echo "CLASPRC_JSON / SCRIPT_ID not set – skipping deploy"
+      - name: Push with clasp
+        if: env.CLASPRC_JSON != '' && env.SCRIPT_ID != ''
+        run: |
+          echo "$CLASPRC_JSON" > ~/.clasprc.json
+          echo "{\"scriptId\":\"$SCRIPT_ID\",\"rootDir\":\"apps-script\"}" > .clasp.json
+          npx -y @google/clasp@2.4.2 push -f

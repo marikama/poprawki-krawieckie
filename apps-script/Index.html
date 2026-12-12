@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Program Poprawki Krawieckie</title>
+<meta name="claude:search" content="Aplikacja do obsługi zleceń poprawek krawieckich w dwóch punktach: przyjęcie zlecenia z numeracją i cennikiem, realizacja, wydania z płatnością, kalendarz, lista, raporty, kopie zapasowe i dane podstawowe. Jasny, zwarty układ z zielonymi zakładkami, dopasowany do telefonu, z wydrukiem potwierdzenia dla klienta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#1d2320;--muted:#5f6964;--line:#d9ded9;--accent:#1f7a4d;--accent-ink:#fff;--accent-soft:#e3f1e9;
+--warn:#8a4f00;--warn-soft:#fdf1df;--err:#b3261e;--err-soft:#fbe7e5;--chip:#eceeea;--field:#fafbf9;--yellow:#f6d65a;--blue:#cfe6fb;--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 12px calc(24px + env(safe-area-inset-bottom));overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:12px 0 8px;flex-wrap:wrap}
+h1{font-size:17px;margin:0;font-weight:700;flex:1 1 auto;letter-spacing:-.01em}
+.pill{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap;border:0;min-height:32px;cursor:pointer}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}.pill.bad{background:var(--err-soft);color:var(--err)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+nav.tabs button{flex:none;border:1.5px solid var(--line);background:#eef0ec;color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:8px 12px;border-radius:10px;min-height:44px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+nav.tabs button .n{opacity:.7;margin-right:4px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7cc4a0;outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.grid>.card{margin:0}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px;font-weight:600}
+h3{font-size:16px;margin:0 0 8px}
+.row{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-bottom:10px}
+@media(min-width:640px){.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.r2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){.rc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+label.f,.lab{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:9px 11px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input.bad,select.bad{border-color:var(--err);background:var(--err-soft)}
+input[readonly]{background:var(--chip);font-weight:700}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px;min-height:46px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;color:var(--muted);padding:0 6px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.seg label:has(input:focus-visible){outline:3px solid #7cc4a0}
+.numwrap{display:flex;gap:6px;align-items:stretch}
+.numwrap input{flex:0 0 5.2em;text-align:center;font-weight:700}
+.numwrap output{flex:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--chip);font-weight:700;font-variant-numeric:tabular-nums;font-size:16px;letter-spacing:.02em;padding:0 6px;white-space:nowrap}
+.msg{font-size:13px;color:var(--err);margin-top:4px;font-weight:600}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.dan{border-color:#e3a6a1;color:var(--err)}
+.btn.sm{min-height:38px;font-size:14px;padding:6px 10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.mode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.mode .seg{min-width:240px;flex:0 1 300px}
+hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}
+.total{font-size:20px!important;text-align:right;color:var(--accent)!important}
+.saveblock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.saveblock>div{border-radius:12px;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:6px;text-align:center}
+.saveblock small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.saveblock b{font-size:17px;font-variant-numeric:tabular-nums;word-break:break-word}
+.saveblock .pay{background:var(--accent-soft)}.saveblock .pay b{color:var(--accent);font-size:20px}
+.saveblock button{min-height:64px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:700;line-height:1.15;cursor:pointer}
+.saveblock button[disabled]{background:#9aa49f;cursor:not-allowed}
+.nadp{font-size:13px;color:var(--warn);font-weight:600;text-align:right;margin-top:3px}
+.preview{text-align:center;font-size:14px;line-height:1.5;background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.preview div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preview .l1{font-weight:700;font-size:15px}.preview .l3 b{color:var(--accent)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-bottom:10px}
+.sum div{background:var(--chip);border-radius:10px;padding:8px 4px}
+.sum small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.sum b{font-size:18px;font-variant-numeric:tabular-nums}
+.sum .ok b{color:var(--accent)}.sum .due b{color:var(--err)}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+ul.list li:first-child{border-top:0}
+ul.list .nr{font-weight:700;font-variant-numeric:tabular-nums}
+ul.list .d{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ul.list .k{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.ico{border:0;background:var(--chip);border-radius:8px;min-width:40px;min-height:40px;cursor:pointer;font:inherit;font-size:13px}
+.tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--err-soft);color:var(--err);margin-left:4px;white-space:nowrap}
+.tag.ok{background:var(--accent-soft);color:var(--accent)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.bar>input,.bar>select{flex:1 1 200px;width:auto}
+.vstack{display:grid;gap:8px;max-width:360px;margin-bottom:10px}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.st button{flex:1 1 auto;min-height:44px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink)}
+.st button[data-s=todo][aria-pressed=true]{background:var(--yellow);border-color:#d9b52a}
+.st button[data-s=done][aria-pressed=true]{background:#8fd1ab;border-color:var(--accent)}
+.st button[data-s=out][aria-pressed=true]{background:var(--blue);border-color:#8bbbe6}
+.ord{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.ord .t{font-weight:700}.ord .s{color:var(--muted);grid-column:1}
+.ord .odb{grid-row:1/3;grid-column:2}
+.ord .kw{grid-row:1/3;grid-column:3;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+.ord .stt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.odb{font-size:13px;padding:4px 8px;border-radius:8px;background:var(--chip);text-align:center;white-space:nowrap}
+.odb small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase}
+.o-late{background:#f6c9c4}.o-today{background:#fbe7a8}.o-out{background:var(--blue)}
+/* Sekcja 2 i 3: karta zlecenia */
+.job{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.job:first-child{border-top:0}
+.job .r{font-size:15px}.job .r span+span:before{content:" • ";color:var(--muted)}
+.job .nr{font-size:1.5em;font-weight:700;line-height:1.1}
+.job .rz{font-size:.67em;text-transform:uppercase;letter-spacing:.02em}
+.job .pay{font-weight:700;color:var(--accent)}
+.job .uw{color:var(--muted);font-size:14px}
+.job .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.job .acts .btn{min-height:46px;font-size:14px;padding:6px 8px;line-height:1.15}
+.job .acts .gr{background:var(--accent-soft);border-color:#9fd0b5}
+.job .acts input{min-height:46px;font-size:14px;padding:6px}
+.job .acts label{display:flex;flex-direction:column;justify-content:center;border-radius:10px;padding:2px 6px;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase}
+.job .acts label input{background:transparent;border:0;padding:0;min-height:28px;font-size:14px;font-weight:600}
+@media(min-width:900px){.job{grid-template-columns:minmax(0,1fr) auto}.job .acts{grid-template-columns:150px 150px 150px;grid-row:1/4;grid-column:2;align-self:center}}
+.paybox{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--err-soft);border-radius:10px;padding:6px}
+.paybox select{flex:1 1 140px;width:auto;min-height:40px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);font-size:14px}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.grp td{background:var(--accent-soft);font-weight:700;color:var(--accent)}
+tr.day td{background:var(--chip);font-weight:700}
+tfoot td{font-weight:700;background:var(--accent-soft)}
+td input{min-height:38px;font-size:15px;padding:6px 8px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cal th,.cal td{text-align:center;padding:5px 3px;min-width:58px;font-size:13px}
+.cal th:first-child,.cal td:first-child{text-align:left;position:sticky;left:0;background:var(--card);min-width:96px;z-index:1}
+.cal td input{text-align:center;min-width:48px;padding:4px}
+.cal .we{background:#f4f5f2}
+@media(min-width:1100px){.cal th,.cal td{min-width:0}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi div{background:var(--chip);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:28px}
+.kpi small{color:var(--muted)}
+.grp3{display:grid;gap:12px}
+.todo{border:1.5px dashed var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:14px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.sub button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;font:inherit;font-size:14px;padding:6px 12px;min-height:40px;cursor:pointer}
+.sub button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 32px);z-index:80}
+.toast.show{opacity:1}
+.dlg{position:fixed;inset:0;z-index:70;background:rgba(10,14,12,.45);display:grid;place-items:center;padding:12px}
+.dlg .box{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.dlg .fields{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.dlg .fields input{min-height:40px;font-size:15px}
+#printArea{display:none}
+.rcpt{font:13px/1.35 Arial,sans-serif;color:#000;width:72mm;padding:4mm;border:1px dashed #999;margin:0 auto 8px;background:#fff}
+.rcpt h4{margin:0 0 4px;font-size:14px;text-align:center}
+.rcpt .big{font-size:18px;font-weight:700;text-align:center;margin:4px 0}
+.rcpt table td{border:0;padding:1px 0;font-size:12px}.rcpt table td+td{text-align:right;font-weight:600}
+.rcpt .tot{border-top:1px solid #000;font-size:15px;font-weight:700}
+.rcpt .cp{text-align:center;font-size:10px;margin-top:4px;color:#444}
+@media print{body>*{display:none!important}#printArea{display:block!important}.rcpt{border:0;page-break-after:always}}
+[hidden]{display:none!important}
+body.skr .sk-hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Program Poprawki Krawieckie Poprawki</h1>
+  <button id="conn" class="pill" type="button" title="Odśwież dane">łączenie…</button>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sekcje" id="tabs"></nav>
+
+<!-- ============ 1. PRZYJĘCIE ZLECENIA ============ -->
+<section id="s1" role="tabpanel" hidden>
+<div class="grid">
+<form id="form" class="card" novalidate autocomplete="off">
+  <div class="mode">
+    <h2 style="margin:0">Przyjęcie zlecenia</h2>
+    <div class="seg" role="radiogroup" aria-label="Rodzaj zlecenia">
+      <label><input type="radio" name="tryb" value="PEŁNE" checked>PEŁNE</label>
+      <label><input type="radio" name="tryb" value="SKRÓCONE">SKRÓCONE</label>
+    </div>
+  </div>
+  <div class="row r3">
+    <div><label class="f" for="dataPrzyjecia">Data przyjęcia</label><input id="dataPrzyjecia" type="date" required></div>
+    <div><span class="lab" id="punktL">Punkt</span>
+      <div class="seg" role="radiogroup" aria-labelledby="punktL">
+        <label><input type="radio" name="punkt" value="SADYBA" checked>SADYBA</label>
+        <label><input type="radio" name="punkt" value="SKOROSZE">SKOROSZE</label>
+      </div></div>
+    <div><label class="f" for="numerek">Numer zlecenia</label>
+      <div class="numwrap"><input id="numerek" type="text" inputmode="numeric" maxlength="4" placeholder="nr" aria-describedby="numerMsg numerPelny" enterkeyhint="next">
+      <output id="numerPelny" aria-live="polite"></output></div>
+      <div class="msg" id="numerMsg" role="alert"></div></div>
+  </div>
+  <div class="row r3">
+    <div><label class="f" for="dataOdbioru">Data odbioru</label><input id="dataOdbioru" type="date"></div>
+    <div class="sk-hide"><label class="f" for="telefon">Telefon</label><input id="telefon" type="tel" inputmode="tel" placeholder="np. 600 100 200"></div>
+    <div class="sk-hide" style="display:flex;flex-direction:column;justify-content:flex-end"><button type="button" class="btn" id="drukuj">Drukuj</button></div>
+  </div>
+  <div class="row r3">
+    <div class="sk-hide"><label class="f" for="rzecz">Rzecz</label><select id="rzecz"></select></div>
+    <div class="sk-hide"><label class="f" for="usluga">Usługa</label><select id="usluga"></select></div>
+    <div><label class="f" for="wykonawca">Krawcowa</label><select id="wykonawca"></select></div>
+  </div>
+  <hr>
+  <div class="row rc">
+    <div><label class="f" for="koszt">Koszt</label><input id="koszt" type="text" inputmode="decimal" placeholder="0"></div>
+    <div><label class="f" for="ilosc">Ilość</label><input id="ilosc" type="text" inputmode="numeric" value="1"></div>
+    <div class="sk-hide"><label class="f" for="korekta">Korekta</label><select id="korekta"><option>NORMALNA</option><option>EXPRES</option><option>RABAT</option></select></div>
+    <div class="sk-hide" id="rabatWrap" hidden><label class="f" for="rabat">Kwota rabatu</label><input id="rabat" type="text" inputmode="decimal" placeholder="0"></div>
+    <div class="sk-hide"><label class="f" for="korektaReczna">Korekta ręczna</label><input id="korektaReczna" type="text" inputmode="text" placeholder="np. -5,5"></div>
+    <div class="sk-hide"><label class="f" for="zaliczka">Zaliczka</label><input id="zaliczka" type="text" inputmode="decimal" placeholder="0"></div>
+    <div><label class="f" for="doZaplaty">Do zapłaty</label><input id="doZaplaty" class="total" type="text" readonly tabindex="-1"><div class="nadp" id="nadplata" aria-live="polite"></div></div>
+  </div>
+  <div class="row r3 sk-hide">
+    <div><label class="f" for="formaOplaty">Forma opłaty</label><select id="formaOplaty"></select></div>
+    <div><label class="f" for="klient">Klient</label><input id="klient" type="text" placeholder="imię i nazwisko" autocomplete="off"></div>
+    <div><label class="f" for="uwaga">Uwagi</label><input id="uwaga" type="text" placeholder="opcjonalnie"></div>
+  </div>
+  <div class="msg" id="formMsg" role="alert"></div>
+  <div class="saveblock">
+    <div><small>Numer</small><b id="sbNr">—</b></div>
+    <div class="pay"><small>Do zapłaty</small><b id="sbPay">0</b></div>
+    <button type="submit" id="save">Zapisz<br>zlecenie</button>
+  </div>
+  <div class="preview" id="preview" aria-label="Podgląd zlecenia"></div>
+</form>
+<div class="card">
+  <h2>Przyjęte dziś</h2>
+  <div class="sum" id="todaySum"></div>
+  <ul class="list" id="todayList"></ul>
+</div>
+</div>
+</section>
+
+<!-- ============ 2. REALIZACJA ============ -->
+<section id="s2" role="tabpanel" hidden><div class="card">
+  <div class="bar"><select id="f2" class="kfilter" aria-label="Krawcowa"></select></div>
+  <div id="r2"></div>
+</div></section>
+
+<!-- ============ 3. WYDANIA ============ -->
+<section id="s3" role="tabpanel" hidden><div class="card">
+  <div class="bar">
+    <input id="q3" type="search" placeholder="Szukaj: numer, rzecz, usługa, telefon" aria-label="Szukaj">
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);flex:0 0 auto;min-height:44px"><input id="h3" type="checkbox" style="width:22px;min-height:22px;accent-color:var(--accent)"> pokaż też wydane</label>
+  </div>
+  <div id="r3"></div>
+</div></section>
+
+<!-- ============ 4. KALENDARZ ============ -->
+<section id="s4" role="tabpanel" hidden><div class="card">
+  <div class="bar"><input id="m4" type="month" aria-label="Miesiąc" style="flex:0 1 220px"></div>
+  <div class="scroll" id="r4"></div>
+</div></section>
+
+<!-- ============ 5. LISTA ============ -->
+<section id="s5" role="tabpanel" hidden><div class="card">
+  <div class="bar">
+    <select id="f5" class="kfilter" aria-label="Krawcowa"></select>
+    <input id="q5" type="search" placeholder="Szukaj: numer, rzecz, usługa, telefon" aria-label="Szukaj">
+  </div>
+  <div class="st" role="group" aria-label="Status">
+    <button type="button" data-s="todo" aria-pressed="true">Do zrobienia</button>
+    <button type="button" data-s="done" aria-pressed="true">Zrealizowane</button>
+    <button type="button" data-s="out" aria-pressed="true">Wydane</button>
+  </div>
+  <div id="r5"></div>
+</div></section>
+
+<!-- ============ 6. CENNIK ============ -->
+<section id="s6" role="tabpanel" hidden><div class="card">
+  <h2>Cennik (tylko do odczytu – edycja w 10.2 Usługi)</h2>
+  <table><thead><tr><th>Usługa</th><th class="n">Cena</th></tr></thead><tbody id="r6"></tbody></table>
+</div></section>
+
+<!-- ============ 7. RAPORTY ============ -->
+<section id="s7" role="tabpanel" hidden><div class="card">
+  <div class="sub" id="sub7" role="group" aria-label="Raport">
+    <button type="button" data-r="d" aria-pressed="true">Raport dzienny</button>
+    <button type="button" data-r="m" aria-pressed="false">Raport miesięczny</button>
+    <button type="button" data-r="z" aria-pressed="false">Raport miesięczny Zrobione</button>
+    <button type="button" data-r="y" aria-pressed="false">Raport roczny</button>
+  </div>
+  <div class="vstack">
+    <div id="w7d"><label class="f" for="d7">Dzień</label><input id="d7" type="date"></div>
+    <div id="w7m" hidden><label class="f" for="m7">Miesiąc</label><input id="m7" type="month"></div>
+    <div><label class="f" for="f7">Krawcowa</label><select id="f7" class="kfilter"></select></div>
+  </div>
+  <div id="r7"></div>
+</div></section>
+
+<!-- ============ 8. PULPIT ============ -->
+<section id="s8" role="tabpanel" hidden><div class="card">
+  <div class="kpi" id="r8"></div>
+  <p class="hint" style="margin-top:12px">Zawartość pulpitu do potwierdzenia (16.K). Na razie: liczby zleceń według statusu.</p>
+</div></section>
+
+<!-- ============ 9. ADMIN ============ -->
+<section id="s9" role="tabpanel" hidden>
+<div class="card">
+  <h3>9.1 Kopia zapasowa</h3>
+  <p class="hint">Przywrócenie nadpisuje wszystkie bieżące dane zawartością kopii.</p>
+  <div class="bar"><button class="btn pri" type="button" id="bk">Utwórz kopię zapasową</button></div>
+  <table><thead><tr><th>Utworzono</th><th class="n">Zleceń</th><th></th></tr></thead><tbody id="r9k"></tbody></table>
+</div>
+<div class="card">
+  <h3>9.2.1 Edycja zleceń</h3>
+  <div class="bar"><input id="q9" type="search" placeholder="Szukaj: numer, rzecz, usługa, telefon" aria-label="Szukaj zlecenia"></div>
+  <div id="r9"></div>
+</div>
+</section>
+
+<!-- ============ 10. DANE PODSTAWOWE ============ -->
+<section id="s10" role="tabpanel" hidden>
+<div class="card">
+  <div class="sub" id="sub10" role="group" aria-label="Dane podstawowe">
+    <button type="button" data-d="rzeczy" aria-pressed="true">10.1 Rzeczy</button>
+    <button type="button" data-d="uslugi" aria-pressed="false">10.2 Usługi</button>
+    <button type="button" data-d="formy" aria-pressed="false">10.3 Formy opłaty</button>
+    <button type="button" data-d="pracownicy" aria-pressed="false">10.4 Pracownicy</button>
+    <button type="button" data-d="kalendarz" aria-pressed="false">10.5 Kalendarz</button>
+  </div>
+  <div id="r10"></div>
+</div>
+</section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="acts" id="dlgA"></div></div></div>
+<div id="printArea"></div>
+
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+
+const SEKCJE = [['s1','1','Przyjęcie zlecenia'],['s2','2','Realizacja'],['s3','3','Wydania'],['s4','4','Kalendarz'],['s5','5','Lista'],
+  ['s6','6','Cennik'],['s7','7','Raporty'],['s8','8','Pulpit'],['s9','9','ADMIN'],['s10','10','DANE PODSTAWOWE']];
+const POLA = ['id','dataPrzyjecia','punkt','numerek','numer','rzecz','usluga','ilosc','wykonawca','koszt','korekta','rabat','korektaReczna',
+  'formaOplaty','telefon','dataOdbioru','dataWykonania','dataWydania','dataOplaty','dataOplatyZNieoplaconej','uwaga','wykonane','wydane','zlecenie','klient','zaliczka'];
+
+const CENNIK = {
+ 'SPODNIE':'Skracanie proste wąskie|65;Skracanie proste szerokie|75;Skrócenie z mankietem|75;Skrócenie z mankietem szerokie|85;Skrócenie ręczne podszycie|75;Skrócenie ręczne podszycie szerokie|85;Pas poszerzanie/zwężenie|85;Pas dżinsy|95;Zwężenie nogawek|72;Zwężenie z naruszeniem dołu|85;Zwężenie z naruszeniem dołu II|95;Wymiana suwaka|65;Wymiana suwaka + suwak|75;Wymiana suwaka dżins|80;Wymiana suwaka dżins + suwak|90;Cerowanie dżinsy (1 cera)|49;Cerowanie dżinsy (1 cera) II|59;Cerowanie dżinsy (1 cera) + suwak|59;Cerowanie dżinsy (1 cera) II + suwak|69',
+ 'SPÓDNICA':'Skracanie wąska|79;Skrócenie szeroka|95;Skrócenie szeroka II|220;Regulacja w biodrach i pasie|90;Regulacja bez naruszania paska|70;Naprawa rozporka|50;Naprawa rozporka II|59',
+ 'MARYNARKA / ŻAKIET':'Rękawy skracanie/wydłużenie z rozporkiem|120;Rękaw skrócenie/wydłużenie bez rozporków|99;Zwężenie rękaw|80;Skracanie dołu|120;Skrócenie dołu z jednym rozporkiem|135;Skrócenie dołu z dwoma rozporkami|150;Zwężanie szew centralny|85;Zwężenie szew centralny z pęknięciem|110;Zwężenie szew boczny|110;Skrócenie pleców od góry|250;Podkrojenie pachy z wyszyciem rękawów|220',
+ 'KOSZULĘ':'Skracanie rękawów|85;Zwężenie szew boczny|80;Zwężenie zaszewki|60;Skracanie dołu|75;Zwężanie rękawów koszuli|65;T-shirt skrócenie rękawów|65;T-shirt skracanie dołu|69',
+ 'SUKIENKA':'Skracanie|85;Skracanie szeroka|110;Skracanie szeroka II|260;Zwężenie boków|80;Zwężenie boków II|100;Przekrojenie pachy|120;Skracanie ramiączek|50;Skracanie ramiączek II|65;Skrócenie ramiączek szerokich|70;Wykrojenie dekoltu|140;Dopasowywanie zaszewkami|65;Wszycie suwaka|65;Wszycie suwaka II|80;Wszycie suwaka + suwak|80;Wszycie suwaka II + suwak|95',
+ 'PŁASZCZ / KURTKA':'Skracanie za szlicem|160;Skracanie płaszcz prosty|110;Skracanie płaszcz prosty II|130;Skracanie rękawów|95;Skracanie rękawów II|120;Wszycie suwaka|110;Wszycie suwaka II|130;Wszycie suwaka + suwak|130;Wszycie suwaka II + suwak|150;Zwężanie boków w płaszczu – kurtce|85;Zwężanie boków w płaszczu – kurtce II|100;Zwężanie boków w płaszczu – kurtce + suwak|105;Zwężanie boków w płaszczu – kurtce II + suwak|120;Wszycie suwaka bluza|15;Przyszycie guzika|25;Przyszycie guzika skóra|35;Przeszycie 1M|40;Maszynka do suwaka|55;Skracanie zasłony/firany 1 szt. do 1,5 m|55'
+};
+function seedDane() {
+  const rzeczy = Object.keys(CENNIK).map((n, i) => ({ id: 'r' + (i + 1), nazwa: n }));
+  let k = 0; const uslugi = [];
+  rzeczy.forEach(r => CENNIK[r.nazwa].split(';').forEach(s => { const [nazwa, cena] = s.split('|'); uslugi.push({ id: 'u' + (++k), nazwa, rzecz: r.nazwa, cena }); }));
+  return { rzeczy, uslugi,
+    formy: ['GOTÓWKĄ', 'KARTĄ', 'BLIK', 'NIEOPŁACONE'].map((n, i) => ({ id: 'f' + (i + 1), nazwa: n })),
+    pracownicy: [['Joanna'], ['Irena'], ['SWIETŁANA'], ['Agnieszka'], ['Ludmiła'], ['Katarzyna', '2026-12-01']]
+      .map(([imie, zw], i) => ({ id: 'p' + (i + 1), imie, pracuje: !zw, dataZwolnienia: zw || '' })),
+    kalendarz: [] };
+}
+
+/* ---------- Pomocnicze ---------- */
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => ymd(new Date());
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { const s = String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.'); return s === '' || s === '-' || isNaN(+s) ? NaN : +s; };
+const n0 = v => { const x = num(v); return isNaN(x) ? 0 : x; };
+const r2 = x => Math.round(x * 100) / 100;
+const fmt = x => (+x || 0).toLocaleString('pl-PL', { maximumFractionDigits: 2 });
+const txt = x => String(r2(x)).replace('.', ',');
+const fold = s => String(s || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/Ł/g, 'L').trim();
+const dpl = iso => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : (iso || ''); };
+const newId = () => { const a = new Uint8Array(32); crypto.getRandomValues(a); return 'i_' + Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(l)}</option>`;
+let toastT;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 3400); }
+const errMsg = e => String(e && e.message || e);
+
+/* Okno dialogowe strony (alert/confirm są w ramce zablokowane) */
+let dlgPrev = null;
+function dialog(title, bodyHtml, buttons) {
+  return new Promise(res => {
+    dlgPrev = document.activeElement;
+    $('dlgT').textContent = title; $('dlgB').innerHTML = bodyHtml;
+    $('dlgA').innerHTML = buttons.map((b, i) => `<button type="button" class="btn ${b.cls || ''}" data-i="${i}">${esc(b.label)}</button>`).join('');
+    $('dlg').hidden = false;
+    const f = $('dlgB').querySelector('input,select,textarea') || $('dlgA').lastChild; f.focus();
+    const done = v => { $('dlg').hidden = true; $('dlgA').onclick = null; document.removeEventListener('keydown', key); if (dlgPrev) dlgPrev.focus(); res(v); };
+    const key = e => { if (e.key === 'Escape') done(null); };
+    document.addEventListener('keydown', key);
+    $('dlgA').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = buttons[+b.dataset.i].value; done(typeof r === 'function' ? r() : r); };
+  });
+}
+const confirmDlg = (title, text, ok, cls) => dialog(title, `<p>${esc(text)}</p>`, [{ label: 'Anuluj', value: false }, { label: ok, value: true, cls: cls || 'pri' }]);
+
+/* ---------- Logika zleceń (3.2, 3.3, 13, 14 + decyzje B i D) ---------- */
+const PREFIX = { SADYBA: 'SA', SKOROSZE: 'SK' };
+function numerPelny(punkt, data, numerek) {
+  const m = /^\d{4}-(\d\d)-\d\d$/.exec(data || ''), n = String(numerek || '').replace(/\D/g, '');
+  return m && n ? PREFIX[punkt] + '/' + m[1] + data.slice(2, 4) + '/' + n.padStart(4, '0') : '';
+}
+/** Wartość zlecenia wg wzoru 3.3 (SKRÓCONE: Koszt × Ilość), nie mniej niż 0 (decyzja D). */
+function wartosc(o) {
+  const base = n0(o.koszt) * n0(o.ilosc);
+  if (o.zlecenie === 'SKRÓCONE') return Math.max(0, r2(base));
+  const rabat = (o.korekta || 'NORMALNA') === 'RABAT' ? n0(o.rabat) : 0;
+  return Math.max(0, r2(base - rabat + n0(o.korektaReczna)));
+}
+const zaliczka = o => Math.max(0, n0(o.zaliczka));
+/** Do zapłaty = wartość − zaliczka, nie mniej niż 0; nadwyżka zaliczki = Nadpłata. */
+const doZaplaty = o => Math.max(0, r2(wartosc(o) - zaliczka(o)));
+const nadplata = o => Math.max(0, r2(zaliczka(o) - wartosc(o)));
+const oplacone = o => fold(o.formaOplaty) !== 'NIEOPLACONE';
+const status = o => o.wydane === 'tak' ? 'out' : o.wykonane === 'tak' ? 'done' : 'todo';
+/** Kwoty dla zbioru zleceń: Suma = Otrzymano + Pozostało. Nieopłacone: zaliczka liczy się jako otrzymana. */
+function kwoty(list) {
+  let suma = 0, otrz = 0;
+  list.forEach(o => { const w = wartosc(o); suma += w; otrz += oplacone(o) ? w : Math.min(zaliczka(o), w); });
+  return { suma: r2(suma), otrz: r2(otrz), poz: r2(suma - otrz) };
+}
+const sumHtml = k => `<div class="sum"><div><small>Suma do zapłaty</small><b>${fmt(k.suma)}</b></div><div class="ok"><small>Otrzymano</small><b>${fmt(k.otrz)}</b></div><div class="due"><small>Pozostało do zapłaty</small><b>${fmt(k.poz)}</b></div></div>`;
+/** Kolory pola ODBIÓR – wstępne (16.G): wydane niebieskie, po terminie czerwone, dziś żółte. */
+function odbClass(o) {
+  if (o.wydane === 'tak') return 'o-out';
+  if (!o.dataOdbioru) return '';
+  return o.dataOdbioru < today() ? 'o-late' : o.dataOdbioru === today() ? 'o-today' : '';
+}
+const searchHit = (o, q) => !q || [o.numer, o.rzecz, o.usluga, o.telefon, o.klient].some(v => fold(v).includes(q));
+const kwHit = (o, kw) => !kw || fold(o.wykonawca) === kw;
+const byNr = (a, b) => String(a.numer).localeCompare(String(b.numer), 'pl', { numeric: true });
+
+/* ---------- Warstwa danych: Arkusz Google (Apps Script) albo podgląd w przeglądarce ---------- */
+const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+const gas = (fn, ...a) => new Promise((res, rej) => { const r = google.script.run.withSuccessHandler(res).withFailureHandler(rej); r[fn](...a); });
+const demo = (() => {
+  const st = () => {
+    let dane = store.get('pk.dane', null); if (!dane) dane = seedDane(); if (!dane.kalendarz) dane.kalendarz = [];
+    let zl = store.get('pk.zlecenia', null); if (!zl) zl = sampleOrders();
+    return { dane, zlecenia: zl, kopie: store.get('pk.kopie', []).map(k => ({ createdAt: k.createdAt, count: k.count })) };
+  };
+  const put = s => { store.set('pk.dane', s.dane); store.set('pk.zlecenia', s.zlecenia); return Promise.resolve(st()); };
+  return {
+    init: () => put(st()),
+    saveOrder(o) { const s = st(); if (s.zlecenia.some(x => x.numer === o.numer)) return Promise.reject(new Error('TAKI NUMER JUŻ ISTNIEJE')); s.zlecenia.push(o); return put(s); },
+    updateOrder(id, p) {
+      const s = st(), o = s.zlecenia.find(x => x.id === id); if (!o) return Promise.reject(new Error('Nie znaleziono zlecenia'));
+      if (p.numer && p.numer !== o.numer && s.zlecenia.some(x => x.numer === p.numer)) return Promise.reject(new Error('TAKI NUMER JUŻ ISTNIEJE'));
+      Object.assign(o, p); return put(s);
+    },
+    deleteOrder(id) { const s = st(); s.zlecenia = s.zlecenia.filter(x => x.id !== id); return put(s); },
+    saveDane(kol, lista) { const s = st(); s.dane[kol] = lista; return put(s); },
+    backup() {
+      const s = st(), k = store.get('pk.kopie', []);
+      k.unshift({ count: s.zlecenia.length, createdAt: new Date().toISOString(), formy: s.dane.formy, kalendarz: { entries: s.dane.kalendarz },
+        orders: s.zlecenia, pracownicy: s.dane.pracownicy, rzeczy: s.dane.rzeczy, uslugi: s.dane.uslugi });
+      store.set('pk.kopie', k); return Promise.resolve(st());
+    },
+    restore(createdAt) {
+      const k = store.get('pk.kopie', []).find(x => x.createdAt === createdAt); if (!k) return Promise.reject(new Error('Brak kopii'));
+      return put({ dane: { rzeczy: k.rzeczy, uslugi: k.uslugi, formy: k.formy, pracownicy: k.pracownicy, kalendarz: (k.kalendarz || {}).entries || [] }, zlecenia: k.orders });
+    }
+  };
+})();
+const api = IS_GAS ? {
+  init: () => gas('apiInit'),
+  saveOrder: o => gas('apiZapiszZlecenie', o),
+  updateOrder: (id, p) => gas('apiAktualizujZlecenie', id, p),
+  deleteOrder: id => gas('apiUsunZlecenie', id),
+  saveDane: (kol, lista) => gas('apiZapiszDane', kol, lista),
+  backup: () => gas('apiKopiaZapasowa'),
+  restore: c => gas('apiPrzywrocKopie', c)
+} : demo;
+
+function sampleOrders() {
+  const d = today(), mmyy = d.slice(5, 7) + d.slice(2, 4);
+  const b = { korektaReczna: '', rabat: '', dataWykonania: '', dataWydania: '', dataOplaty: '', dataOplatyZNieoplaconej: '', wykonane: 'nie', wydane: 'nie', zlecenie: 'PEŁNE', uwaga: '', klient: '', zaliczka: '' };
+  return [
+    Object.assign({}, b, { id: newId(), dataPrzyjecia: d, punkt: 'SADYBA', numerek: '1', numer: 'SA/' + mmyy + '/0001', rzecz: 'SPODNIE', usluga: 'Skrócenie z mankietem', ilosc: '1', wykonawca: 'Joanna', koszt: '75', korekta: 'NORMALNA', formaOplaty: 'GOTÓWKĄ', telefon: '600 100 200', dataOdbioru: d, dataOplaty: d, klient: 'Anna Kowalska' }),
+    Object.assign({}, b, { id: newId(), dataPrzyjecia: d, punkt: 'SKOROSZE', numerek: '7', numer: 'SK/' + mmyy + '/0007', rzecz: 'PŁASZCZ / KURTKA', usluga: 'Skracanie rękawów', ilosc: '1', wykonawca: 'SWIETŁANA', koszt: '142,5', korekta: 'EXPRES', korektaReczna: '-2,5', formaOplaty: 'NIEOPŁACONE', dataOdbioru: d, wykonane: 'tak', dataWykonania: d, zaliczka: '40' }),
+    Object.assign({}, b, { id: newId(), dataPrzyjecia: '2026-11-30', punkt: 'SADYBA', numerek: '89', numer: 'SAD-20261130-089', rzecz: 'Marynarka', usluga: 'Podszycie rękawów', ilosc: '1', wykonawca: 'Zespół pracowni — SADYBA', koszt: '69', korekta: '', formaOplaty: 'Gotówka', dataOdbioru: '2026-12-04', wykonane: 'tak', dataWykonania: '2026-12-03', dataOplaty: '2026-11-30' })
+  ];
+}
+
+/* ---------- Stan ---------- */
+let DANE = null, ZL = [], KOPIE = [], TAB = 's1';
+function apply(r) {
+  if (!r) return;
+  DANE = r.dane; ZL = (r.zlecenia || []).map(o => { POLA.forEach(p => { if (o[p] == null) o[p] = ''; }); return o; }); KOPIE = r.kopie || [];
+  if (!DANE.kalendarz) DANE.kalendarz = [];
+  fillSelects(); renderToday(); renderForm(); renderTab();
+}
+function run(p, ok) {
+  return p.then(r => { apply(r); if (ok) toast(ok); return true; }, e => { toast('✖ ' + errMsg(e)); return false; });
+}
+function connState(s) {
+  const c = $('conn');
+  c.className = 'pill' + (s === 'ok' ? ' ok' : s === 'bad' ? ' bad' : '');
+  c.textContent = s === 'bad' ? 'Brak połączenia – kliknij, by odświeżyć' : IS_GAS ? 'Arkusz Google ✓ (odśwież)' : 'Podgląd: dane w przeglądarce';
+}
+function load() {
+  $('conn').textContent = 'ładowanie…';
+  api.init().then(r => { apply(r); connState('ok'); }, e => { connState('bad'); toast('✖ ' + errMsg(e)); });
+}
+$('conn').addEventListener('click', load);
+
+/* ---------- Zakładki ---------- */
+$('tabs').innerHTML = SEKCJE.map(([id, n, l]) => `<button role="tab" id="t-${id}" data-t="${id}" aria-controls="${id}" aria-selected="false"><span class="n">${n}</span>${esc(l)}</button>`).join('');
+function showTab(id) {
+  if (!SEKCJE.some(s => s[0] === id)) id = 's1';
+  TAB = id;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === id)));
+  SEKCJE.forEach(([s]) => $(s).hidden = s !== id);
+  renderTab();
+  const b = document.querySelector(`#tabs [data-t="${id}"]`); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  try { if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (e) {}
+}
+function renderTab() {
+  if (!DANE) return;
+  ({ s2: renderRealizacja, s3: renderWydania, s4: renderKalendarz, s5: renderLista, s6: renderCennik, s7: renderRaporty, s8: renderPulpit, s9: renderAdmin, s10: renderDane })[TAB]?.();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.t); });
+$('tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const bs = [...document.querySelectorAll('#tabs button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
+  const nb = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; nb.focus(); showTab(nb.dataset.t);
+});
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+
+/* =================== 1. PRZYJĘCIE ZLECENIA =================== */
+const F = id => $(id).value;
+const tryb = () => document.querySelector('input[name=tryb]:checked').value;
+const punkt = () => document.querySelector('input[name=punkt]:checked').value;
+function fillSelects() {
+  const keep = id => $(id).value;
+  const r = keep('rzecz'), u = keep('usluga'), w = keep('wykonawca'), f = keep('formaOplaty');
+  $('rzecz').innerHTML = opt('', '— wybierz —') + DANE.rzeczy.map(x => opt(x.nazwa, x.nazwa, x.nazwa === r)).join('');
+  $('wykonawca').innerHTML = opt('', '— wybierz —') + DANE.pracownicy.filter(p => p.pracuje).map(p => opt(p.imie, p.imie, p.imie === w)).join('');
+  $('formaOplaty').innerHTML = DANE.formy.map(x => opt(x.nazwa, x.nazwa, f ? x.nazwa === f : x.nazwa === 'GOTÓWKĄ')).join('');
+  fillUslugi(u);
+  document.querySelectorAll('.kfilter').forEach(s => { const v = s.value; s.innerHTML = opt('', 'Wszystkie') + DANE.pracownicy.map(p => opt(p.imie, p.imie + (p.pracuje ? '' : ' (zwolniona)'), p.imie === v)).join(''); });
+}
+function fillUslugi(sel) {
+  const r = F('rzecz'), list = DANE.uslugi.filter(u => u.rzecz === r);
+  $('usluga').innerHTML = opt('', r ? '— wybierz —' : 'najpierw wybierz rzecz') + list.map(u => opt(u.nazwa, u.nazwa + ' – ' + fmt(num(u.cena)) + ' zł', u.nazwa === sel)).join('');
+  $('usluga').disabled = !r;
+}
+const cenaCennika = () => { const u = DANE.uslugi.find(x => x.rzecz === F('rzecz') && x.nazwa === F('usluga')); return u ? num(u.cena) : NaN; };
+let prevKorekta = 'NORMALNA';
+/** Zmiana usługi lub korekty: Koszt z cennika (EXPRES × 1,5). Bez usługi: EXPRES mnoży ręczny koszt × 1,5 i cofa to przy zmianie. */
+function setKoszt() {
+  const c = cenaCennika(), k = F('korekta'), was = prevKorekta; prevKorekta = k;
+  if (!isNaN(c)) { $('koszt').value = txt(k === 'EXPRES' ? c * 1.5 : c); return; }
+  const v = num(F('koszt'));
+  if (!isNaN(v) && (k === 'EXPRES') !== (was === 'EXPRES')) $('koszt').value = txt(k === 'EXPRES' ? v * 1.5 : v / 1.5);
+}
+function current() {
+  const skr = tryb() === 'SKRÓCONE', korekta = skr ? 'NORMALNA' : F('korekta'), k = num(F('koszt'));
+  return { dataPrzyjecia: F('dataPrzyjecia'), punkt: punkt(), numerek: F('numerek').replace(/\D/g, ''), numer: numerPelny(punkt(), F('dataPrzyjecia'), F('numerek')),
+    rzecz: skr ? '' : F('rzecz'), usluga: skr ? '' : F('usluga'), ilosc: F('ilosc').trim(), wykonawca: F('wykonawca'),
+    koszt: isNaN(k) ? F('koszt').trim() : txt(k), korekta, rabat: !skr && korekta === 'RABAT' ? F('rabat').trim() : '',
+    korektaReczna: skr ? '' : F('korektaReczna').trim(), formaOplaty: skr ? '' : F('formaOplaty'), telefon: skr ? '' : F('telefon').trim(),
+    dataOdbioru: F('dataOdbioru'), dataWykonania: '', dataWydania: '', dataOplaty: '', dataOplatyZNieoplaconej: '', uwaga: skr ? '' : F('uwaga').trim(),
+    wykonane: 'nie', wydane: 'nie', zlecenie: tryb(), klient: skr ? '' : F('klient').trim(), zaliczka: skr ? '' : F('zaliczka').trim() };
+}
+function errors(o, all) {
+  const e = {};
+  if (!o.dataPrzyjecia) e.dataPrzyjecia = 'Wpisz datę przyjęcia.';
+  if (!o.numerek) { if (all) e.numerek = 'Wpisz numer zlecenia.'; }
+  else if (ZL.some(x => x.numer === o.numer)) e.numerek = 'TAKI NUMER JUŻ ISTNIEJE';
+  if (isNaN(num(o.koszt)) || num(o.koszt) < 0) e.koszt = 'Wpisz koszt.';
+  if (!(num(o.ilosc) > 0) || !Number.isInteger(num(o.ilosc))) e.ilosc = 'Ilość: liczba całkowita od 1.';
+  if (o.korekta === 'RABAT' && o.rabat && isNaN(num(o.rabat))) e.rabat = 'Kwota rabatu: liczba.';
+  if (o.korektaReczna && isNaN(num(o.korektaReczna))) e.korektaReczna = 'Korekta ręczna: liczba, np. -5,5 albo 5.';
+  if (o.zaliczka && (isNaN(num(o.zaliczka)) || num(o.zaliczka) < 0)) e.zaliczka = 'Zaliczka: liczba.';
+  if (o.zlecenie === 'SKRÓCONE') { if (!o.wykonawca) e.wykonawca = 'Wybierz krawcową.'; if (!o.dataOdbioru) e.dataOdbioru = 'Wpisz datę odbioru.'; }
+  return e;
+}
+function renderForm(showAll) {
+  if (!DANE) return {};
+  const o = current(), e = errors(o, showAll), pay = doZaplaty(o), nad = nadplata(o), skr = o.zlecenie === 'SKRÓCONE';
+  document.body.classList.toggle('skr', skr);
+  $('rabatWrap').hidden = o.korekta !== 'RABAT';
+  $('numerPelny').textContent = o.numer || (PREFIX[o.punkt] + '/' + (o.dataPrzyjecia ? o.dataPrzyjecia.slice(5, 7) + o.dataPrzyjecia.slice(2, 4) : '····') + '/····');
+  const dup = e.numerek === 'TAKI NUMER JUŻ ISTNIEJE';
+  $('numerMsg').textContent = e.numerek || '';
+  ['dataPrzyjecia', 'numerek', 'koszt', 'ilosc', 'rabat', 'korektaReczna', 'zaliczka', 'wykonawca', 'dataOdbioru'].forEach(id => {
+    const bad = !!e[id] && (showAll || dup && id === 'numerek' || (id !== 'numerek' && $(id).value !== ''));
+    $(id).classList.toggle('bad', bad); $(id).setAttribute('aria-invalid', String(bad));
+  });
+  $('doZaplaty').value = fmt(pay) + ' zł';
+  $('nadplata').textContent = nad ? 'Nadpłata: ' + fmt(nad) + ' zł' : '';
+  $('sbNr').textContent = o.numer || '—'; $('sbPay').textContent = fmt(pay) + ' zł';
+  $('save').disabled = dup;
+  if (showAll) $('formMsg').textContent = Object.values(e).filter(m => m !== 'TAKI NUMER JUŻ ISTNIEJE').join(' ');
+  else if (!Object.keys(e).length) $('formMsg').textContent = '';
+  const kr = n0(o.korektaReczna);
+  const wzor = fmt(n0(o.koszt)) + ' × ' + (o.ilosc || 0) + (skr ? '' : (o.korekta === 'EXPRES' ? ' (EXPRES)' : '') +
+    (o.korekta === 'RABAT' && n0(o.rabat) ? ' − ' + fmt(n0(o.rabat)) : '') + (kr ? (kr < 0 ? ' − ' : ' + ') + fmt(Math.abs(kr)) : '') +
+    (zaliczka(o) ? ' − zaliczka ' + fmt(zaliczka(o)) : ''));
+  $('preview').innerHTML =
+    `<div class="l1">${esc(o.numer || 'bez numeru')} · ${esc(o.punkt)} · ${esc(dpl(o.dataPrzyjecia))}${skr ? ' · SKRÓCONE' : ''}</div>` +
+    `<div>${esc([o.rzecz, o.usluga].filter(Boolean).join(' · ') || (skr ? 'tryb skrócony' : 'rzecz i usługa'))} · ${esc(o.wykonawca || 'krawcowa')}</div>` +
+    `<div class="l3">${esc(wzor)} = <b>${fmt(pay)} zł</b>${nad ? ' · nadpłata ' + fmt(nad) : ''}</div>` +
+    `<div>Odbiór: ${esc(dpl(o.dataOdbioru) || '—')}${skr ? '' : ' · ' + esc(o.klient || o.telefon || 'klient') + ' · ' + esc(o.formaOplaty)}</div>`;
+  return e;
+}
+$('rzecz').addEventListener('change', () => { fillUslugi(); $('koszt').value = ''; renderForm(); });
+$('usluga').addEventListener('change', () => { setKoszt(); renderForm(); });
+$('korekta').addEventListener('change', () => { setKoszt(); renderForm(); if (F('korekta') === 'RABAT') $('rabat').focus(); });
+$('numerek').addEventListener('input', () => { const v = F('numerek').replace(/\D/g, '').slice(0, 4); if (v !== F('numerek')) $('numerek').value = v; });
+$('form').addEventListener('input', () => renderForm());
+$('form').addEventListener('change', e => {
+  if (e.target.name === 'punkt') store.set('pk.punkt', punkt());
+  if (e.target.name === 'tryb') store.set('pk.tryb', tryb());
+  renderForm();
+});
+let saving = false;
+$('form').addEventListener('submit', ev => {
+  ev.preventDefault(); if (saving) return;
+  const e = renderForm(true);
+  if (Object.keys(e).length) { $(Object.keys(e)[0]).focus(); return; }
+  const o = Object.assign({ id: newId() }, current());
+  if (o.zlecenie === 'PEŁNE' && oplacone(o)) o.dataOplaty = o.dataPrzyjecia;
+  saving = true; $('save').disabled = true;
+  api.saveOrder(o).then(r => {
+    ['numerek', 'telefon', 'koszt', 'rabat', 'korektaReczna', 'uwaga', 'dataOdbioru', 'klient', 'zaliczka'].forEach(id => $(id).value = '');
+    $('ilosc').value = '1'; $('korekta').value = 'NORMALNA'; prevKorekta = 'NORMALNA'; $('usluga').value = ''; $('formaOplaty').value = 'GOTÓWKĄ';
+    $('formMsg').textContent = '';
+    apply(r); toast('✓ Zapisano ' + o.numer + ' – do zapłaty ' + fmt(doZaplaty(o)) + ' zł'); $('numerek').focus();
+  }, err => { $('formMsg').textContent = errMsg(err); }).finally(() => { saving = false; renderForm(); });
+});
+function renderToday() {
+  const d = today(), list = ZL.filter(o => o.dataPrzyjecia === d);
+  $('todaySum').outerHTML = sumHtml(kwoty(list)).replace('class="sum"', 'class="sum" id="todaySum"');
+  $('todayList').innerHTML = list.length ? list.slice().reverse().map(o =>
+    `<li><span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga].filter(Boolean).join(' · ') || o.zlecenie)} · ${esc(o.ilosc)} · ${esc(dpl(o.dataOdbioru) || '—')}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(doZaplaty(o))}</span><button type="button" class="ico" data-print="${esc(o.id)}" aria-label="Drukuj ${esc(o.numer)}">Druk</button></li>`).join('')
+    : '<li class="empty">Dziś nie przyjęto jeszcze zleceń.</li>';
+}
+$('todayList').addEventListener('click', e => { const b = e.target.closest('[data-print]'); if (b) printOrder(ZL.find(o => o.id === b.dataset.print)); });
+
+/* ---------- Drukuj: potwierdzenie dla klienta (decyzja B) ---------- */
+function receipt(o, copy) {
+  const row = (l, v) => v ? `<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>` : '';
+  return `<div class="rcpt"><h4>Poprawki Krawieckie · ${esc(o.punkt)}</h4><div class="big">${esc(o.numer || 'bez numeru')}</div><table>` +
+    row('Data przyjęcia', dpl(o.dataPrzyjecia)) + row('Klient', o.klient) + row('Telefon', o.telefon) + row('Rzecz', o.rzecz) + row('Usługa', o.usluga) +
+    row('Ilość', o.ilosc) + row('Krawcowa', o.wykonawca) + row('Data odbioru', dpl(o.dataOdbioru)) + row('Koszt', fmt(n0(o.koszt)) + ' zł' + (o.korekta === 'EXPRES' ? ' (EXPRES)' : '')) +
+    (o.korekta === 'RABAT' && n0(o.rabat) ? row('Rabat', fmt(n0(o.rabat)) + ' zł') : '') + (n0(o.korektaReczna) ? row('Korekta', fmt(n0(o.korektaReczna)) + ' zł') : '') +
+    row('Zaliczka', zaliczka(o) ? fmt(zaliczka(o)) + ' zł' : '') + `<tr class="tot"><td>Do zapłaty</td><td>${fmt(doZaplaty(o))} zł</td></tr>` +
+    (nadplata(o) ? row('Nadpłata', fmt(nadplata(o)) + ' zł') : '') + row('Płatność', oplacone(o) ? 'Opłacone (' + o.formaOplaty + ')' : 'NIEOPŁACONE') +
+    `</table><div class="cp">${copy}</div></div>`;
+}
+function printOrder(o) {
+  if (!o) return;
+  const two = store.get('pk.dwieKopie', true);
+  const body = () => receipt(o, 'Kopia dla klienta') + ($('dk') && !$('dk').checked ? '' : receipt(o, 'Kopia do rzeczy'));
+  dialog('Drukuj potwierdzenie',
+    `<label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input id="dk" type="checkbox" ${two ? 'checked' : ''} style="width:22px;min-height:22px;accent-color:var(--accent)"> dwie kopie (klient i rzecz)</label><div id="rcPrev">${receipt(o, 'Kopia dla klienta')}</div>`,
+    [{ label: 'Zamknij', value: false }, { label: 'Drukuj', cls: 'pri', value: () => {
+      store.set('pk.dwieKopie', $('dk').checked); $('printArea').innerHTML = body();
+      try { window.print(); } catch (e) {} return true; } }]);
+}
+$('drukuj').addEventListener('click', () => {
+  const o = current();
+  if (!o.numerek && !o.koszt) { toast('Wypełnij zlecenie albo wybierz „Druk” przy zleceniu z listy Przyjęte dziś.'); return; }
+  printOrder(o);
+});
+
+/* =================== 2. REALIZACJA =================== */
+function jobRows(o) {
+  return `<div class="r"><span class="nr">${esc(o.numer)}</span><span>${esc(o.punkt)}</span><span>${esc(dpl(o.dataPrzyjecia))}</span></div>` +
+    `<div class="r"><span class="rz">${esc(o.rzecz || '—')}</span><span>${esc(o.usluga || '—')}</span><span>${esc(o.ilosc)}</span><span>${esc(o.wykonawca || '—')}</span><span class="pay">${fmt(doZaplaty(o))} zł</span>${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</div>` +
+    `<div class="uw">${esc(o.uwaga || 'Brak uwag')}</div>`;
+}
+function renderRealizacja() {
+  const kw = fold(F('f2')), list = ZL.filter(o => o.wykonane !== 'tak' && kwHit(o, kw)).sort((a, b) => (a.dataOdbioru || '9').localeCompare(b.dataOdbioru || '9') || byNr(a, b));
+  $('r2').innerHTML = list.length ? list.map(o => `<div class="job" data-id="${esc(o.id)}"><div>${jobRows(o)}</div><div class="acts">` +
+    `<label class="${odbClass(o)}">Odbiór<input type="date" data-odb value="${esc(o.dataOdbioru)}" aria-label="Data odbioru ${esc(o.numer)}"></label>` +
+    `<button type="button" class="btn gr" data-uw>Edytuj uwagi</button><button type="button" class="btn gr" data-done>Oznacz jako zrealizowane</button></div></div>`).join('')
+    : '<div class="empty">Brak zleceń w realizacji.</div>';
+}
+$('f2').addEventListener('change', renderRealizacja);
+async function editUwagi(o) {
+  const v = await dialog('Uwagi – ' + o.numer, `<textarea id="uwT" aria-label="Uwagi">${esc(o.uwaga)}</textarea>`, [{ label: 'Anuluj', value: null }, { label: 'Zapisz', cls: 'pri', value: () => $('uwT').value.trim() }]);
+  if (v != null) run(api.updateOrder(o.id, { uwaga: v }), 'Zapisano uwagi');
+}
+$('r2').addEventListener('click', e => {
+  const card = e.target.closest('.job'); if (!card) return; const o = ZL.find(x => x.id === card.dataset.id);
+  if (e.target.closest('[data-uw]')) editUwagi(o);
+  if (e.target.closest('[data-done]')) { e.target.disabled = true; run(api.updateOrder(o.id, { wykonane: 'tak', dataWykonania: today() }), '✓ ' + o.numer + ' zrealizowane'); }
+});
+$('r2').addEventListener('change', e => {
+  if (!e.target.matches('[data-odb]')) return; const o = ZL.find(x => x.id === e.target.closest('.job').dataset.id);
+  run(api.updateOrder(o.id, { dataOdbioru: e.target.value }), 'Zapisano datę odbioru');
+});
+
+/* =================== 3. WYDANIA =================== */
+function renderWydania() {
+  const q = fold(F('q3')), hist = $('h3').checked;
+  const list = ZL.filter(o => o.wykonane === 'tak' && (hist || o.wydane !== 'tak') && searchHit(o, q)).sort((a, b) => (a.wydane === 'tak') - (b.wydane === 'tak') || byNr(a, b));
+  const formy = DANE.formy.filter(f => fold(f.nazwa) !== 'NIEOPLACONE');
+  $('r3').innerHTML = list.length ? list.map(o => {
+    const paid = oplacone(o), out = o.wydane === 'tak';
+    return `<div class="job" data-id="${esc(o.id)}"><div>${jobRows(o).replace('<span class="tag">NIEOPŁACONE</span>', '')}` +
+      `<div class="r" style="margin-top:4px"><span>${paid ? '<span class="tag ok">Opłacone</span>' : '<span class="tag">NIEOPŁACONE</span>'}</span>${out ? `<span>Wydano ${esc(dpl(o.dataWydania))}</span>` : `<span class="odb ${odbClass(o)}" style="display:inline-block">Odbiór ${esc(dpl(o.dataOdbioru) || '—')}</span>`}</div>` +
+      (paid ? '' : `<div class="paybox" style="margin-top:6px"><span style="font-size:14px;font-weight:600">Płatność ${fmt(doZaplaty(o))} zł:</span><select data-forma aria-label="Forma opłaty">${formy.map(f => opt(f.nazwa, f.nazwa)).join('')}</select><button type="button" class="btn pri sm" data-pay>Zapisz płatność</button></div>`) +
+      `</div><div class="acts">` +
+      (out ? `<button type="button" class="btn" data-unout ${paid ? '' : 'disabled'}>Odznacz jako wydane</button>` : `<button type="button" class="btn pri" data-out ${paid ? '' : 'disabled'} title="${paid ? '' : 'Najpierw zapisz płatność'}">Oznacz jako wydane</button>`) +
+      `<button type="button" class="btn dan" data-rekl>Reklamacja</button><button type="button" class="btn" data-print>Drukuj</button></div></div>`;
+  }).join('') : '<div class="empty">Brak zleceń do wydania.</div>';
+}
+$('q3').addEventListener('input', renderWydania); $('h3').addEventListener('change', renderWydania);
+$('r3').addEventListener('click', async e => {
+  const card = e.target.closest('.job'); if (!card) return; const o = ZL.find(x => x.id === card.dataset.id), t = today();
+  if (e.target.closest('[data-pay]')) run(api.updateOrder(o.id, { formaOplaty: card.querySelector('[data-forma]').value, dataOplaty: t, dataOplatyZNieoplaconej: t }), '✓ Zapisano płatność ' + o.numer);
+  if (e.target.closest('[data-out]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'tak', dataWydania: t }), '✓ ' + o.numer + ' wydane');
+  if (e.target.closest('[data-unout]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'nie', dataWydania: '' }), 'Cofnięto wydanie ' + o.numer);
+  if (e.target.closest('[data-print]')) printOrder(o);
+  if (e.target.closest('[data-rekl]') && await confirmDlg('Reklamacja', `Zlecenie ${o.numer} wróci do Realizacji, a do Uwag zostanie dopisane „REKLAMACJA”.`, 'Reklamacja', 'dan'))
+    run(api.updateOrder(o.id, { wykonane: 'nie', wydane: 'nie', dataWykonania: '', dataWydania: '', uwaga: (o.uwaga ? o.uwaga + ' ' : '') + 'REKLAMACJA' }), o.numer + ' wróciło do Realizacji');
+});
+
+/* =================== 4. KALENDARZ (podgląd) i 10.5 (edycja) =================== */
+function monthDays(m) { const [y, mo] = m.split('-').map(Number), n = new Date(y, mo, 0).getDate(); return Array.from({ length: n }, (_, i) => ymd(new Date(y, mo - 1, i + 1))); }
+const DN = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb'];
+function calTable(m, edit) {
+  const days = monthDays(m), E = DANE.kalendarz, get = (pid, d) => (E.find(x => x.pracownikId === pid && x.data === d) || {}).godziny || '';
+  const ppl = DANE.pracownicy.filter(p => p.pracuje || E.some(x => x.pracownikId === p.id && x.data.startsWith(m)));
+  const we = d => { const g = new Date(d + 'T12:00').getDay(); return g === 0 || g === 6; };
+  return `<table class="cal"><thead><tr><th>Pracownik</th>${days.map(d => `<th class="${we(d) ? 'we' : ''}">${+d.slice(8)}<br><small>${DN[new Date(d + 'T12:00').getDay()]}</small></th>`).join('')}<th>Ilość godzin</th></tr></thead><tbody>` +
+    ppl.map(p => `<tr><td>${esc(p.imie)}</td>${days.map(d => `<td class="${we(d) ? 'we' : ''}">${edit ? `<input data-p="${esc(p.id)}" data-d="${d}" value="${esc(get(p.id, d))}" inputmode="decimal" aria-label="${esc(p.imie)} ${d}">` : esc(get(p.id, d))}</td>`).join('')}` +
+      `<td><b>${fmt(days.reduce((s, d) => s + n0(get(p.id, d)), 0))}</b></td></tr>`).join('') + '</tbody></table>';
+}
+function renderKalendarz() { if (!F('m4')) $('m4').value = today().slice(0, 7); $('r4').innerHTML = calTable(F('m4'), false); }
+$('m4').addEventListener('change', renderKalendarz);
+
+/* =================== 5. LISTA =================== */
+const ST = { todo: true, done: true, out: true }, STC = { todo: 'var(--yellow)', done: '#3fa36d', out: '#7db8ea' };
+function renderLista() {
+  const kw = fold(F('f5')), q = fold(F('q5'));
+  const rows = ZL.filter(o => ST[status(o)] && kwHit(o, kw) && searchHit(o, q))
+    .sort((a, b) => (b.dataPrzyjecia || '').localeCompare(a.dataPrzyjecia || '') || byNr(b, a));
+  $('r5').innerHTML = rows.length ? rows.map(o =>
+    `<div class="ord"><div class="t"><span class="stt" style="background:${STC[status(o)]}" aria-hidden="true"></span>${esc(o.numer)} <span style="font-weight:400;color:var(--muted)">· ${esc(o.punkt)} · ${esc(dpl(o.dataPrzyjecia))}</span></div>` +
+    `<div class="s">${esc([o.rzecz, o.usluga, o.ilosc, o.wykonawca || '—'].filter(Boolean).join(' · '))}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}${o.uwaga ? ' · ' + esc(o.uwaga) : ''}</div>` +
+    `<div class="odb ${odbClass(o)}"><small>Odbiór</small>${esc(dpl(o.dataOdbioru) || '—')}</div><div class="kw">${fmt(doZaplaty(o))}</div></div>`).join('')
+    : '<div class="empty">Brak zleceń dla wybranych filtrów.</div>';
+}
+document.querySelector('#s5 .st').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST[b.dataset.s] = !ST[b.dataset.s]; b.setAttribute('aria-pressed', String(ST[b.dataset.s])); renderLista(); });
+$('f5').addEventListener('change', renderLista); $('q5').addEventListener('input', renderLista);
+
+/* =================== 6. CENNIK =================== */
+function renderCennik() {
+  $('r6').innerHTML = DANE.rzeczy.map(r => `<tr class="grp"><td colspan="2">${esc(r.nazwa)}</td></tr>` +
+    DANE.uslugi.filter(u => u.rzecz === r.nazwa).map(u => `<tr><td>${esc(u.nazwa)}</td><td class="n">${fmt(num(u.cena))} zł</td></tr>`).join('')).join('');
+}
+
+/* =================== 7. RAPORTY =================== */
+let RAP = 'd';
+const dates = o => [['przyjęto', o.dataPrzyjecia], ['zrealizowano', o.dataWykonania], ['wydano', o.dataWydania]].filter(x => x[1]).map(x => x[0] + ' ' + dpl(x[1])).join(' · ');
+const repList = l => l.length ? '<ul class="list">' + l.slice().sort(byNr).map(o => `<li><span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga, o.ilosc, o.wykonawca].filter(Boolean).join(' · '))} · ${esc(dates(o))}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(wartosc(o))}</span><span></span></li>`).join('') + '</ul>' : '<div class="empty">Brak zleceń.</div>';
+function renderRaporty() {
+  if (!F('d7')) $('d7').value = today(); if (!F('m7')) $('m7').value = today().slice(0, 7);
+  $('w7d').hidden = RAP !== 'd'; $('w7m').hidden = !(RAP === 'm' || RAP === 'z');
+  const kw = fold(F('f7')), all = ZL.filter(o => kwHit(o, kw));
+  if (RAP === 'd') {
+    const d = F('d7'), przy = all.filter(o => o.dataPrzyjecia === d), zrob = all.filter(o => o.dataWykonania === d), wyd = all.filter(o => o.dataWydania === d);
+    const wydKw = kwoty(wyd.filter(o => o.dataOplatyZNieoplaconej === d));
+    const grp = (t, l, k) => `<div><h3>${t} <span class="tag ok">${l.length}</span></h3>${sumHtml(k)}${repList(l)}</div>`;
+    $('r7').innerHTML = '<div class="grp3">' + grp('Przyjęte dziś', przy, kwoty(przy)) + grp('Zrobiono dziś', zrob, kwoty(zrob)) +
+      grp('Wydano dziś', wyd, wydKw) + '<p class="hint">Wydano dziś: kwoty tylko ze zleceń opłaconych dziś przy wydaniu (NIEOPŁACONE → Opłacone).</p></div>';
+  } else if (RAP === 'z') {
+    const m = F('m7'), l = all.filter(o => o.wykonane === 'tak' && (o.dataWykonania || '').startsWith(m));
+    const days = [...new Set(l.map(o => o.dataWykonania))].sort(); let tot = 0;
+    $('r7').innerHTML = l.length ? `<div class="scroll"><table><thead><tr><th>Dzień</th><th>Numer zlecenia</th><th class="n">Ilość rzeczy</th><th class="n">KWOTA</th><th>Krawcowa</th></tr></thead><tbody>` +
+      days.map(d => { const dl = l.filter(o => o.dataWykonania === d).sort(byNr), s = dl.reduce((a, o) => a + wartosc(o), 0); tot += s;
+        return dl.map(o => `<tr><td>${esc(dpl(d))}</td><td>${esc(o.numer)}</td><td class="n">${esc(o.ilosc)}</td><td class="n">${fmt(wartosc(o))}</td><td>${esc(o.wykonawca)}</td></tr>`).join('') +
+          `<tr class="day"><td colspan="3">KWOTA ZA DZIEŃ ${esc(dpl(d))}</td><td class="n">${fmt(s)}</td><td></td></tr>`; }).join('') +
+      `</tbody><tfoot><tr><td colspan="3">SUMA MIESIĘCZNA</td><td class="n">${fmt(tot)}</td><td></td></tr></tfoot></table></div>` : '<div class="empty">Brak zrobionych zleceń w tym miesiącu.</div>';
+  } else {
+    $('r7').innerHTML = `<div class="todo">${RAP === 'm' ? 'Raport miesięczny' : 'Raport roczny'}: zakres, pola i kwoty do potwierdzenia (16.I). Filtr po krawcowej już działa.</div>`;
+  }
+}
+$('sub7').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; RAP = b.dataset.r; $('sub7').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderRaporty(); });
+['d7', 'm7', 'f7'].forEach(id => $(id).addEventListener('change', renderRaporty));
+
+/* =================== 8. PULPIT =================== */
+function renderPulpit() {
+  const c = s => ZL.filter(o => status(o) === s).length, t = today();
+  $('r8').innerHTML = [['Do zrobienia', c('todo')], ['Zrealizowane, do wydania', c('done')], ['Wydane', c('out')],
+    ['Nieopłacone (niewydane)', ZL.filter(o => !oplacone(o) && o.wydane !== 'tak').length], ['Po terminie odbioru', ZL.filter(o => o.wydane !== 'tak' && o.dataOdbioru && o.dataOdbioru < t).length],
+    ['Przyjęte dziś', ZL.filter(o => o.dataPrzyjecia === t).length]].map(([l, v]) => `<div><b>${v}</b><small>${esc(l)}</small></div>`).join('');
+}
+
+/* =================== 9. ADMIN =================== */
+function renderAdmin() {
+  $('r9k').innerHTML = KOPIE.length ? KOPIE.map(k => `<tr><td>${esc(new Date(k.createdAt).toLocaleString('pl-PL'))}</td><td class="n">${esc(k.count)}</td><td class="n"><button type="button" class="btn sm dan" data-restore="${esc(k.createdAt)}">Przywróć</button></td></tr>`).join('')
+    : '<tr><td colspan="3" class="empty">Brak kopii zapasowych.</td></tr>';
+  const q = fold(F('q9')), l = ZL.filter(o => searchHit(o, q)).sort((a, b) => (b.dataPrzyjecia || '').localeCompare(a.dataPrzyjecia || '') || byNr(b, a)).slice(0, 60);
+  $('r9').innerHTML = l.map(o => `<div class="ord" data-id="${esc(o.id)}"><div class="t">${esc(o.numer)} <span style="font-weight:400;color:var(--muted)">· ${esc(dpl(o.dataPrzyjecia))}</span></div><div class="s">${esc([o.rzecz, o.usluga, o.wykonawca].filter(Boolean).join(' · '))}</div>` +
+    `<button type="button" class="btn sm odb" data-edit>Edytuj</button><button type="button" class="btn sm dan kw" data-del>Usuń</button></div>`).join('') || '<div class="empty">Brak zleceń.</div>';
+}
+$('bk').addEventListener('click', () => run(api.backup(), '✓ Utworzono kopię zapasową'));
+$('r9k').addEventListener('click', async e => {
+  const b = e.target.closest('[data-restore]'); if (!b) return;
+  if (await confirmDlg('Przywrócić kopię?', 'Wszystkie bieżące dane zostaną nadpisane zawartością kopii z ' + new Date(b.dataset.restore).toLocaleString('pl-PL') + '. Tego nie da się cofnąć (chyba że najpierw utworzysz nową kopię).', 'Przywróć', 'dan'))
+    run(api.restore(b.dataset.restore), '✓ Przywrócono kopię');
+});
+$('q9').addEventListener('input', renderAdmin);
+$('r9').addEventListener('click', async e => {
+  const row = e.target.closest('.ord'); if (!row) return; const o = ZL.find(x => x.id === row.dataset.id);
+  if (e.target.closest('[data-del]') && await confirmDlg('Usunąć zlecenie?', `Zlecenie ${o.numer} zostanie usunięte z bieżących danych (kopie zapasowe nadal je zawierają).`, 'Usuń', 'dan'))
+    run(api.deleteOrder(o.id), 'Usunięto ' + o.numer);
+  if (e.target.closest('[data-edit]')) {
+    const ed = POLA.filter(p => p !== 'id');
+    const v = await dialog('Edycja zlecenia ' + o.numer, '<div class="fields">' + ed.map(p => `<div><label class="f" for="e_${p}">${p}</label><input id="e_${p}" value="${esc(o[p])}"></div>`).join('') + '</div>',
+      [{ label: 'Anuluj', value: null }, { label: 'Zapisz', cls: 'pri', value: () => { const p = {}; ed.forEach(k => { const x = $('e_' + k).value; if (x !== o[k]) p[k] = x; }); return p; } }]);
+    if (v && Object.keys(v).length) run(api.updateOrder(o.id, v), 'Zapisano zmiany ' + (v.numer || o.numer));
+  }
+});
+
+/* =================== 10. DANE PODSTAWOWE =================== */
+let DS = 'rzeczy', draft = null, usRz = '';
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+function renderDane() {
+  if (DS === 'kalendarz') {
+    if (!F('m4')) $('m4').value = today().slice(0, 7);
+    $('r10').innerHTML = `<div class="bar"><input id="m10" type="month" value="${F('m4')}" aria-label="Miesiąc" style="flex:0 1 220px"><button class="btn pri" type="button" id="calSave">Zapisz kalendarz</button></div><p class="hint">Właściciel wpisuje godziny; suma na osobę w kolumnie Ilość godzin. Bez wpływu na formularz zlecenia.</p><div class="scroll">${calTable(F('m4'), true)}</div>`;
+    $('m10').onchange = () => { $('m4').value = F('m10'); renderDane(); };
+    $('calSave').onclick = () => {
+      const m = F('m10'), rest = DANE.kalendarz.filter(x => !x.data.startsWith(m)), add = [];
+      $('r10').querySelectorAll('input[data-p]').forEach(i => { if (i.value.trim()) add.push({ data: i.dataset.d, godziny: i.value.trim(), pracownikId: i.dataset.p }); });
+      run(api.saveDane('kalendarz', rest.concat(add)), '✓ Zapisano kalendarz');
+    };
+    return;
+  }
+  if (!draft || draft.k !== DS) draft = { k: DS, l: JSON.parse(JSON.stringify(DANE[DS])) };
+  const L = draft.l;
+  let h = '';
+  if (DS === 'rzeczy' || DS === 'formy') {
+    h = `<table><thead><tr><th>Nazwa</th><th></th></tr></thead><tbody>${L.map((x, i) => `<tr><td><input data-i="${i}" data-f="nazwa" value="${esc(x.nazwa)}" aria-label="Nazwa"></td><td class="n"><button type="button" class="btn sm dan" data-rm="${i}">Usuń</button></td></tr>`).join('')}</tbody></table>`;
+  } else if (DS === 'uslugi') {
+    if (!usRz || !DANE.rzeczy.some(r => r.nazwa === usRz)) usRz = (DANE.rzeczy[0] || {}).nazwa || '';
+    h = `<div class="bar"><select id="usRz" aria-label="Rzecz">${DANE.rzeczy.map(r => opt(r.nazwa, r.nazwa, r.nazwa === usRz)).join('')}</select></div><table><thead><tr><th>Usługa</th><th class="n">Cena</th><th></th></tr></thead><tbody>` +
+      L.map((x, i) => x.rzecz !== usRz ? '' : `<tr><td><input data-i="${i}" data-f="nazwa" value="${esc(x.nazwa)}" aria-label="Usługa"></td><td style="width:110px"><input data-i="${i}" data-f="cena" value="${esc(x.cena)}" inputmode="decimal" aria-label="Cena"></td><td class="n"><button type="button" class="btn sm dan" data-rm="${i}">Usuń</button></td></tr>`).join('') + '</tbody></table>';
+  } else if (DS === 'pracownicy') {
+    h = `<table><thead><tr><th>Imię</th><th>Status</th><th></th></tr></thead><tbody>${L.map((x, i) => `<tr><td>${x.nowy ? `<input data-i="${i}" data-f="imie" value="${esc(x.imie)}" aria-label="Imię">` : esc(x.imie)}</td><td>${x.pracuje ? '<span class="tag ok">Pracuje</span>' : 'Zwolniona ' + esc(dpl(x.dataZwolnienia))}</td><td class="n">${x.pracuje && !x.nowy ? `<button type="button" class="btn sm dan" data-zw="${i}">Zwolnij</button>` : x.nowy ? `<button type="button" class="btn sm dan" data-rm="${i}">Usuń</button>` : ''}</td></tr>`).join('')}</tbody></table><p class="hint">Zwolniona osoba nie wraca – ewentualny powrót to nowy rekord. Stare zlecenia zachowują imię.</p>`;
+  }
+  $('r10').innerHTML = h + `<div class="bar" style="margin-top:10px"><button type="button" class="btn" id="dAdd">+ Dodaj</button><span style="flex:1"></span><button type="button" class="btn" id="dUndo">Cofnij zmiany</button><button type="button" class="btn pri" id="dSave">Zapisz</button></div><p class="hint">Zmiany widać w formularzu i filtrach po zapisaniu. Stare zlecenia zachowują zapisane wartości.</p>`;
+  if ($('usRz')) $('usRz').onchange = () => { usRz = F('usRz'); renderDane(); };
+}
+$('sub10').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; DS = b.dataset.d; draft = null; $('sub10').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderDane(); });
+$('r10').addEventListener('input', e => { const i = e.target.dataset.i; if (i != null && draft) draft.l[+i][e.target.dataset.f] = e.target.value; });
+$('r10').addEventListener('click', async e => {
+  if (!draft) return; const L = draft.l;
+  const rm = e.target.closest('[data-rm]'); if (rm) { L.splice(+rm.dataset.rm, 1); renderDane(); }
+  const zw = e.target.closest('[data-zw]');
+  if (zw) {
+    const p = L[+zw.dataset.zw];
+    const d = await dialog('Zwolnić: ' + p.imie + '?', `<p>Osoba zniknie z listy krawcowych w formularzu. Nie można jej przywrócić.</p><label class="f" for="zwD">Data zwolnienia</label><input id="zwD" type="date" value="${today()}">`, [{ label: 'Anuluj', value: null }, { label: 'Zwolnij', cls: 'dan', value: () => F('zwD') }]);
+    if (d) { p.pracuje = false; p.dataZwolnienia = d; renderDane(); }
+  }
+  if (e.target.id === 'dAdd') {
+    const pre = { rzeczy: 'r', formy: 'f', uslugi: 'u', pracownicy: 'p' }[DS];
+    L.push(DS === 'uslugi' ? { id: uid(pre), nazwa: '', rzecz: usRz, cena: '' } : DS === 'pracownicy' ? { id: uid(pre), imie: '', pracuje: true, dataZwolnienia: '', nowy: true } : { id: uid(pre), nazwa: '' });
+    renderDane(); const ins = $('r10').querySelectorAll('input[data-i]'); if (ins.length) ins[ins.length - (DS === 'uslugi' ? 2 : 1)].focus();
+  }
+  if (e.target.id === 'dUndo') { draft = null; renderDane(); }
+  if (e.target.id === 'dSave') {
+    const key = DS === 'pracownicy' ? 'imie' : 'nazwa';
+    const clean = L.filter(x => String(x[key]).trim()).map(x => { const c = Object.assign({}, x); delete c.nowy; c[key] = String(c[key]).trim(); return c; });
+    if (DS === 'uslugi' && clean.some(x => isNaN(num(x.cena)))) { toast('✖ Cena musi być liczbą'); return; }
+    // zmiana nazwy rzeczy przenosi jej usługi (zlecenia zostają bez zmian)
+    const ren = {};
+    if (DS === 'rzeczy') DANE.rzeczy.forEach(r => { const n = clean.find(x => x.id === r.id); if (n && n.nazwa !== r.nazwa) ren[r.nazwa] = n.nazwa; });
+    let ok = await run(api.saveDane(DS, clean));
+    if (ok && Object.keys(ren).length) ok = await run(api.saveDane('uslugi', DANE.uslugi.map(u => ren[u.rzecz] ? Object.assign({}, u, { rzecz: ren[u.rzecz] }) : u)));
+    if (ok) { draft = null; toast('✓ Zapisano'); renderDane(); }
+  }
+});
+
+/* ---------- Start ---------- */
+$('dataPrzyjecia').value = today();
+const pp = store.get('pk.punkt', 'SADYBA'), pe = document.querySelector(`input[name=punkt][value="${pp}"]`); if (pe) pe.checked = true;
+const tt = store.get('pk.tryb', 'PEŁNE'), te = document.querySelector(`input[name=tryb][value="${tt}"]`); if (te) te.checked = true;
+showTab(location.hash.slice(1) || 's1');
+load();
+}
+</script>
+</body>
+</html>
