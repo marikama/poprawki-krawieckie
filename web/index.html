@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Program Poprawki Krawieckie</title>
-<meta name="claude:search" content="Aplikacja do obsługi zleceń poprawek krawieckich w dwóch punktach: przyjęcie zlecenia z numeracją i cennikiem, realizacja, wydania z płatnością, kalendarz, lista, raporty, kopie zapasowe i dane podstawowe. Jasny, zwarty układ z zielonymi zakładkami, dopasowany do telefonu, z wydrukiem potwierdzenia dla klienta.">
+<meta name="claude:search" content="Aplikacja do obsługi zleceń poprawek krawieckich w dwóch punktach, zaprojektowana pod telefon: szybkie przyjęcie zlecenia przyciskami, stały pasek Zapisz, dolne menu, realizacja, wydania z płatnością jednym dotknięciem, kalendarz, lista, raporty i pulpit z wykresami. Jasny układ z zielonymi akcentami i wydrukiem potwierdzenia dla klienta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,7 @@ input[readonly]{background:var(--chip);font-weight:700}
 .btn.sm{min-height:38px;font-size:14px;padding:6px 10px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .mode{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.mode .seg{min-width:240px;flex:0 1 300px}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mode .seg label{font-size:14px;padding:0 2px}
 hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}
 .total{font-size:20px!important;text-align:right;color:var(--accent)!important}
 .saveblock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
@@ -156,6 +156,84 @@ td input{min-height:38px;font-size:15px;padding:6px 8px}
 .rcpt .tot{border-top:1px solid #000;font-size:15px;font-weight:700}
 .rcpt .cp{text-align:center;font-size:10px;margin-top:4px;color:#444}
 @media print{body>*{display:none!important}#printArea{display:block!important}.rcpt{border:0;page-break-after:always}}
+/* ===== Telefon: szybkie wprowadzanie ===== */
+:root{--bnav-h:62px}
+.sect{font-size:13px;color:var(--muted);font-weight:600;flex:1 1 100%;margin-top:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:640px){.chips.c2,.chips.c3{display:flex}}
+.chip{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.15;text-align:center;touch-action:manipulation;transition:background-color .12s,border-color .12s,transform .08s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.sm{min-height:40px;font-size:14px;padding:6px 10px;border-radius:999px;font-weight:500}
+.chips.bad .chip{border-color:var(--err)}
+.quick{margin-top:8px}
+.numwrap .btn{flex:0 0 auto;font-weight:600}
+.step{display:flex;gap:6px}
+.step input{text-align:center;font-weight:700}
+.step .btn{flex:0 0 46px;min-height:46px;font-size:22px;font-weight:700;padding:0;touch-action:manipulation}
+.rc2{grid-template-columns:repeat(2,minmax(0,1fr))}
+details.more{border:1.5px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px;background:var(--field)}
+details.more summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;list-style:none;color:var(--ink)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+details.more[open] summary:before{transform:rotate(45deg)}
+details.more summary .tag{margin-left:auto}
+details.more[open]{padding-bottom:4px}
+.saved{display:flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:12px;font-weight:600;font-size:15px}
+.saved span{flex:1}
+.saved .btn{min-height:40px;font-size:14px;padding:6px 12px}
+.savebar{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.savebar .amt{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;background:var(--accent-soft);border-radius:12px;padding:4px 12px;min-height:56px}
+.savebar .amt small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.savebar .amt b{font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.savebar .amt .nadp{text-align:left;margin:0;font-size:12px}
+.savebar .btn{min-height:56px;font-size:16px;padding:0 14px}
+.savebar #save{flex:0 0 38%;font-size:18px}
+.bnav{display:none}
+@media(max-width:899px){
+  nav.tabs{display:none}
+  body{padding-bottom:calc(var(--bnav-h) + 24px + env(safe-area-inset-bottom))}
+  body.on-s1{padding-bottom:calc(var(--bnav-h) + 104px + env(safe-area-inset-bottom))}
+  .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+  .bnav button{border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;cursor:pointer;touch-action:manipulation}
+  .bnav button svg{width:24px;height:24px}
+  .bnav button[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
+  .savebar{position:fixed;left:0;right:0;bottom:calc(var(--bnav-h) + env(safe-area-inset-bottom));z-index:55;margin:0;padding:8px 12px;background:rgba(243,244,241,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+  .toast{bottom:calc(var(--bnav-h) + 96px + env(safe-area-inset-bottom))}
+}
+.sheet{place-items:end center;padding:0}
+.sheet .box{border-radius:18px 18px 0 0;max-width:600px;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.sheet .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet .grid2 button{min-height:56px;text-align:left;font-weight:600}
+.sheet .grid2 button[aria-current=page]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.paychips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.paychips .chip{flex:1 1 auto;min-height:44px;font-size:14px}
+/* Pulpit i raporty */
+.dash h3{font-size:15px;margin:0 0 10px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp>*{background:var(--chip);border:0;border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-height:76px}
+.kp button{cursor:pointer;border:1.5px solid transparent}
+.kp button:active{border-color:var(--accent)}
+.kp small{font-size:12px;color:var(--muted);font-weight:600;line-height:1.2}
+.kp b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kp .u{font-size:12px;color:var(--muted)}
+.kp .late{background:#fbe1de}.kp .late b{color:var(--err)}
+.kp .today{background:#fdf3cf}
+.kp .money b{color:var(--accent)}.kp .due b{color:var(--err)}
+.chart svg{display:block;width:100%;height:auto}
+.chart .ax{font-size:10px;fill:var(--muted)}
+.chart .mx{font-size:10px;fill:var(--muted)}
+.hb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{height:14px;background:var(--chip);border-radius:7px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--accent);border-radius:7px}
+.hb b{font-variant-numeric:tabular-nums;font-size:14px;text-align:right;min-width:4.5em}
+ul.list.att li{display:block;padding:0}
+.att .d{white-space:normal}
+.att button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;min-height:48px;background:none;border:0;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer;padding:6px 0}
 [hidden]{display:none!important}
 body.skr .sk-hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -164,66 +242,78 @@ body.skr .sk-hide{display:none!important}
 <body>
 <div class="wrap">
 <header>
-  <h1>Program Poprawki Krawieckie Poprawki</h1>
+  <h1>Poprawki Krawieckie</h1>
   <button id="conn" class="pill" type="button" title="Odśwież dane">łączenie…</button>
+  <div class="sect" id="secT" aria-live="polite"></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sekcje" id="tabs"></nav>
 
 <!-- ============ 1. PRZYJĘCIE ZLECENIA ============ -->
 <section id="s1" role="tabpanel" hidden>
 <div class="grid">
-<form id="form" class="card" novalidate autocomplete="off">
+<form id="form" class="card" novalidate autocomplete="off" aria-label="Przyjęcie zlecenia">
+  <div id="lastSaved" class="saved" hidden role="status"></div>
   <div class="mode">
-    <h2 style="margin:0">Przyjęcie zlecenia</h2>
+    <div class="seg" role="radiogroup" aria-label="Punkt">
+      <label><input type="radio" name="punkt" value="SADYBA" checked>SADYBA</label>
+      <label><input type="radio" name="punkt" value="SKOROSZE">SKOROSZE</label>
+    </div>
     <div class="seg" role="radiogroup" aria-label="Rodzaj zlecenia">
       <label><input type="radio" name="tryb" value="PEŁNE" checked>PEŁNE</label>
       <label><input type="radio" name="tryb" value="SKRÓCONE">SKRÓCONE</label>
     </div>
   </div>
-  <div class="row r3">
-    <div><label class="f" for="dataPrzyjecia">Data przyjęcia</label><input id="dataPrzyjecia" type="date" required></div>
-    <div><span class="lab" id="punktL">Punkt</span>
-      <div class="seg" role="radiogroup" aria-labelledby="punktL">
-        <label><input type="radio" name="punkt" value="SADYBA" checked>SADYBA</label>
-        <label><input type="radio" name="punkt" value="SKOROSZE">SKOROSZE</label>
-      </div></div>
+  <div class="row">
     <div><label class="f" for="numerek">Numer zlecenia</label>
-      <div class="numwrap"><input id="numerek" type="text" inputmode="numeric" maxlength="4" placeholder="nr" aria-describedby="numerMsg numerPelny" enterkeyhint="next">
+      <div class="numwrap"><input id="numerek" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="nr" aria-describedby="numerMsg numerPelny" enterkeyhint="done">
       <output id="numerPelny" aria-live="polite"></output></div>
+      <div class="chips quick"><button type="button" class="chip sm" id="nextNr" title="Wpisz następny wolny numer">Następny</button></div>
       <div class="msg" id="numerMsg" role="alert"></div></div>
   </div>
-  <div class="row r3">
-    <div><label class="f" for="dataOdbioru">Data odbioru</label><input id="dataOdbioru" type="date"></div>
-    <div class="sk-hide"><label class="f" for="telefon">Telefon</label><input id="telefon" type="tel" inputmode="tel" placeholder="np. 600 100 200"></div>
-    <div class="sk-hide" style="display:flex;flex-direction:column;justify-content:flex-end"><button type="button" class="btn" id="drukuj">Drukuj</button></div>
+  <div class="row sk-hide"><div><span class="lab" id="rzeczL">Rzecz</span>
+    <div class="chips c2" role="group" aria-labelledby="rzeczL" id="rzeczChips"></div>
+    <select id="rzecz" hidden tabindex="-1" aria-hidden="true"></select></div></div>
+  <div class="row sk-hide"><div><label class="f" for="usluga">Usługa</label><select id="usluga"></select></div></div>
+  <div class="row"><div><span class="lab" id="wykL">Krawcowa</span>
+    <div class="chips c3" role="group" aria-labelledby="wykL" id="wykChips"></div>
+    <select id="wykonawca" hidden tabindex="-1" aria-hidden="true"></select></div></div>
+  <div class="row rc2">
+    <div><label class="f" for="koszt">Koszt (zł)</label><input id="koszt" type="text" inputmode="decimal" placeholder="0" enterkeyhint="done"></div>
+    <div><label class="f" for="ilosc">Ilość</label>
+      <div class="step"><button type="button" class="btn" data-step="-1" aria-label="Ilość mniej">−</button><input id="ilosc" type="text" inputmode="numeric" value="1"><button type="button" class="btn" data-step="1" aria-label="Ilość więcej">+</button></div></div>
   </div>
-  <div class="row r3">
-    <div class="sk-hide"><label class="f" for="rzecz">Rzecz</label><select id="rzecz"></select></div>
-    <div class="sk-hide"><label class="f" for="usluga">Usługa</label><select id="usluga"></select></div>
-    <div><label class="f" for="wykonawca">Krawcowa</label><select id="wykonawca"></select></div>
+  <div class="row"><div><label class="f" for="dataOdbioru">Data odbioru</label><input id="dataOdbioru" type="date">
+    <div class="chips quick" role="group" aria-label="Szybki wybór daty odbioru" id="odbQuick">
+      <button type="button" class="chip sm" data-days="1">Jutro</button><button type="button" class="chip sm" data-days="3">Za 3 dni</button><button type="button" class="chip sm" data-days="7">Za tydzień</button><button type="button" class="chip sm" data-days="14">Za 2 tygodnie</button>
+    </div></div></div>
+  <div class="row r2 sk-hide">
+    <div><label class="f" for="klient">Klient</label><input id="klient" type="text" placeholder="imię i nazwisko" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
+    <div><label class="f" for="telefon">Telefon</label><input id="telefon" type="tel" inputmode="tel" placeholder="np. 600 100 200" enterkeyhint="done"></div>
   </div>
-  <hr>
-  <div class="row rc">
-    <div><label class="f" for="koszt">Koszt</label><input id="koszt" type="text" inputmode="decimal" placeholder="0"></div>
-    <div><label class="f" for="ilosc">Ilość</label><input id="ilosc" type="text" inputmode="numeric" value="1"></div>
-    <div class="sk-hide"><label class="f" for="korekta">Korekta</label><select id="korekta"><option>NORMALNA</option><option>EXPRES</option><option>RABAT</option></select></div>
-    <div class="sk-hide" id="rabatWrap" hidden><label class="f" for="rabat">Kwota rabatu</label><input id="rabat" type="text" inputmode="decimal" placeholder="0"></div>
-    <div class="sk-hide"><label class="f" for="korektaReczna">Korekta ręczna</label><input id="korektaReczna" type="text" inputmode="text" placeholder="np. -5,5"></div>
-    <div class="sk-hide"><label class="f" for="zaliczka">Zaliczka</label><input id="zaliczka" type="text" inputmode="decimal" placeholder="0"></div>
-    <div><label class="f" for="doZaplaty">Do zapłaty</label><input id="doZaplaty" class="total" type="text" readonly tabindex="-1"><div class="nadp" id="nadplata" aria-live="polite"></div></div>
+  <div class="row sk-hide"><div><span class="lab" id="formaL">Forma opłaty</span>
+    <div class="chips c2" role="group" aria-labelledby="formaL" id="formaChips"></div>
+    <select id="formaOplaty" hidden tabindex="-1" aria-hidden="true"></select></div></div>
+  <div class="row rc2 sk-hide">
+    <div><label class="f" for="zaliczka">Zaliczka (zł)</label><input id="zaliczka" type="text" inputmode="decimal" placeholder="0" enterkeyhint="done"></div>
   </div>
-  <div class="row r3 sk-hide">
-    <div><label class="f" for="formaOplaty">Forma opłaty</label><select id="formaOplaty"></select></div>
-    <div><label class="f" for="klient">Klient</label><input id="klient" type="text" placeholder="imię i nazwisko" autocomplete="off"></div>
-    <div><label class="f" for="uwaga">Uwagi</label><input id="uwaga" type="text" placeholder="opcjonalnie"></div>
-  </div>
+  <details class="more" id="more"><summary>Więcej opcji <span id="moreSum"></span></summary>
+    <div class="row r2">
+      <div><label class="f" for="dataPrzyjecia">Data przyjęcia</label><input id="dataPrzyjecia" type="date" required></div>
+      <div class="sk-hide"><label class="f" for="korekta">Korekta</label><select id="korekta"><option>NORMALNA</option><option>EXPRES</option><option>RABAT</option></select></div>
+    </div>
+    <div class="row r2 sk-hide">
+      <div id="rabatWrap" hidden><label class="f" for="rabat">Kwota rabatu</label><input id="rabat" type="text" inputmode="decimal" placeholder="0"></div>
+      <div><label class="f" for="korektaReczna">Korekta ręczna</label><input id="korektaReczna" type="text" inputmode="text" placeholder="np. -5,5"></div>
+    </div>
+    <div class="row sk-hide"><div><label class="f" for="uwaga">Uwagi</label><input id="uwaga" type="text" placeholder="opcjonalnie"></div></div>
+  </details>
   <div class="msg" id="formMsg" role="alert"></div>
-  <div class="saveblock">
-    <div><small>Numer</small><b id="sbNr">—</b></div>
-    <div class="pay"><small>Do zapłaty</small><b id="sbPay">0</b></div>
-    <button type="submit" id="save">Zapisz<br>zlecenie</button>
-  </div>
   <div class="preview" id="preview" aria-label="Podgląd zlecenia"></div>
+  <div class="savebar">
+    <div class="amt"><small>Do zapłaty</small><b id="sbPay">0 zł</b><span class="nadp" id="nadplata" aria-live="polite"></span></div>
+    <button type="button" class="btn sk-hide" id="drukuj">Drukuj</button>
+    <button type="submit" class="btn pri" id="save">Zapisz</button>
+  </div>
 </form>
 <div class="card">
   <h2>Przyjęte dziś</h2>
@@ -285,16 +375,29 @@ body.skr .sk-hide{display:none!important}
   <div class="vstack">
     <div id="w7d"><label class="f" for="d7">Dzień</label><input id="d7" type="date"></div>
     <div id="w7m" hidden><label class="f" for="m7">Miesiąc</label><input id="m7" type="month"></div>
+    <div id="w7y" hidden><label class="f" for="y7">Rok</label><input id="y7" type="text" inputmode="numeric" maxlength="4"></div>
     <div><label class="f" for="f7">Krawcowa</label><select id="f7" class="kfilter"></select></div>
   </div>
   <div id="r7"></div>
 </div></section>
 
 <!-- ============ 8. PULPIT ============ -->
-<section id="s8" role="tabpanel" hidden><div class="card">
-  <div class="kpi" id="r8"></div>
-  <p class="hint" style="margin-top:12px">Zawartość pulpitu do potwierdzenia (16.K). Na razie: liczby zleceń według statusu.</p>
-</div></section>
+<section id="s8" role="tabpanel" hidden class="dash">
+<div class="card">
+  <div class="sub" id="per8" role="group" aria-label="Okres">
+    <button type="button" data-p="d" aria-pressed="false">Dziś</button>
+    <button type="button" data-p="7" aria-pressed="true">7 dni</button>
+    <button type="button" data-p="30" aria-pressed="false">30 dni</button>
+    <button type="button" data-p="m" aria-pressed="false">Ten miesiąc</button>
+  </div>
+  <div class="row rc2" style="margin:0">
+    <div><label class="f" for="p8">Punkt</label><select id="p8"><option value="">Oba punkty</option><option>SADYBA</option><option>SKOROSZE</option></select></div>
+    <div><label class="f" for="f8">Krawcowa</label><select id="f8" class="kfilter"></select></div>
+  </div>
+</div>
+<div id="r8"></div>
+<p class="hint">Zawartość pulpitu wstępna (16.K). Kwoty liczone jak w raportach: wartość zleceń według daty przyjęcia.</p>
+</section>
 
 <!-- ============ 9. ADMIN ============ -->
 <section id="s9" role="tabpanel" hidden>
@@ -326,6 +429,8 @@ body.skr .sk-hide{display:none!important}
 </section>
 </div>
 
+<nav class="bnav" id="bnav" aria-label="Menu główne"></nav>
+<div id="sheet" class="dlg sheet" hidden role="dialog" aria-modal="true" aria-label="Wszystkie sekcje"><div class="box"><div class="grid2" id="sheetB"></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="acts" id="dlgA"></div></div></div>
 <div id="printArea"></div>
@@ -429,7 +534,8 @@ function odbClass(o) {
   if (!o.dataOdbioru) return '';
   return o.dataOdbioru < today() ? 'o-late' : o.dataOdbioru === today() ? 'o-today' : '';
 }
-const searchHit = (o, q) => !q || [o.numer, o.rzecz, o.usluga, o.telefon, o.klient].some(v => fold(v).includes(q));
+const searchHit = (o, q) => { if (!q) return true; const dq = /^[\d\s+-]+$/.test(q) ? q.replace(/\D/g, '') : '';
+  return [o.numer, o.rzecz, o.usluga, o.telefon, o.klient].some(v => fold(v).includes(q)) || (dq.length >= 3 && String(o.telefon || '').replace(/\D/g, '').includes(dq)); };
 const kwHit = (o, kw) => !kw || fold(o.wykonawca) === kw;
 const byNr = (a, b) => String(a.numer).localeCompare(String(b.numer), 'pl', { numeric: true });
 
@@ -478,11 +584,21 @@ const api = IS_GAS ? {
 function sampleOrders() {
   const d = today(), mmyy = d.slice(5, 7) + d.slice(2, 4);
   const b = { korektaReczna: '', rabat: '', dataWykonania: '', dataWydania: '', dataOplaty: '', dataOplatyZNieoplaconej: '', wykonane: 'nie', wydane: 'nie', zlecenie: 'PEŁNE', uwaga: '', klient: '', zaliczka: '' };
-  return [
+  const hist = [];
+  const R = [['SPODNIE', 'Skracanie proste wąskie', '65'], ['SUKIENKA', 'Skracanie', '85'], ['MARYNARKA / ŻAKIET', 'Zwężenie rękaw', '80'], ['KOSZULĘ', 'Skracanie rękawów', '85'], ['SPODNIE', 'Wymiana suwaka', '65'], ['PŁASZCZ / KURTKA', 'Skracanie rękawów', '95'], ['SPÓDNICA', 'Skracanie wąska', '79']];
+  const K = ['Joanna', 'Irena', 'SWIETŁANA', 'Agnieszka', 'Ludmiła'], FO = ['GOTÓWKĄ', 'KARTĄ', 'BLIK', 'KARTĄ', 'NIEOPŁACONE'];
+  for (let i = 1; i <= 26; i++) {
+    const dd = new Date(); dd.setDate(dd.getDate() - Math.round(i * 1.1)); const dp = ymd(dd), r = R[i % R.length], pk = i % 3 ? 'SADYBA' : 'SKOROSZE';
+    const od = new Date(dd); od.setDate(od.getDate() + 5); const dod = ymd(od), done = i > 3, out = i > 6 && i % 5;
+    const mm = dp.slice(5, 7) + dp.slice(2, 4), nk = String(100 + i), fo = out ? FO[i % 4] : FO[i % 5];
+    hist.push(Object.assign({}, b, { id: newId(), dataPrzyjecia: dp, punkt: pk, numerek: nk, numer: PREFIX[pk] + '/' + mm + '/' + nk.padStart(4, '0'), rzecz: r[0], usluga: r[1], ilosc: String(1 + (i % 4 === 0)), wykonawca: K[i % K.length], koszt: r[2], korekta: 'NORMALNA', formaOplaty: fo,
+      telefon: '600 ' + String(200 + i) + ' ' + String(300 + i), dataOdbioru: dod, wykonane: done ? 'tak' : 'nie', dataWykonania: done ? dod : '', wydane: out ? 'tak' : 'nie', dataWydania: out ? dod : '', dataOplaty: fo !== 'NIEOPŁACONE' ? dp : '' }));
+  }
+  return hist.concat([
     Object.assign({}, b, { id: newId(), dataPrzyjecia: d, punkt: 'SADYBA', numerek: '1', numer: 'SA/' + mmyy + '/0001', rzecz: 'SPODNIE', usluga: 'Skrócenie z mankietem', ilosc: '1', wykonawca: 'Joanna', koszt: '75', korekta: 'NORMALNA', formaOplaty: 'GOTÓWKĄ', telefon: '600 100 200', dataOdbioru: d, dataOplaty: d, klient: 'Anna Kowalska' }),
     Object.assign({}, b, { id: newId(), dataPrzyjecia: d, punkt: 'SKOROSZE', numerek: '7', numer: 'SK/' + mmyy + '/0007', rzecz: 'PŁASZCZ / KURTKA', usluga: 'Skracanie rękawów', ilosc: '1', wykonawca: 'SWIETŁANA', koszt: '142,5', korekta: 'EXPRES', korektaReczna: '-2,5', formaOplaty: 'NIEOPŁACONE', dataOdbioru: d, wykonane: 'tak', dataWykonania: d, zaliczka: '40' }),
     Object.assign({}, b, { id: newId(), dataPrzyjecia: '2026-11-30', punkt: 'SADYBA', numerek: '89', numer: 'SAD-20261130-089', rzecz: 'Marynarka', usluga: 'Podszycie rękawów', ilosc: '1', wykonawca: 'Zespół pracowni — SADYBA', koszt: '69', korekta: '', formaOplaty: 'Gotówka', dataOdbioru: '2026-12-04', wykonane: 'tak', dataWykonania: '2026-12-03', dataOplaty: '2026-11-30' })
-  ];
+  ]);
 }
 
 /* ---------- Stan ---------- */
@@ -509,9 +625,31 @@ $('conn').addEventListener('click', load);
 
 /* ---------- Zakładki ---------- */
 $('tabs').innerHTML = SEKCJE.map(([id, n, l]) => `<button role="tab" id="t-${id}" data-t="${id}" aria-controls="${id}" aria-selected="false"><span class="n">${n}</span>${esc(l)}</button>`).join('');
+const IC = {
+  s1: '<path d="M12 5v14M5 12h14"/>',
+  s2: '<path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/>',
+  s3: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  s8: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
+};
+const BNAV = [['s1', 'Przyjęcie'], ['s2', 'Realizacja'], ['s3', 'Wydania'], ['s8', 'Pulpit'], ['more', 'Więcej']];
+$('bnav').innerHTML = BNAV.map(([id, l]) => `<button type="button" data-t="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[id]}</svg>${esc(l)}</button>`).join('');
+function openSheet() {
+  $('sheetB').innerHTML = SEKCJE.map(([id, n, l]) => `<button type="button" class="btn" data-t="${id}"${id === TAB ? ' aria-current="page"' : ''}>${n}. ${esc(l)}</button>`).join('');
+  $('sheet').hidden = false; $('sheetB').querySelector('[aria-current]')?.focus();
+}
+const closeSheet = () => { $('sheet').hidden = true; };
+$('bnav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t === 'more') openSheet(); else showTab(b.dataset.t); });
+$('sheet').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { closeSheet(); showTab(b.dataset.t); } else if (e.target === $('sheet')) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
 function showTab(id) {
   if (!SEKCJE.some(s => s[0] === id)) id = 's1';
+  if (TAB !== id) window.scrollTo(0, 0);
   TAB = id;
+  const inBar = BNAV.some(b => b[0] === id);
+  document.querySelectorAll('#bnav button').forEach(b => { if (b.dataset.t === id || (!inBar && b.dataset.t === 'more')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.body.classList.toggle('on-s1', id === 's1');
+  $('secT').textContent = SEKCJE.find(s => s[0] === id)[2];
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === id)));
   SEKCJE.forEach(([s]) => $(s).hidden = s !== id);
   renderTab();
@@ -541,8 +679,40 @@ function fillSelects() {
   $('wykonawca').innerHTML = opt('', '— wybierz —') + DANE.pracownicy.filter(p => p.pracuje).map(p => opt(p.imie, p.imie, p.imie === w)).join('');
   $('formaOplaty').innerHTML = DANE.formy.map(x => opt(x.nazwa, x.nazwa, f ? x.nazwa === f : x.nazwa === 'GOTÓWKĄ')).join('');
   fillUslugi(u);
+  renderChips();
   document.querySelectorAll('.kfilter').forEach(s => { const v = s.value; s.innerHTML = opt('', 'Wszystkie') + DANE.pracownicy.map(p => opt(p.imie, p.imie + (p.pracuje ? '' : ' (zwolniona)'), p.imie === v)).join(''); });
 }
+/** Przyciski zamiast list: Rzecz, Krawcowa, Forma opłaty (ukryte <select> trzymają wartość). */
+function renderChips() {
+  const ch = (sel, cls) => [...$(sel).options].filter(o => o.value).map(o => `<button type="button" class="chip${cls || ''}" data-v="${esc(o.value)}" aria-pressed="${o.value === $(sel).value}">${esc(o.textContent)}</button>`).join('');
+  $('rzeczChips').innerHTML = ch('rzecz'); $('wykChips').innerHTML = ch('wykonawca'); $('formaChips').innerHTML = ch('formaOplaty');
+}
+function syncChips() {
+  [['rzeczChips', 'rzecz'], ['wykChips', 'wykonawca'], ['formaChips', 'formaOplaty']].forEach(([c, s]) =>
+    $(c).querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === $(s).value))));
+}
+[['rzeczChips', 'rzecz'], ['wykChips', 'wykonawca'], ['formaChips', 'formaOplaty']].forEach(([c, s]) => $(c).addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const v = s === 'formaOplaty' || $(s).value !== b.dataset.v ? b.dataset.v : '';  // ponowne dotknięcie odznacza (oprócz formy opłaty)
+  $(s).value = v; $(s).dispatchEvent(new Event('change', { bubbles: true }));
+  if (s === 'rzecz' && v) setTimeout(() => $('usluga').focus(), 0);
+}));
+document.querySelector('.step').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b) return;
+  const v = Math.max(1, (parseInt(F('ilosc'), 10) || 0) + +b.dataset.step); $('ilosc').value = String(v); renderForm();
+});
+$('odbQuick').addEventListener('click', e => {
+  const b = e.target.closest('[data-days]'); if (!b) return;
+  const base = new Date((F('dataPrzyjecia') || today()) + 'T12:00'); base.setDate(base.getDate() + +b.dataset.days);
+  $('dataOdbioru').value = ymd(base); renderForm();
+});
+/** Następny wolny numer dla punktu i miesiąca daty przyjęcia. */
+function nextNumer() {
+  const pre = numerPelny(punkt(), F('dataPrzyjecia'), '1').slice(0, -4); if (!pre) return '';
+  let mx = 0; ZL.forEach(o => { if (String(o.numer).startsWith(pre)) mx = Math.max(mx, parseInt(o.numerek || String(o.numer).slice(pre.length), 10) || 0); });
+  return String(Math.min(9999, mx + 1));
+}
+$('nextNr').addEventListener('click', () => { $('numerek').value = nextNumer(); renderForm(); });
 function fillUslugi(sel) {
   const r = F('rzecz'), list = DANE.uslugi.filter(u => u.rzecz === r);
   $('usluga').innerHTML = opt('', r ? '— wybierz —' : 'najpierw wybierz rzecz') + list.map(u => opt(u.nazwa, u.nazwa + ' – ' + fmt(num(u.cena)) + ' zł', u.nazwa === sel)).join('');
@@ -591,10 +761,14 @@ function renderForm(showAll) {
     const bad = !!e[id] && (showAll || dup && id === 'numerek' || (id !== 'numerek' && $(id).value !== ''));
     $(id).classList.toggle('bad', bad); $(id).setAttribute('aria-invalid', String(bad));
   });
-  $('doZaplaty').value = fmt(pay) + ' zł';
+  $('wykChips').classList.toggle('bad', !!e.wykonawca && !!showAll);
+  syncChips();
   $('nadplata').textContent = nad ? 'Nadpłata: ' + fmt(nad) + ' zł' : '';
-  $('sbNr').textContent = o.numer || '—'; $('sbPay').textContent = fmt(pay) + ' zł';
-  $('save').disabled = dup;
+  $('sbPay').textContent = fmt(pay) + ' zł';
+  const nx = nextNumer(); $('nextNr').hidden = !nx || (!!o.numerek && !dup); $('nextNr').textContent = 'Następny wolny: ' + (nx ? nx.padStart(4, '0') : '');
+  const extra = [o.dataPrzyjecia && o.dataPrzyjecia !== today() ? 'przyjęto ' + dpl(o.dataPrzyjecia) : '', !skr && o.korekta !== 'NORMALNA' ? o.korekta : '', !skr && o.korektaReczna ? 'korekta ' + o.korektaReczna : '', !skr && o.uwaga ? 'uwagi' : ''].filter(Boolean);
+  $('moreSum').innerHTML = extra.length ? `<span class="tag ok">${esc(extra.join(' · '))}</span>` : '';
+  $('save').disabled = dup || saving;
   if (showAll) $('formMsg').textContent = Object.values(e).filter(m => m !== 'TAKI NUMER JUŻ ISTNIEJE').join(' ');
   else if (!Object.keys(e).length) $('formMsg').textContent = '';
   const kr = n0(o.korektaReczna);
@@ -622,7 +796,11 @@ let saving = false;
 $('form').addEventListener('submit', ev => {
   ev.preventDefault(); if (saving) return;
   const e = renderForm(true);
-  if (Object.keys(e).length) { $(Object.keys(e)[0]).focus(); return; }
+  if (Object.keys(e).length) {
+    const k = Object.keys(e)[0], el = { wykonawca: $('wykChips').querySelector('.chip'), rzecz: $('rzeczChips').querySelector('.chip') }[k] || $(k);
+    if ($('more').contains(el)) $('more').open = true;
+    if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } return;
+  }
   const o = Object.assign({ id: newId() }, current());
   if (o.zlecenie === 'PEŁNE' && oplacone(o)) o.dataOplaty = o.dataPrzyjecia;
   saving = true; $('save').disabled = true;
@@ -630,7 +808,11 @@ $('form').addEventListener('submit', ev => {
     ['numerek', 'telefon', 'koszt', 'rabat', 'korektaReczna', 'uwaga', 'dataOdbioru', 'klient', 'zaliczka'].forEach(id => $(id).value = '');
     $('ilosc').value = '1'; $('korekta').value = 'NORMALNA'; prevKorekta = 'NORMALNA'; $('usluga').value = ''; $('formaOplaty').value = 'GOTÓWKĄ';
     $('formMsg').textContent = '';
-    apply(r); toast('✓ Zapisano ' + o.numer + ' – do zapłaty ' + fmt(doZaplaty(o)) + ' zł'); $('numerek').focus();
+    $('more').open = false; $('dataPrzyjecia').value = today();
+    apply(r);
+    $('lastSaved').innerHTML = `<span>✓ Zapisano ${esc(o.numer)} · ${fmt(doZaplaty(o))} zł</span>${o.zlecenie === 'PEŁNE' ? '<button type="button" class="btn" data-print-last>Drukuj</button>' : ''}`;
+    $('lastSaved').dataset.id = o.id; $('lastSaved').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, err => { $('formMsg').textContent = errMsg(err); }).finally(() => { saving = false; renderForm(); });
 });
 function renderToday() {
@@ -640,6 +822,8 @@ function renderToday() {
     `<li><span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga].filter(Boolean).join(' · ') || o.zlecenie)} · ${esc(o.ilosc)} · ${esc(dpl(o.dataOdbioru) || '—')}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(doZaplaty(o))}</span><button type="button" class="ico" data-print="${esc(o.id)}" aria-label="Drukuj ${esc(o.numer)}">Druk</button></li>`).join('')
     : '<li class="empty">Dziś nie przyjęto jeszcze zleceń.</li>';
 }
+$('lastSaved').addEventListener('click', e => { if (e.target.closest('[data-print-last]')) printOrder(ZL.find(o => o.id === $('lastSaved').dataset.id)); });
+$('numerek').addEventListener('focus', () => { $('lastSaved').hidden = true; });
 $('todayList').addEventListener('click', e => { const b = e.target.closest('[data-print]'); if (b) printOrder(ZL.find(o => o.id === b.dataset.print)); });
 
 /* ---------- Drukuj: potwierdzenie dla klienta (decyzja B) ---------- */
@@ -706,7 +890,7 @@ function renderWydania() {
     const paid = oplacone(o), out = o.wydane === 'tak';
     return `<div class="job" data-id="${esc(o.id)}"><div>${jobRows(o).replace('<span class="tag">NIEOPŁACONE</span>', '')}` +
       `<div class="r" style="margin-top:4px"><span>${paid ? '<span class="tag ok">Opłacone</span>' : '<span class="tag">NIEOPŁACONE</span>'}</span>${out ? `<span>Wydano ${esc(dpl(o.dataWydania))}</span>` : `<span class="odb ${odbClass(o)}" style="display:inline-block">Odbiór ${esc(dpl(o.dataOdbioru) || '—')}</span>`}</div>` +
-      (paid ? '' : `<div class="paybox" style="margin-top:6px"><span style="font-size:14px;font-weight:600">Płatność ${fmt(doZaplaty(o))} zł:</span><select data-forma aria-label="Forma opłaty">${formy.map(f => opt(f.nazwa, f.nazwa)).join('')}</select><button type="button" class="btn pri sm" data-pay>Zapisz płatność</button></div>`) +
+      (paid ? '' : `<div class="paybox" style="margin-top:6px"><span style="font-size:14px;font-weight:600">Klient płaci ${fmt(doZaplaty(o))} zł – wybierz formę:</span><div class="paychips" role="group" aria-label="Forma opłaty ${esc(o.numer)}">${formy.map(f => `<button type="button" class="chip" data-pay="${esc(f.nazwa)}">${esc(f.nazwa)}</button>`).join('')}</div></div>`) +
       `</div><div class="acts">` +
       (out ? `<button type="button" class="btn" data-unout ${paid ? '' : 'disabled'}>Odznacz jako wydane</button>` : `<button type="button" class="btn pri" data-out ${paid ? '' : 'disabled'} title="${paid ? '' : 'Najpierw zapisz płatność'}">Oznacz jako wydane</button>`) +
       `<button type="button" class="btn dan" data-rekl>Reklamacja</button><button type="button" class="btn" data-print>Drukuj</button></div></div>`;
@@ -715,7 +899,8 @@ function renderWydania() {
 $('q3').addEventListener('input', renderWydania); $('h3').addEventListener('change', renderWydania);
 $('r3').addEventListener('click', async e => {
   const card = e.target.closest('.job'); if (!card) return; const o = ZL.find(x => x.id === card.dataset.id), t = today();
-  if (e.target.closest('[data-pay]')) run(api.updateOrder(o.id, { formaOplaty: card.querySelector('[data-forma]').value, dataOplaty: t, dataOplatyZNieoplaconej: t }), '✓ Zapisano płatność ' + o.numer);
+  const pb = e.target.closest('[data-pay]');
+  if (pb) { pb.disabled = true; run(api.updateOrder(o.id, { formaOplaty: pb.dataset.pay, dataOplaty: t, dataOplatyZNieoplaconej: t }), '✓ Zapłacono ' + pb.dataset.pay + ' – możesz wydać ' + o.numer); }
   if (e.target.closest('[data-out]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'tak', dataWydania: t }), '✓ ' + o.numer + ' wydane');
   if (e.target.closest('[data-unout]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'nie', dataWydania: '' }), 'Cofnięto wydanie ' + o.numer);
   if (e.target.closest('[data-print]')) printOrder(o);
@@ -764,7 +949,8 @@ const dates = o => [['przyjęto', o.dataPrzyjecia], ['zrealizowano', o.dataWykon
 const repList = l => l.length ? '<ul class="list">' + l.slice().sort(byNr).map(o => `<li><span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga, o.ilosc, o.wykonawca].filter(Boolean).join(' · '))} · ${esc(dates(o))}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(wartosc(o))}</span><span></span></li>`).join('') + '</ul>' : '<div class="empty">Brak zleceń.</div>';
 function renderRaporty() {
   if (!F('d7')) $('d7').value = today(); if (!F('m7')) $('m7').value = today().slice(0, 7);
-  $('w7d').hidden = RAP !== 'd'; $('w7m').hidden = !(RAP === 'm' || RAP === 'z');
+  if (!F('y7')) $('y7').value = today().slice(0, 4);
+  $('w7d').hidden = RAP !== 'd'; $('w7m').hidden = !(RAP === 'm' || RAP === 'z'); $('w7y').hidden = RAP !== 'y';
   const kw = fold(F('f7')), all = ZL.filter(o => kwHit(o, kw));
   if (RAP === 'd') {
     const d = F('d7'), przy = all.filter(o => o.dataPrzyjecia === d), zrob = all.filter(o => o.dataWykonania === d), wyd = all.filter(o => o.dataWydania === d);
@@ -781,19 +967,82 @@ function renderRaporty() {
           `<tr class="day"><td colspan="3">KWOTA ZA DZIEŃ ${esc(dpl(d))}</td><td class="n">${fmt(s)}</td><td></td></tr>`; }).join('') +
       `</tbody><tfoot><tr><td colspan="3">SUMA MIESIĘCZNA</td><td class="n">${fmt(tot)}</td><td></td></tr></tfoot></table></div>` : '<div class="empty">Brak zrobionych zleceń w tym miesiącu.</div>';
   } else {
-    $('r7').innerHTML = `<div class="todo">${RAP === 'm' ? 'Raport miesięczny' : 'Raport roczny'}: zakres, pola i kwoty do potwierdzenia (16.I). Filtr po krawcowej już działa.</div>`;
+    // Wstępnie (16.I): zlecenia według daty przyjęcia, dzień po dniu (miesięczny) albo miesiąc po miesiącu (roczny).
+    const mo = RAP === 'm', key = mo ? F('m7') : String(F('y7')).replace(/\D/g, '').slice(0, 4);
+    const l = all.filter(o => (o.dataPrzyjecia || '').startsWith(key));
+    const MN = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+    const keys = mo ? (key ? monthDays(key) : []) : MN.map((_, i) => key + '-' + String(i + 1).padStart(2, '0'));
+    const rows = keys.map(k => { const g = l.filter(o => o.dataPrzyjecia.startsWith(k)); return { k, n: g.length, q: kwoty(g) }; });
+    const tot = kwoty(l), now = today();
+    const lab = k => mo ? dpl(k) : MN[+k.slice(5) - 1];
+    $('r7').innerHTML = (!key ? '<div class="empty">Wybierz okres.</div>' :
+      sumHtml(tot) + `<div class="card" style="box-shadow:none"><h3 style="font-size:15px">Wartość przyjęć ${mo ? 'dziennie' : 'miesięcznie'}</h3>` +
+      barsV(rows.map(r => ({ l: mo ? String(+r.k.slice(8)) : MN[+r.k.slice(5) - 1].slice(0, 3), t: lab(r.k), v: r.q.suma, hi: mo ? r.k === now : r.k === now.slice(0, 7) })), ' zł') + '</div>' +
+      `<div class="scroll"><table><thead><tr><th>${mo ? 'Dzień' : 'Miesiąc'}</th><th class="n">Zleceń</th><th class="n">Wartość</th><th class="n">Otrzymano</th><th class="n">Pozostało</th></tr></thead><tbody>` +
+      rows.filter(r => r.n || !mo).map(r => `<tr><td>${esc(lab(r.k))}</td><td class="n">${r.n}</td><td class="n">${fmt(r.q.suma)}</td><td class="n">${fmt(r.q.otrz)}</td><td class="n">${fmt(r.q.poz)}</td></tr>`).join('') +
+      `</tbody><tfoot><tr><td>RAZEM</td><td class="n">${l.length}</td><td class="n">${fmt(tot.suma)}</td><td class="n">${fmt(tot.otrz)}</td><td class="n">${fmt(tot.poz)}</td></tr></tfoot></table></div>` +
+      '<p class="hint">Zakres raportu wstępny (16.I): zlecenia według daty przyjęcia.</p>');
   }
 }
 $('sub7').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; RAP = b.dataset.r; $('sub7').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderRaporty(); });
-['d7', 'm7', 'f7'].forEach(id => $(id).addEventListener('change', renderRaporty));
+['d7', 'm7', 'y7', 'f7'].forEach(id => $(id).addEventListener('change', renderRaporty));
 
 /* =================== 8. PULPIT =================== */
-function renderPulpit() {
-  const c = s => ZL.filter(o => status(o) === s).length, t = today();
-  $('r8').innerHTML = [['Do zrobienia', c('todo')], ['Zrealizowane, do wydania', c('done')], ['Wydane', c('out')],
-    ['Nieopłacone (niewydane)', ZL.filter(o => !oplacone(o) && o.wydane !== 'tak').length], ['Po terminie odbioru', ZL.filter(o => o.wydane !== 'tak' && o.dataOdbioru && o.dataOdbioru < t).length],
-    ['Przyjęte dziś', ZL.filter(o => o.dataPrzyjecia === t).length]].map(([l, v]) => `<div><b>${v}</b><small>${esc(l)}</small></div>`).join('');
+/* Wykresy jako wbudowany SVG: działa bez internetu i w ramce Apps Script. */
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
+const range = (from, to) => { const out = []; for (let d = from; d <= to; d = addDays(d, 1)) out.push(d); return out; };
+function barsV(items, unit) {
+  const W = 340, H = 130, n = items.length || 1, bw = W / n, mx = Math.max(1, ...items.map(i => i.v)), step = Math.ceil(n / 10);
+  const bars = items.map((it, i) => { const h = Math.round(it.v / mx * (H - 14)), x = i * bw + bw * .15, w = bw * .7;
+    return `<g><title>${esc(it.t)}: ${fmt(it.v)}${unit}</title><rect x="${x.toFixed(1)}" y="${H - Math.max(h, it.v ? 2 : 0)}" width="${w.toFixed(1)}" height="${Math.max(h, it.v ? 2 : 0)}" rx="3" fill="${it.hi ? 'var(--accent)' : '#7fbf9c'}"/>` +
+      (i % step === 0 || it.hi ? `<text class="ax" x="${(x + w / 2).toFixed(1)}" y="${H + 13}" text-anchor="middle">${esc(it.l)}</text>` : '') + '</g>'; }).join('');
+  const sum = items.map(i => i.t + ' ' + fmt(i.v) + unit).join(', ');
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="${esc(sum)}"><line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/><text class="mx" x="0" y="9">maks. ${fmt(mx)}${unit}</text>${bars}</svg></div>`;
 }
+const barsH = (items, unit) => { const mx = Math.max(1, ...items.map(i => i.v));
+  return items.length ? items.map(i => `<div class="hb"><span title="${esc(i.l)}">${esc(i.l)}</span><div class="t" aria-hidden="true"><i style="width:${(i.v / mx * 100).toFixed(1)}%"></i></div><b>${fmt(i.v)}${unit}</b></div>`).join('') : '<div class="empty">Brak danych.</div>'; };
+const groupSum = (list, key, val) => { const m = new Map(); list.forEach(o => { const k = key(o) || '—'; m.set(k, (m.get(k) || 0) + val(o)); }); return [...m].map(([l, v]) => ({ l, v: r2(v) })).sort((a, b) => b.v - a.v); };
+let PER = '7';
+function renderPulpit() {
+  const t = today(), pk = F('p8'), kw = fold(F('f8'));
+  const base = ZL.filter(o => (!pk || o.punkt === pk) && kwHit(o, kw));
+  const from = PER === 'd' ? t : PER === 'm' ? t.slice(0, 8) + '01' : addDays(t, -(+PER - 1));
+  const inP = base.filter(o => o.dataPrzyjecia >= from && o.dataPrzyjecia <= t), k = kwoty(inP);
+  const open = base.filter(o => o.wydane !== 'tak');
+  const late = open.filter(o => o.dataOdbioru && o.dataOdbioru < t), dzis = open.filter(o => o.dataOdbioru === t);
+  const todo = base.filter(o => status(o) === 'todo').length, done = base.filter(o => status(o) === 'done').length;
+  const nieopl = open.filter(o => !oplacone(o));
+  const days = range(PER === 'd' ? addDays(t, -6) : from, t);
+  const perDay = days.map(d => ({ l: d.slice(8) === '01' || days.length <= 7 ? d.slice(8) + '.' + d.slice(5, 7) : String(+d.slice(8)), t: dpl(d), v: r2(kwoty(base.filter(o => o.dataPrzyjecia === d)).suma), hi: d === t }));
+  const kp = (l, v, cls, go, u) => go ? `<button type="button" class="${cls}" data-go="${go}"><small>${esc(l)}</small><b>${v}</b>${u ? `<span class="u">${esc(u)}</span>` : ''}</button>`
+    : `<div class="${cls}"><small>${esc(l)}</small><b>${v}</b>${u ? `<span class="u">${esc(u)}</span>` : ''}</div>`;
+  const att = late.concat(dzis).sort((a, b) => (a.dataOdbioru).localeCompare(b.dataOdbioru) || byNr(a, b)).slice(0, 12);
+  const perLabel = { d: 'dziś', 7: 'ostatnie 7 dni', 30: 'ostatnie 30 dni', m: 'ten miesiąc' }[PER];
+  $('r8').innerHTML =
+    `<div class="card"><h3>Teraz</h3><div class="kp">` +
+      kp('Do zrobienia', todo, '', 's2') + kp('Gotowe do wydania', done, '', 's3') +
+      kp('Odbiór dziś', dzis.length, dzis.length ? 'today' : '', 's3') + kp('Po terminie odbioru', late.length, late.length ? 'late' : '', 's3') +
+    `</div></div>` +
+    `<div class="card"><h3>Przyjęte – ${esc(perLabel)}</h3><div class="kp">` +
+      kp('Zleceń', inP.length, '') + kp('Wartość', fmt(k.suma), 'money', '', 'zł') + kp('Otrzymano', fmt(k.otrz), 'money', '', 'zł') + kp('Pozostało do zapłaty', fmt(k.poz), k.poz ? 'due' : '', '', 'zł') +
+    `</div></div>` +
+    `<div class="card"><h3>Wartość przyjęć dziennie</h3>${barsV(perDay, ' zł')}</div>` +
+    `<div class="grid"><div class="card"><h3>Wartość wg krawcowej</h3>${barsH(groupSum(inP, o => o.wykonawca, wartosc), ' zł')}</div>` +
+    `<div class="card"><h3>Najczęstsze rzeczy (sztuki)</h3>${barsH(groupSum(inP, o => o.rzecz || (o.zlecenie === 'SKRÓCONE' ? 'SKRÓCONE' : ''), o => n0(o.ilosc)).slice(0, 6), '')}</div></div>` +
+    `<div class="card"><h3>Wymaga uwagi <span class="tag">${att.length}</span></h3>` +
+      (att.length ? '<ul class="list att">' + att.map(o => `<li><button type="button" data-find="${esc(o.numer)}" data-st="${status(o)}"><span class="nr">${esc(o.numer)}</span><span class="d">${esc(o.klient || o.telefon || o.rzecz || '')} · ${o.dataOdbioru < t ? '<span class="tag">po terminie ' + esc(dpl(o.dataOdbioru)) + '</span>' : '<span class="tag ok">odbiór dziś</span>'}${o.wykonane === 'tak' ? '' : ' · w realizacji'}</span><span class="k">${fmt(doZaplaty(o))}</span></button></li>`).join('') + '</ul>'
+        : '<div class="empty">Nic po terminie ani na dziś.</div>') +
+      (nieopl.length ? `<p class="hint">Nieopłacone niewydane: ${nieopl.length} (${fmt(nieopl.reduce((s, o) => s + doZaplaty(o), 0))} zł).</p>` : '') +
+    `</div>`;
+}
+$('per8').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; PER = b.dataset.p; $('per8').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderPulpit(); });
+['p8', 'f8'].forEach(id => $(id).addEventListener('change', renderPulpit));
+$('r8').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { showTab(g.dataset.go); return; }
+  const f = e.target.closest('[data-find]'); if (!f) return;
+  if (f.dataset.st === 'todo') { showTab('s2'); return; }
+  $('q3').value = f.dataset.find; showTab('s3');
+});
 
 /* =================== 9. ADMIN =================== */
 function renderAdmin() {
