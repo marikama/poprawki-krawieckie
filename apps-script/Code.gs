@@ -4,7 +4,7 @@
  * Wszystkie komórki jako tekst, żeby numery (0001), daty (YYYY-MM-DD) i przecinki zostały bez zmian.
  */
 var POLA = ['id','dataPrzyjecia','punkt','numerek','numer','rzecz','usluga','ilosc','wykonawca','koszt','korekta','rabat','korektaReczna',
-  'formaOplaty','telefon','dataOdbioru','dataWykonania','dataWydania','dataOplaty','dataOplatyZNieoplaconej','uwaga','wykonane','wydane','zlecenie','klient','zaliczka'];
+  'formaOplaty','telefon','dataOdbioru','dataWykonania','dataWydania','dataOplaty','dataOplatyZNieoplaconej','uwaga','wykonane','wydane','zlecenie','klient','zaliczka','anulowane','dataAnulowania'];
 var KOLEKCJE = {
   'zlecenia': POLA,
   'dane-rzeczy': ['id','nazwa'],

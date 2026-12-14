@@ -18,10 +18,14 @@ header{display:flex;align-items:center;gap:10px;padding:12px 0 8px;flex-wrap:wra
 h1{font-size:17px;margin:0;font-weight:700;flex:1 1 auto;letter-spacing:-.01em}
 .pill{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap;border:0;min-height:32px;cursor:pointer}
 .pill.ok{background:var(--accent-soft);color:var(--accent)}.pill.bad{background:var(--err-soft);color:var(--err)}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
-nav.tabs button{flex:none;border:1.5px solid var(--line);background:#eef0ec;color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:8px 12px;border-radius:10px;min-height:44px;cursor:pointer;white-space:nowrap}
-nav.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-nav.tabs button .n{opacity:.7;margin-right:4px}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;padding:4px;margin-bottom:12px;scrollbar-width:none;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.03)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;display:flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;min-height:42px;cursor:pointer;white-space:nowrap;transition-property:background-color,color,transform;transition-duration:.15s}
+nav.tabs button svg{width:18px;height:18px;flex:none}
+nav.tabs button:hover{background:var(--chip);color:var(--ink)}
+nav.tabs button:active{transform:scale(.97)}
+nav.tabs button[aria-selected=true]{background:var(--accent-soft);color:var(--accent)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7cc4a0;outline-offset:1px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
 .grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
@@ -197,16 +201,21 @@ details.more[open]{padding-bottom:4px}
   body{padding-bottom:calc(var(--bnav-h) + 24px + env(safe-area-inset-bottom))}
   body.on-s1{padding-bottom:calc(var(--bnav-h) + 104px + env(safe-area-inset-bottom))}
   .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(0,0,0,.06)}
-  .bnav button{border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;cursor:pointer;touch-action:manipulation}
-  .bnav button svg{width:24px;height:24px}
-  .bnav button[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
+  .bnav{border-top:0;box-shadow:0 -1px 0 rgba(0,0,0,.06),0 -4px 16px rgba(0,0,0,.05)}
+  .bnav button{border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;cursor:pointer;touch-action:manipulation;transition-property:color;transition-duration:.15s}
+  .bnav .bi{display:grid;place-items:center;width:56px;height:30px;border-radius:15px;transition-property:background-color,transform;transition-duration:.18s}
+  .bnav button:active .bi{transform:scale(.92)}
+  .bnav button svg{width:23px;height:23px}
+  .bnav button[aria-current=page]{color:var(--accent)}
+  .bnav button[aria-current=page] .bi{background:var(--accent-soft)}
   .savebar{position:fixed;left:0;right:0;bottom:calc(var(--bnav-h) + env(safe-area-inset-bottom));z-index:55;margin:0;padding:8px 12px;background:rgba(243,244,241,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid var(--line)}
   .toast{bottom:calc(var(--bnav-h) + 96px + env(safe-area-inset-bottom))}
 }
 .sheet{place-items:end center;padding:0}
 .sheet .box{border-radius:18px 18px 0 0;max-width:600px;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
 .sheet .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sheet .grid2 button{min-height:56px;text-align:left;font-weight:600}
+.sheet .grid2 button{min-height:56px;text-align:left;font-weight:600;display:flex;align-items:center;gap:10px}
+.sheet .grid2 button svg{width:22px;height:22px;flex:none;color:var(--accent)}
 .sheet .grid2 button[aria-current=page]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .paychips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
 .paychips .chip{flex:1 1 auto;min-height:44px;font-size:14px}
@@ -223,6 +232,7 @@ details.more[open]{padding-bottom:4px}
 .kp .late{background:#fbe1de}.kp .late b{color:var(--err)}
 .kp .today{background:#fdf3cf}
 .kp .money b{color:var(--accent)}.kp .due b{color:var(--err)}
+.chart{max-width:760px}
 .chart svg{display:block;width:100%;height:auto}
 .chart .ax{font-size:10px;fill:var(--muted)}
 .chart .mx{font-size:10px;fill:var(--muted)}
@@ -234,6 +244,93 @@ details.more[open]{padding-bottom:4px}
 ul.list.att li{display:block;padding:0}
 .att .d{white-space:normal}
 .att button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;min-height:48px;background:none;border:0;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer;padding:6px 0}
+/* Numer, data, Świetlana, anulowane, zestawienie */
+:root{--sw:#5b3f99;--sw-soft:#efe9f8;--cx:#7b827e}
+.numhint{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numhint .chip{margin:0}
+.datewrap{position:relative;display:block}
+.datewrap input{padding-left:44px;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;display:block;line-height:1.25}
+.datewrap input::-webkit-date-and-time-value{text-align:left;margin:0}
+.datewrap input::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.datewrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--accent);pointer-events:none}
+.daterow{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.daterow{grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center}}
+.daterow .chips{margin:0}
+.dhint{font-size:13px;color:var(--muted);margin-top:4px;font-weight:500}
+.dhint b{color:var(--ink);font-weight:600}
+.dhint.warn b{color:var(--warn)}
+.swbox{background:var(--sw-soft);border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.swbox h3,.swbox strong{color:var(--sw);font-size:14px;margin:0;font-weight:700;flex:1 1 100%}
+.swbox span{font-size:14px;color:var(--ink)}
+.swbox b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--sw)}
+.kp .sw{background:var(--sw-soft)}.kp .sw b{color:var(--sw)}
+th.sw,td.sw{background:var(--sw-soft)}
+th.sw{color:var(--sw)}
+tfoot td.sw{background:#e2d8f3}
+tr.today td{font-weight:700}
+.zest td:first-child{white-space:nowrap}
+.zest th,.zest td{padding:7px 5px}
+.filters{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+@media(min-width:900px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.filters select,.filters input{min-height:42px;font-size:15px}
+.filters .full{grid-column:1/-1}
+.tag.cx{background:#e6e8e6;color:var(--cx)}
+.cx .t,.cx .nr{text-decoration:line-through;color:var(--cx)}
+li.cx .d,li.cx .k,.ord.cx .kw{color:var(--cx)}
+.st button[data-s=cancel][aria-pressed=true]{background:#dfe2df;border-color:#b5bbb7}
+.ord.tap{cursor:pointer}
+.ord.tap:hover{background:var(--field)}
+.oa{display:grid;gap:8px}
+.oa .btn{min-height:48px;text-align:left}
+/* Ikony rzeczy i karta zlecenia do szybkiego czytania */
+.rzi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:hsl(var(--h,150) 55% 93%);color:hsl(var(--h,150) 45% 30%)}
+.rzi svg{width:26px;height:26px}
+.rzi.sm{width:30px;height:30px;border-radius:8px}.rzi.sm svg{width:19px;height:19px}
+.chip .rzi{width:28px;height:28px;border-radius:8px;background:transparent;color:inherit}.chip .rzi svg{width:22px;height:22px}
+.chip.wi{display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left;padding-left:8px}
+.chip.wi[aria-pressed=true] .rzi{color:#fff}
+.jh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.jr{font-weight:700;font-size:16px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em}
+.ju{font-size:14px;color:var(--muted);line-height:1.3}
+.ju b{color:var(--ink)}
+.jk{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.jk b{font-size:21px;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jk .tag{margin:0}
+.jm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.jmt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job .jm .nr{font-size:14px;font-weight:700;color:var(--ink);line-height:1.2}
+.edit{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:0 12px 0 10px;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.05);transition-property:transform,background-color;transition-duration:.12s;justify-self:end}
+.edit svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.edit:hover{background:var(--field)}.edit:active{transform:scale(.96)}
+.edit:not(:has(span)){padding:0}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ib svg{width:19px;height:19px;flex:none}
+.oa .ib{justify-content:flex-start}
+.btn:active,.chip:active{transform:scale(.97)}
+.btn{transition-property:transform,background-color,border-color;transition-duration:.12s}
+.job .uw{font-size:14px;color:var(--ink);background:var(--warn-soft);border-radius:8px;padding:4px 8px}
+.odbp{position:relative;display:flex;align-items:center;gap:8px;border-radius:10px;background:var(--chip);padding:6px 10px;min-height:46px;text-align:left}
+.odbp svg{width:22px;height:22px;flex:none;color:var(--accent)}
+.odbp b{display:block;font-size:15px;line-height:1.15;white-space:nowrap}
+.odbp small{display:block;font-size:12px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.odbp.o-late svg,.odbp.o-late small{color:var(--err)}.odbp.o-today small{color:var(--warn);font-weight:600}
+.odbp input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer}
+.odbp.ed{border:1.5px dashed #b7c2bb}
+.ord .odbp{grid-row:1/3;grid-column:2;min-height:40px;padding:4px 8px}
+.ord.li2{grid-template-columns:auto minmax(0,1fr) auto auto auto}
+.ord.li2 .edit{grid-row:1/3;grid-column:5}
+.ord.li2 .rzi{grid-row:1/3;grid-column:1}
+.ord.li2 .t,.ord.li2 .s{grid-column:2}
+.ord.li2 .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord.li2 .u2{font-weight:400;color:var(--muted)}
+.ord.li2 .s .nr{color:var(--ink)}
+.ord.li2 .odbp{grid-column:3}.ord.li2 .kw{grid-column:4}
+ul.list .rzi.sm{margin-right:-2px}
+ul.list.wi li{grid-template-columns:auto auto minmax(0,1fr) auto auto}
+#r2 .job .acts,#r3 .job .acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.job .acts .edit{min-height:46px}
+.jm{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#r2 .job .acts{grid-template-columns:170px 150px auto}#r3 .job .acts{grid-template-columns:150px 150px auto}}
 [hidden]{display:none!important}
 body.skr .sk-hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -246,6 +343,12 @@ body.skr .sk-hide{display:none!important}
   <button id="conn" class="pill" type="button" title="Odśwież dane">łączenie…</button>
   <div class="sect" id="secT" aria-live="polite"></div>
 </header>
+<div id="nojs" class="card" style="border-color:#e3a6a1">
+  <h3>Aplikacja się nie uruchomiła</h3>
+  <p>Ten plik trzeba otworzyć w przeglądarce (Chrome, Safari, Edge, Firefox). Podgląd pliku w poczcie, WhatsAppie albo w aplikacji Pliki nie uruchamia programu i pokazuje pustą stronę.</p>
+  <p class="hint">Telefon: pobierz plik i wybierz „Otwórz w…” → przeglądarka. Komputer: zapisz plik i kliknij go dwukrotnie.</p>
+  <p class="hint" id="nojsErr"></p>
+</div>
 <nav class="tabs" role="tablist" aria-label="Sekcje" id="tabs"></nav>
 
 <!-- ============ 1. PRZYJĘCIE ZLECENIA ============ -->
@@ -267,25 +370,27 @@ body.skr .sk-hide{display:none!important}
     <div><label class="f" for="numerek">Numer zlecenia</label>
       <div class="numwrap"><input id="numerek" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="nr" aria-describedby="numerMsg numerPelny" enterkeyhint="done">
       <output id="numerPelny" aria-live="polite"></output></div>
-      <div class="chips quick"><button type="button" class="chip sm" id="nextNr" title="Wpisz następny wolny numer">Następny</button></div>
+      <div class="numhint"><span id="numerInfo">Nadany automatycznie – możesz go zmienić.</span><button type="button" class="chip sm" id="nextNr" title="Wpisz następny wolny numer">Następny</button></div>
       <div class="msg" id="numerMsg" role="alert"></div></div>
   </div>
   <div class="row sk-hide"><div><span class="lab" id="rzeczL">Rzecz</span>
     <div class="chips c2" role="group" aria-labelledby="rzeczL" id="rzeczChips"></div>
     <select id="rzecz" hidden tabindex="-1" aria-hidden="true"></select></div></div>
   <div class="row sk-hide"><div><label class="f" for="usluga">Usługa</label><select id="usluga"></select></div></div>
-  <div class="row"><div><span class="lab" id="wykL">Krawcowa</span>
-    <div class="chips c3" role="group" aria-labelledby="wykL" id="wykChips"></div>
-    <select id="wykonawca" hidden tabindex="-1" aria-hidden="true"></select></div></div>
+  <div class="row"><div><label class="f" for="wykonawca">Krawcowa</label><select id="wykonawca"></select></div></div>
   <div class="row rc2">
     <div><label class="f" for="koszt">Koszt (zł)</label><input id="koszt" type="text" inputmode="decimal" placeholder="0" enterkeyhint="done"></div>
     <div><label class="f" for="ilosc">Ilość</label>
       <div class="step"><button type="button" class="btn" data-step="-1" aria-label="Ilość mniej">−</button><input id="ilosc" type="text" inputmode="numeric" value="1"><button type="button" class="btn" data-step="1" aria-label="Ilość więcej">+</button></div></div>
   </div>
-  <div class="row"><div><label class="f" for="dataOdbioru">Data odbioru</label><input id="dataOdbioru" type="date">
-    <div class="chips quick" role="group" aria-label="Szybki wybór daty odbioru" id="odbQuick">
-      <button type="button" class="chip sm" data-days="1">Jutro</button><button type="button" class="chip sm" data-days="3">Za 3 dni</button><button type="button" class="chip sm" data-days="7">Za tydzień</button><button type="button" class="chip sm" data-days="14">Za 2 tygodnie</button>
-    </div></div></div>
+  <div class="row"><div><label class="f" for="dataOdbioru">Data odbioru</label>
+    <div class="daterow">
+      <span class="datewrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><input id="dataOdbioru" type="date" aria-describedby="odbHint"></span>
+      <div class="chips" role="group" aria-label="Szybki wybór daty odbioru" id="odbQuick">
+        <button type="button" class="chip sm" data-days="1">Jutro</button><button type="button" class="chip sm" data-days="2">Za 2 dni</button><button type="button" class="chip sm" data-days="3">Za 3 dni</button><button type="button" class="chip sm" data-days="7">Za tydzień</button>
+      </div>
+    </div>
+    <div class="dhint" id="odbHint" aria-live="polite"></div></div></div>
   <div class="row r2 sk-hide">
     <div><label class="f" for="klient">Klient</label><input id="klient" type="text" placeholder="imię i nazwisko" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
     <div><label class="f" for="telefon">Telefon</label><input id="telefon" type="tel" inputmode="tel" placeholder="np. 600 100 200" enterkeyhint="done"></div>
@@ -298,7 +403,7 @@ body.skr .sk-hide{display:none!important}
   </div>
   <details class="more" id="more"><summary>Więcej opcji <span id="moreSum"></span></summary>
     <div class="row r2">
-      <div><label class="f" for="dataPrzyjecia">Data przyjęcia</label><input id="dataPrzyjecia" type="date" required></div>
+      <div><label class="f" for="dataPrzyjecia">Data przyjęcia</label><span class="datewrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="dataPrzyjecia" type="date" required></span></div>
       <div class="sk-hide"><label class="f" for="korekta">Korekta</label><select id="korekta"><option>NORMALNA</option><option>EXPRES</option><option>RABAT</option></select></div>
     </div>
     <div class="row r2 sk-hide">
@@ -316,9 +421,10 @@ body.skr .sk-hide{display:none!important}
   </div>
 </form>
 <div class="card">
-  <h2>Przyjęte dziś</h2>
+  <h2 id="todayHead">Przyjęte dziś</h2>
+  <div id="todaySw"></div>
   <div class="sum" id="todaySum"></div>
-  <ul class="list" id="todayList"></ul>
+  <ul class="list wi" id="todayList"></ul>
 </div>
 </div>
 </section>
@@ -354,7 +460,9 @@ body.skr .sk-hide{display:none!important}
     <button type="button" data-s="todo" aria-pressed="true">Do zrobienia</button>
     <button type="button" data-s="done" aria-pressed="true">Zrealizowane</button>
     <button type="button" data-s="out" aria-pressed="true">Wydane</button>
+    <button type="button" data-s="cancel" aria-pressed="false">Anulowane</button>
   </div>
+  <p class="hint" style="margin-top:-4px">Dotknij zlecenie, aby wydrukować, zmienić numer albo anulować.</p>
   <div id="r5"></div>
 </div></section>
 
@@ -367,16 +475,30 @@ body.skr .sk-hide{display:none!important}
 <!-- ============ 7. RAPORTY ============ -->
 <section id="s7" role="tabpanel" hidden><div class="card">
   <div class="sub" id="sub7" role="group" aria-label="Raport">
-    <button type="button" data-r="d" aria-pressed="true">Raport dzienny</button>
+    <button type="button" data-r="s" aria-pressed="true">Zlecenia dziennie</button>
+    <button type="button" data-r="d" aria-pressed="false">Raport dzienny</button>
     <button type="button" data-r="m" aria-pressed="false">Raport miesięczny</button>
     <button type="button" data-r="z" aria-pressed="false">Raport miesięczny Zrobione</button>
     <button type="button" data-r="y" aria-pressed="false">Raport roczny</button>
   </div>
-  <div class="vstack">
-    <div id="w7d"><label class="f" for="d7">Dzień</label><input id="d7" type="date"></div>
+  <div id="w7s" class="sub" role="group" aria-label="Okres" style="margin-bottom:8px">
+    <button type="button" data-o="d" aria-pressed="false">Dziś</button>
+    <button type="button" data-o="7" aria-pressed="true">7 dni</button>
+    <button type="button" data-o="m" aria-pressed="false">Ten miesiąc</button>
+    <button type="button" data-o="pm" aria-pressed="false">Poprzedni miesiąc</button>
+  </div>
+  <div class="filters">
+    <div id="w7od"><label class="f" for="od7">Od</label><input id="od7" type="date"></div>
+    <div id="w7do"><label class="f" for="do7">Do</label><input id="do7" type="date"></div>
+    <div id="w7d" hidden><label class="f" for="d7">Dzień</label><input id="d7" type="date"></div>
     <div id="w7m" hidden><label class="f" for="m7">Miesiąc</label><input id="m7" type="month"></div>
     <div id="w7y" hidden><label class="f" for="y7">Rok</label><input id="y7" type="text" inputmode="numeric" maxlength="4"></div>
+    <div><label class="f" for="p7">Punkt</label><select id="p7"><option value="">Oba punkty</option><option>SADYBA</option><option>SKOROSZE</option></select></div>
     <div><label class="f" for="f7">Krawcowa</label><select id="f7" class="kfilter"></select></div>
+    <div id="w7b"><label class="f" for="b7">Liczone wg daty</label><select id="b7"><option value="dataPrzyjecia">przyjęcia</option><option value="dataWykonania">wykonania</option><option value="dataOdbioru">odbioru (termin)</option><option value="dataWydania">wydania</option></select></div>
+    <div id="w7st"><label class="f" for="st7">Status</label><select id="st7"><option value="">Wszystkie</option><option value="todo">Do zrobienia</option><option value="done">Zrealizowane</option><option value="out">Wydane</option></select></div>
+    <div id="w7pl"><label class="f" for="pl7">Płatność</label><select id="pl7"><option value="">Wszystkie</option><option value="tak">Opłacone</option><option value="nie">Nieopłacone</option></select></div>
+    <div id="w7t"><label class="f" for="t7">Rodzaj</label><select id="t7"><option value="">PEŁNE i SKRÓCONE</option><option>PEŁNE</option><option>SKRÓCONE</option></select></div>
   </div>
   <div id="r7"></div>
 </div></section>
@@ -436,14 +558,18 @@ body.skr .sk-hide{display:none!important}
 <div id="printArea"></div>
 
 <script>
+window.onerror = function (m) { var e = document.getElementById('nojs'), t = document.getElementById('nojsErr'); if (e) { e.style.display = 'block'; e.hidden = false; e.querySelector('h3').textContent = 'Wystąpił błąd aplikacji'; if (t) t.textContent = 'Szczegóły: ' + m + '. Spróbuj odświeżyć stronę albo otworzyć ją w innej przeglądarce.'; } };
+</script>
+<script>
 {
 'use strict';
+document.getElementById('nojs').hidden = true;
 const $ = id => document.getElementById(id);
 
 const SEKCJE = [['s1','1','Przyjęcie zlecenia'],['s2','2','Realizacja'],['s3','3','Wydania'],['s4','4','Kalendarz'],['s5','5','Lista'],
   ['s6','6','Cennik'],['s7','7','Raporty'],['s8','8','Pulpit'],['s9','9','ADMIN'],['s10','10','DANE PODSTAWOWE']];
 const POLA = ['id','dataPrzyjecia','punkt','numerek','numer','rzecz','usluga','ilosc','wykonawca','koszt','korekta','rabat','korektaReczna',
-  'formaOplaty','telefon','dataOdbioru','dataWykonania','dataWydania','dataOplaty','dataOplatyZNieoplaconej','uwaga','wykonane','wydane','zlecenie','klient','zaliczka'];
+  'formaOplaty','telefon','dataOdbioru','dataWykonania','dataWydania','dataOplaty','dataOplatyZNieoplaconej','uwaga','wykonane','wydane','zlecenie','klient','zaliczka','anulowane','dataAnulowania'];
 
 const CENNIK = {
  'SPODNIE':'Skracanie proste wąskie|65;Skracanie proste szerokie|75;Skrócenie z mankietem|75;Skrócenie z mankietem szerokie|85;Skrócenie ręczne podszycie|75;Skrócenie ręczne podszycie szerokie|85;Pas poszerzanie/zwężenie|85;Pas dżinsy|95;Zwężenie nogawek|72;Zwężenie z naruszeniem dołu|85;Zwężenie z naruszeniem dołu II|95;Wymiana suwaka|65;Wymiana suwaka + suwak|75;Wymiana suwaka dżins|80;Wymiana suwaka dżins + suwak|90;Cerowanie dżinsy (1 cera)|49;Cerowanie dżinsy (1 cera) II|59;Cerowanie dżinsy (1 cera) + suwak|59;Cerowanie dżinsy (1 cera) II + suwak|69',
@@ -476,9 +602,11 @@ const txt = x => String(r2(x)).replace('.', ',');
 const fold = s => String(s || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/Ł/g, 'L').trim();
 const dpl = iso => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : (iso || ''); };
 const newId = () => { const a = new Uint8Array(32); crypto.getRandomValues(a); return 'i_' + Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); };
+/* Pamięć przeglądarki; gdy jest zablokowana (tryb prywatny, plik lokalny), dane trzymamy w pamięci do zamknięcia strony. */
+const MEM = {};
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { let v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v == null && k in MEM) v = MEM[k]; try { return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { const j = JSON.stringify(v); MEM[k] = j; try { localStorage.setItem(k, j); } catch (e) {} }
 };
 const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(l)}</option>`;
 let toastT;
@@ -520,7 +648,17 @@ const zaliczka = o => Math.max(0, n0(o.zaliczka));
 const doZaplaty = o => Math.max(0, r2(wartosc(o) - zaliczka(o)));
 const nadplata = o => Math.max(0, r2(zaliczka(o) - wartosc(o)));
 const oplacone = o => fold(o.formaOplaty) !== 'NIEOPLACONE';
-const status = o => o.wydane === 'tak' ? 'out' : o.wykonane === 'tak' ? 'done' : 'todo';
+const anul = o => o.anulowane === 'tak';
+const aktywne = o => !anul(o);
+const status = o => anul(o) ? 'cancel' : o.wydane === 'tak' ? 'out' : o.wykonane === 'tak' ? 'done' : 'todo';
+/** Pozycje = suma pola Ilość (liczba sztuk). */
+const plural = (n, a, b, c) => n + ' ' + (n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
+const zlN = n => plural(n, 'zlecenie', 'zlecenia', 'zleceń'), pozN = n => plural(n, 'pozycja', 'pozycje', 'pozycji');
+const pozycje = list => list.reduce((s, o) => s + (parseInt(o.ilosc, 10) || 0), 0);
+/** Świetlana: zawsze pierwsza na listach krawcowych, reszta alfabetycznie. */
+const isSw = name => fold(name) === 'SWIETLANA';
+const swName = () => ((DANE && DANE.pracownicy.find(p => isSw(p.imie))) || { imie: 'Świetlana' }).imie;
+const byKraw = (a, b) => isSw(b.imie) - isSw(a.imie) || a.imie.localeCompare(b.imie, 'pl', { sensitivity: 'base' });
 /** Kwoty dla zbioru zleceń: Suma = Otrzymano + Pozostało. Nieopłacone: zaliczka liczy się jako otrzymana. */
 function kwoty(list) {
   let suma = 0, otrz = 0;
@@ -533,6 +671,45 @@ function odbClass(o) {
   if (o.wydane === 'tak') return 'o-out';
   if (!o.dataOdbioru) return '';
   return o.dataOdbioru < today() ? 'o-late' : o.dataOdbioru === today() ? 'o-today' : '';
+}
+/* Ikony rzeczy (rysowane w kodzie, bez internetu). Dopasowanie po nazwie, więc nowe rzeczy dostają ikonę wieszaka. */
+const RZ_IC = [
+  [/SPODN/, 210, '<path d="M7 3h10l1.2 18h-4.4L12 10l-1.8 11H5.8z"/><path d="M7 6.5h10"/>'],
+  [/SPODNIC/, 330, '<path d="M8 4h8l3.5 16h-15z"/><path d="M8 7.5h8M11 12l-1 8M13 12l1 8"/>'],
+  [/MARYNAR|ZAKIET/, 230, '<path d="M9 3L4 6v15h16V6l-5-3"/><path d="M9 3l3 8 3-8M12 11v10M6.5 15h2.5"/>'],
+  [/KOSZUL|T-SHIRT|BLUZK/, 195, '<path d="M9 3L4 6l2 4 2-1v12h8V9l2 1 2-4-5-3"/><path d="M9 3l3 3 3-3M12 6v15"/>'],
+  [/SUKIENK/, 290, '<path d="M9.5 3h5L14 8l5 13H5l5-13z"/><path d="M10 8h4"/>'],
+  [/PLASZCZ|KURTK/, 35, '<path d="M9 3L5 5 4 21h6V9M15 3l4 2 1 16h-6V9"/><path d="M9 3l3 4 3-4M12 7v14M6 15h2.5M15.5 15H18"/>'],
+  [/ZASLON|FIRAN/, 170, '<path d="M3 4h18M6 4v16M18 4v16M6 6c2 5 2 9 0 14M18 6c-2 5-2 9 0 14"/>']
+];
+const IC_HANGER = '<path d="M12 8V7a2 2 0 1 0-2-2"/><path d="M12 8l-9 8h18z"/>';
+const IC_CUT = '<path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/>';
+const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+function rzIcon(rzecz, cls) {
+  const f = fold(rzecz), hit = f ? RZ_IC.filter(x => x[0].test(f)).pop() : null;   // ostatnie trafienie: SPODNICA przed SPODNIE
+  const [h, d] = hit ? [hit[1], hit[2]] : f ? [150, IC_HANGER] : [100, IC_CUT];
+  return `<span class="rzi${cls ? ' ' + cls : ''}" style="--h:${h}">${svgI(d)}</span>`;
+}
+const IC_EDIT = '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>';
+const IC_OK = '<path d="M5 12.5l4.5 4.5L19 7"/>';
+const IC_PRINT = '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>';
+const IC_OUT = '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/>';
+const IC_BACK = '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>';
+const ib = (ic, label) => `${svgI(ic)}<span>${label}</span>`;
+const editBtn = (o, attr) => `<button type="button" class="edit" ${attr} aria-label="Edytuj zlecenie ${esc(o.numer)}">${svgI(IC_EDIT)}<span>Edytuj</span></button>`;
+const IC_CAL = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>';
+/** Data odbioru do szybkiego czytania: „śr 16.12” + „za 2 dni / dziś / po terminie”. */
+function odbTxt(o) {
+  if (o.wydane === 'tak') return ['wydano', dpl(o.dataWydania).slice(0, 5)];
+  if (!o.dataOdbioru) return ['brak daty', 'ustaw termin'];
+  const d = new Date(o.dataOdbioru + 'T12:00'), n = Math.round((d - new Date(today() + 'T12:00')) / 864e5);
+  const rel = n === 0 ? 'dziś' : n === 1 ? 'jutro' : n === -1 ? 'po terminie (wczoraj)' : n < 0 ? 'po terminie ' + -n + ' dni' : 'za ' + n + ' dni';
+  return [DN[d.getDay()] + ' ' + dpl(o.dataOdbioru).slice(0, 5) + (o.dataOdbioru.slice(0, 4) !== today().slice(0, 4) ? '.' + o.dataOdbioru.slice(2, 4) : ''), rel];
+}
+function odbPill(o, edit) {
+  const [a, b] = odbTxt(o);
+  return `<span class="odbp ${odbClass(o)}${edit ? ' ed' : ''}">${svgI(IC_CAL)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span>` +
+    (edit ? `<input type="date" data-odb value="${esc(o.dataOdbioru)}" aria-label="Zmień datę odbioru ${esc(o.numer)}">` : '') + '</span>';
 }
 const searchHit = (o, q) => { if (!q) return true; const dq = /^[\d\s+-]+$/.test(q) ? q.replace(/\D/g, '') : '';
   return [o.numer, o.rzecz, o.usluga, o.telefon, o.klient].some(v => fold(v).includes(q)) || (dq.length >= 3 && String(o.telefon || '').replace(/\D/g, '').includes(dq)); };
@@ -586,12 +763,13 @@ function sampleOrders() {
   const b = { korektaReczna: '', rabat: '', dataWykonania: '', dataWydania: '', dataOplaty: '', dataOplatyZNieoplaconej: '', wykonane: 'nie', wydane: 'nie', zlecenie: 'PEŁNE', uwaga: '', klient: '', zaliczka: '' };
   const hist = [];
   const R = [['SPODNIE', 'Skracanie proste wąskie', '65'], ['SUKIENKA', 'Skracanie', '85'], ['MARYNARKA / ŻAKIET', 'Zwężenie rękaw', '80'], ['KOSZULĘ', 'Skracanie rękawów', '85'], ['SPODNIE', 'Wymiana suwaka', '65'], ['PŁASZCZ / KURTKA', 'Skracanie rękawów', '95'], ['SPÓDNICA', 'Skracanie wąska', '79']];
-  const K = ['Joanna', 'Irena', 'SWIETŁANA', 'Agnieszka', 'Ludmiła'], FO = ['GOTÓWKĄ', 'KARTĄ', 'BLIK', 'KARTĄ', 'NIEOPŁACONE'];
-  for (let i = 1; i <= 26; i++) {
-    const dd = new Date(); dd.setDate(dd.getDate() - Math.round(i * 1.1)); const dp = ymd(dd), r = R[i % R.length], pk = i % 3 ? 'SADYBA' : 'SKOROSZE';
-    const od = new Date(dd); od.setDate(od.getDate() + 5); const dod = ymd(od), done = i > 3, out = i > 6 && i % 5;
+  const K = ['SWIETŁANA', 'Joanna', 'SWIETŁANA', 'Irena', 'Agnieszka', 'Ludmiła'], FO = ['GOTÓWKĄ', 'KARTĄ', 'BLIK', 'KARTĄ', 'NIEOPŁACONE'];
+  for (let i = 1; i <= 44; i++) {
+    const dd = new Date(); dd.setDate(dd.getDate() - Math.ceil(i * 0.6)); const dp = ymd(dd), r = R[i % R.length], pk = i % 3 ? 'SADYBA' : 'SKOROSZE';
+    const od = new Date(dd); od.setDate(od.getDate() + 5); const dod = ymd(od), done = i > 5, out = i > 10 && i % 5;
     const mm = dp.slice(5, 7) + dp.slice(2, 4), nk = String(100 + i), fo = out ? FO[i % 4] : FO[i % 5];
-    hist.push(Object.assign({}, b, { id: newId(), dataPrzyjecia: dp, punkt: pk, numerek: nk, numer: PREFIX[pk] + '/' + mm + '/' + nk.padStart(4, '0'), rzecz: r[0], usluga: r[1], ilosc: String(1 + (i % 4 === 0)), wykonawca: K[i % K.length], koszt: r[2], korekta: 'NORMALNA', formaOplaty: fo,
+    hist.push(Object.assign({}, b, { id: newId(), dataPrzyjecia: dp, punkt: pk, numerek: nk, numer: PREFIX[pk] + '/' + mm + '/' + nk.padStart(4, '0'), rzecz: r[0], usluga: r[1], ilosc: String(1 + (i % 4 === 0) + (i % 7 === 0)), wykonawca: K[i % K.length], koszt: r[2], korekta: 'NORMALNA', formaOplaty: fo,
+      anulowane: i === 9 ? 'tak' : '', dataAnulowania: i === 9 ? dp : '',
       telefon: '600 ' + String(200 + i) + ' ' + String(300 + i), dataOdbioru: dod, wykonane: done ? 'tak' : 'nie', dataWykonania: done ? dod : '', wydane: out ? 'tak' : 'nie', dataWydania: out ? dod : '', dataOplaty: fo !== 'NIEOPŁACONE' ? dp : '' }));
   }
   return hist.concat([
@@ -607,7 +785,7 @@ function apply(r) {
   if (!r) return;
   DANE = r.dane; ZL = (r.zlecenia || []).map(o => { POLA.forEach(p => { if (o[p] == null) o[p] = ''; }); return o; }); KOPIE = r.kopie || [];
   if (!DANE.kalendarz) DANE.kalendarz = [];
-  fillSelects(); renderToday(); renderForm(); renderTab();
+  fillSelects(); autoNumer(); renderToday(); renderForm(); renderTab();
 }
 function run(p, ok) {
   return p.then(r => { apply(r); if (ok) toast(ok); return true; }, e => { toast('✖ ' + errMsg(e)); return false; });
@@ -624,18 +802,25 @@ function load() {
 $('conn').addEventListener('click', load);
 
 /* ---------- Zakładki ---------- */
-$('tabs').innerHTML = SEKCJE.map(([id, n, l]) => `<button role="tab" id="t-${id}" data-t="${id}" aria-controls="${id}" aria-selected="false"><span class="n">${n}</span>${esc(l)}</button>`).join('');
+const TABL = { s1: 'Przyjęcie', s9: 'Admin', s10: 'Dane podstawowe' };
 const IC = {
   s1: '<path d="M12 5v14M5 12h14"/>',
   s2: '<path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/>',
   s3: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  s4: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>',
+  s5: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+  s6: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  s7: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-4"/>',
   s8: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  s9: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  s10: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
   more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
+$('tabs').innerHTML = SEKCJE.map(([id, n, l]) => `<button role="tab" id="t-${id}" data-t="${id}" aria-controls="${id}" aria-selected="false" title="${n}. ${esc(l)}">${svgI(IC[id])}<span>${esc(TABL[id] || l)}</span></button>`).join('');
 const BNAV = [['s1', 'Przyjęcie'], ['s2', 'Realizacja'], ['s3', 'Wydania'], ['s8', 'Pulpit'], ['more', 'Więcej']];
-$('bnav').innerHTML = BNAV.map(([id, l]) => `<button type="button" data-t="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[id]}</svg>${esc(l)}</button>`).join('');
+$('bnav').innerHTML = BNAV.map(([id, l]) => `<button type="button" data-t="${id}"><span class="bi">${svgI(IC[id])}</span><span>${esc(l)}</span></button>`).join('');
 function openSheet() {
-  $('sheetB').innerHTML = SEKCJE.map(([id, n, l]) => `<button type="button" class="btn" data-t="${id}"${id === TAB ? ' aria-current="page"' : ''}>${n}. ${esc(l)}</button>`).join('');
+  $('sheetB').innerHTML = SEKCJE.map(([id, n, l]) => `<button type="button" class="btn" data-t="${id}"${id === TAB ? ' aria-current="page"' : ''}>${svgI(IC[id])}<span>${esc(TABL[id] || l)}</span></button>`).join('');
   $('sheet').hidden = false; $('sheetB').querySelector('[aria-current]')?.focus();
 }
 const closeSheet = () => { $('sheet').hidden = true; };
@@ -676,22 +861,22 @@ function fillSelects() {
   const keep = id => $(id).value;
   const r = keep('rzecz'), u = keep('usluga'), w = keep('wykonawca'), f = keep('formaOplaty');
   $('rzecz').innerHTML = opt('', '— wybierz —') + DANE.rzeczy.map(x => opt(x.nazwa, x.nazwa, x.nazwa === r)).join('');
-  $('wykonawca').innerHTML = opt('', '— wybierz —') + DANE.pracownicy.filter(p => p.pracuje).map(p => opt(p.imie, p.imie, p.imie === w)).join('');
+  $('wykonawca').innerHTML = opt('', '— wybierz krawcową —') + DANE.pracownicy.filter(p => p.pracuje).sort(byKraw).map(p => opt(p.imie, p.imie, p.imie === w)).join('');
   $('formaOplaty').innerHTML = DANE.formy.map(x => opt(x.nazwa, x.nazwa, f ? x.nazwa === f : x.nazwa === 'GOTÓWKĄ')).join('');
   fillUslugi(u);
   renderChips();
-  document.querySelectorAll('.kfilter').forEach(s => { const v = s.value; s.innerHTML = opt('', 'Wszystkie') + DANE.pracownicy.map(p => opt(p.imie, p.imie + (p.pracuje ? '' : ' (zwolniona)'), p.imie === v)).join(''); });
+  document.querySelectorAll('.kfilter').forEach(s => { const v = s.value; s.innerHTML = opt('', 'Wszystkie') + DANE.pracownicy.slice().sort((a, b) => b.pracuje - a.pracuje || byKraw(a, b)).map(p => opt(p.imie, p.imie + (p.pracuje ? '' : ' (zwolniona)'), p.imie === v)).join(''); });
 }
-/** Przyciski zamiast list: Rzecz, Krawcowa, Forma opłaty (ukryte <select> trzymają wartość). */
+/** Przyciski zamiast list: Rzecz i Forma opłaty (ukryte <select> trzymają wartość). Krawcowa to zwykła lista rozwijana. */
 function renderChips() {
-  const ch = (sel, cls) => [...$(sel).options].filter(o => o.value).map(o => `<button type="button" class="chip${cls || ''}" data-v="${esc(o.value)}" aria-pressed="${o.value === $(sel).value}">${esc(o.textContent)}</button>`).join('');
-  $('rzeczChips').innerHTML = ch('rzecz'); $('wykChips').innerHTML = ch('wykonawca'); $('formaChips').innerHTML = ch('formaOplaty');
+  const ch = (sel, ic) => [...$(sel).options].filter(o => o.value).map(o => `<button type="button" class="chip${ic ? ' wi' : ''}" data-v="${esc(o.value)}" aria-pressed="${o.value === $(sel).value}">${ic ? rzIcon(o.value) : ''}<span>${esc(o.textContent)}</span></button>`).join('');
+  $('rzeczChips').innerHTML = ch('rzecz', true); $('formaChips').innerHTML = ch('formaOplaty');
 }
 function syncChips() {
-  [['rzeczChips', 'rzecz'], ['wykChips', 'wykonawca'], ['formaChips', 'formaOplaty']].forEach(([c, s]) =>
+  [['rzeczChips', 'rzecz'], ['formaChips', 'formaOplaty']].forEach(([c, s]) =>
     $(c).querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === $(s).value))));
 }
-[['rzeczChips', 'rzecz'], ['wykChips', 'wykonawca'], ['formaChips', 'formaOplaty']].forEach(([c, s]) => $(c).addEventListener('click', e => {
+[['rzeczChips', 'rzecz'], ['formaChips', 'formaOplaty']].forEach(([c, s]) => $(c).addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   const v = s === 'formaOplaty' || $(s).value !== b.dataset.v ? b.dataset.v : '';  // ponowne dotknięcie odznacza (oprócz formy opłaty)
   $(s).value = v; $(s).dispatchEvent(new Event('change', { bubbles: true }));
@@ -703,16 +888,32 @@ document.querySelector('.step').addEventListener('click', e => {
 });
 $('odbQuick').addEventListener('click', e => {
   const b = e.target.closest('[data-days]'); if (!b) return;
-  const base = new Date((F('dataPrzyjecia') || today()) + 'T12:00'); base.setDate(base.getDate() + +b.dataset.days);
-  $('dataOdbioru').value = ymd(base); renderForm();
+  $('dataOdbioru').value = plusDni(F('dataPrzyjecia') || today(), +b.dataset.days); odbAuto = +b.dataset.days === ODB_DNI; renderForm();
 });
+/* Domyślna data odbioru: data przyjęcia + 2 dni, dopóki ktoś jej nie zmieni ręcznie. */
+const ODB_DNI = 2;
+let odbAuto = true, numAuto = true;
+const plusDni = (iso, n) => { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
+function autoOdb() { if (odbAuto) $('dataOdbioru').value = plusDni(F('dataPrzyjecia') || today(), ODB_DNI); }
+function autoNumer() { if (numAuto) $('numerek').value = nextNumer(); }
+$('dataOdbioru').addEventListener('input', () => { odbAuto = false; });
+const DNI_T = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+const MIES_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+function odbHint(odb, od) {
+  if (!odb) return '';
+  const d = new Date(odb + 'T12:00'), n = Math.round((d - new Date((od || today()) + 'T12:00')) / 864e5);
+  const rel = n === 0 ? 'tego samego dnia' : n === 1 ? 'następnego dnia' : n > 1 ? 'za ' + n + ' dni od przyjęcia' : n + ' dni – przed datą przyjęcia!';
+  return `<b>${DNI_T[d.getDay()]}, ${d.getDate()} ${MIES_D[d.getMonth()]}</b> · ${rel}${d.getDay() === 0 ? ' · niedziela – sprawdź, czy punkt jest otwarty' : ''}`;
+}
+/* Ikona kalendarza: kliknięcie w pole otwiera kalendarz (tam, gdzie przeglądarka to umożliwia). */
+document.addEventListener('click', e => { const i = e.target.closest('.datewrap input'); if (i && i.showPicker) { try { i.showPicker(); } catch (er) {} } });
 /** Następny wolny numer dla punktu i miesiąca daty przyjęcia. */
 function nextNumer() {
   const pre = numerPelny(punkt(), F('dataPrzyjecia'), '1').slice(0, -4); if (!pre) return '';
   let mx = 0; ZL.forEach(o => { if (String(o.numer).startsWith(pre)) mx = Math.max(mx, parseInt(o.numerek || String(o.numer).slice(pre.length), 10) || 0); });
   return String(Math.min(9999, mx + 1));
 }
-$('nextNr').addEventListener('click', () => { $('numerek').value = nextNumer(); renderForm(); });
+$('nextNr').addEventListener('click', () => { numAuto = true; autoNumer(); renderForm(); });
 function fillUslugi(sel) {
   const r = F('rzecz'), list = DANE.uslugi.filter(u => u.rzecz === r);
   $('usluga').innerHTML = opt('', r ? '— wybierz —' : 'najpierw wybierz rzecz') + list.map(u => opt(u.nazwa, u.nazwa + ' – ' + fmt(num(u.cena)) + ' zł', u.nazwa === sel)).join('');
@@ -761,11 +962,14 @@ function renderForm(showAll) {
     const bad = !!e[id] && (showAll || dup && id === 'numerek' || (id !== 'numerek' && $(id).value !== ''));
     $(id).classList.toggle('bad', bad); $(id).setAttribute('aria-invalid', String(bad));
   });
-  $('wykChips').classList.toggle('bad', !!e.wykonawca && !!showAll);
   syncChips();
   $('nadplata').textContent = nad ? 'Nadpłata: ' + fmt(nad) + ' zł' : '';
   $('sbPay').textContent = fmt(pay) + ' zł';
-  const nx = nextNumer(); $('nextNr').hidden = !nx || (!!o.numerek && !dup); $('nextNr').textContent = 'Następny wolny: ' + (nx ? nx.padStart(4, '0') : '');
+  const nx = nextNumer(), isNext = !!o.numerek && +o.numerek === +nx;
+  $('nextNr').hidden = !nx || isNext; $('nextNr').textContent = (dup ? 'Użyj następnego wolnego: ' : 'Przywróć automatyczny: ') + (nx ? nx.padStart(4, '0') : '');
+  $('numerInfo').textContent = !o.numerek ? 'Brak numeru.' : isNext ? 'Nadany automatycznie – możesz go zmienić.' : 'Numer wpisany ręcznie.';
+  const oh = odbHint(o.dataOdbioru, o.dataPrzyjecia); $('odbHint').innerHTML = oh; $('odbHint').classList.toggle('warn', /niedziela|przed/.test(oh));
+  $('odbQuick').querySelectorAll('[data-days]').forEach(b => b.setAttribute('aria-pressed', String(!!o.dataOdbioru && o.dataOdbioru === plusDni(o.dataPrzyjecia || today(), +b.dataset.days))));
   const extra = [o.dataPrzyjecia && o.dataPrzyjecia !== today() ? 'przyjęto ' + dpl(o.dataPrzyjecia) : '', !skr && o.korekta !== 'NORMALNA' ? o.korekta : '', !skr && o.korektaReczna ? 'korekta ' + o.korektaReczna : '', !skr && o.uwaga ? 'uwagi' : ''].filter(Boolean);
   $('moreSum').innerHTML = extra.length ? `<span class="tag ok">${esc(extra.join(' · '))}</span>` : '';
   $('save').disabled = dup || saving;
@@ -785,10 +989,11 @@ function renderForm(showAll) {
 $('rzecz').addEventListener('change', () => { fillUslugi(); $('koszt').value = ''; renderForm(); });
 $('usluga').addEventListener('change', () => { setKoszt(); renderForm(); });
 $('korekta').addEventListener('change', () => { setKoszt(); renderForm(); if (F('korekta') === 'RABAT') $('rabat').focus(); });
-$('numerek').addEventListener('input', () => { const v = F('numerek').replace(/\D/g, '').slice(0, 4); if (v !== F('numerek')) $('numerek').value = v; });
+$('numerek').addEventListener('input', () => { numAuto = false; const v = F('numerek').replace(/\D/g, '').slice(0, 4); if (v !== F('numerek')) $('numerek').value = v; });
 $('form').addEventListener('input', () => renderForm());
 $('form').addEventListener('change', e => {
-  if (e.target.name === 'punkt') store.set('pk.punkt', punkt());
+  if (e.target.name === 'punkt') { store.set('pk.punkt', punkt()); autoNumer(); }
+  if (e.target.id === 'dataPrzyjecia') { autoNumer(); autoOdb(); }
   if (e.target.name === 'tryb') store.set('pk.tryb', tryb());
   renderForm();
 });
@@ -797,7 +1002,7 @@ $('form').addEventListener('submit', ev => {
   ev.preventDefault(); if (saving) return;
   const e = renderForm(true);
   if (Object.keys(e).length) {
-    const k = Object.keys(e)[0], el = { wykonawca: $('wykChips').querySelector('.chip'), rzecz: $('rzeczChips').querySelector('.chip') }[k] || $(k);
+    const k = Object.keys(e)[0], el = { rzecz: $('rzeczChips').querySelector('.chip') }[k] || $(k);
     if ($('more').contains(el)) $('more').open = true;
     if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } return;
   }
@@ -809,22 +1014,71 @@ $('form').addEventListener('submit', ev => {
     $('ilosc').value = '1'; $('korekta').value = 'NORMALNA'; prevKorekta = 'NORMALNA'; $('usluga').value = ''; $('formaOplaty').value = 'GOTÓWKĄ';
     $('formMsg').textContent = '';
     $('more').open = false; $('dataPrzyjecia').value = today();
-    apply(r);
-    $('lastSaved').innerHTML = `<span>✓ Zapisano ${esc(o.numer)} · ${fmt(doZaplaty(o))} zł</span>${o.zlecenie === 'PEŁNE' ? '<button type="button" class="btn" data-print-last>Drukuj</button>' : ''}`;
+    numAuto = true; odbAuto = true;
+    apply(r); autoOdb(); renderForm();
+    $('lastSaved').innerHTML = `<span>✓ Zapisano ${esc(o.numer)} · ${fmt(doZaplaty(o))} zł</span>${o.zlecenie === 'PEŁNE' ? '<button type="button" class="btn" data-print-last>Drukuj</button>' : ''}<button type="button" class="btn" data-act-last aria-label="Więcej działań dla ${esc(o.numer)}">⋯</button>`;
     $('lastSaved').dataset.id = o.id; $('lastSaved').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, err => { $('formMsg').textContent = errMsg(err); }).finally(() => { saving = false; renderForm(); });
 });
+/** Pasek „Świetlana” z liczbą zleceń, pozycji i wartością dla listy zleceń (już bez anulowanych). */
+function swBox(list, title) {
+  const l = list.filter(o => isSw(o.wykonawca));
+  return `<div class="swbox"><strong>${esc(title || swName())}</strong><span>${zlN(l.length).replace(/^(\d+)/, '<b>$1</b>')}</span><span>${pozN(pozycje(l)).replace(/^(\d+)/, '<b>$1</b>')}</span><span><b>${fmt(kwoty(l).suma)}</b> zł</span></div>`;
+}
 function renderToday() {
-  const d = today(), list = ZL.filter(o => o.dataPrzyjecia === d);
+  const d = today(), all = ZL.filter(o => o.dataPrzyjecia === d), list = all.filter(aktywne), nx = all.length - list.length;
+  $('todayHead').textContent = `Przyjęte dziś · ${zlN(list.length)} · ${pozN(pozycje(list))}` + (nx ? ` · ${nx} anul.` : '');
+  $('todaySw').innerHTML = swBox(list, swName() + ' – dziś');
   $('todaySum').outerHTML = sumHtml(kwoty(list)).replace('class="sum"', 'class="sum" id="todaySum"');
-  $('todayList').innerHTML = list.length ? list.slice().reverse().map(o =>
-    `<li><span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga].filter(Boolean).join(' · ') || o.zlecenie)} · ${esc(o.ilosc)} · ${esc(dpl(o.dataOdbioru) || '—')}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(doZaplaty(o))}</span><button type="button" class="ico" data-print="${esc(o.id)}" aria-label="Drukuj ${esc(o.numer)}">Druk</button></li>`).join('')
+  $('todayList').innerHTML = all.length ? all.slice().reverse().map(o =>
+    `<li class="${anul(o) ? 'cx' : ''}">${rzIcon(o.rzecz, 'sm')}<span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga].filter(Boolean).join(' · ') || o.zlecenie)} · ${esc(o.ilosc)} szt. · ${esc(o.wykonawca || '—')} · ${esc(dpl(o.dataOdbioru) || '—')}${anul(o) ? '<span class="tag cx">ANULOWANE</span>' : oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(doZaplaty(o))}</span>${editBtn(o, `data-act="${esc(o.id)}"`).replace('<span>Edytuj</span>', '')}</li>`).join('')
     : '<li class="empty">Dziś nie przyjęto jeszcze zleceń.</li>';
 }
-$('lastSaved').addEventListener('click', e => { if (e.target.closest('[data-print-last]')) printOrder(ZL.find(o => o.id === $('lastSaved').dataset.id)); });
-$('numerek').addEventListener('focus', () => { $('lastSaved').hidden = true; });
-$('todayList').addEventListener('click', e => { const b = e.target.closest('[data-print]'); if (b) printOrder(ZL.find(o => o.id === b.dataset.print)); });
+$('lastSaved').addEventListener('click', e => {
+  const o = ZL.find(x => x.id === $('lastSaved').dataset.id); if (!o) return;
+  if (e.target.closest('[data-print-last]')) printOrder(o);
+  if (e.target.closest('[data-act-last]')) orderActions(o);
+});
+$('numerek').addEventListener('focus', () => { $('lastSaved').hidden = true; $('numerek').select(); });
+$('todayList').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) orderActions(ZL.find(o => o.id === b.dataset.act)); });
+
+/* ---------- Działania na zapisanym zleceniu: drukuj, zmień numer, anuluj / przywróć ---------- */
+let OA = null;
+function orderActions(o) {
+  if (!o) return; OA = o;
+  dialog('Edytuj zlecenie ' + o.numer,
+    `<p class="hint" style="margin-top:0">${esc([o.punkt, dpl(o.dataPrzyjecia), o.rzecz, o.usluga, o.wykonawca].filter(Boolean).join(' · '))}${anul(o) ? ' · <b>ANULOWANE ' + esc(dpl(o.dataAnulowania)) + '</b>' : ''}</p>` +
+    `<div class="oa"><button type="button" class="btn ib" data-a="uw">${ib(IC_EDIT, 'Edytuj uwagi')}</button><button type="button" class="btn ib" data-a="num">${ib(IC_EDIT, 'Zmień numer zlecenia')}</button><button type="button" class="btn ib" data-a="print">${ib(IC_PRINT, 'Drukuj potwierdzenie')}</button>` +
+    (anul(o) ? '<button type="button" class="btn" data-a="restore">Przywróć zlecenie</button>' : `<button type="button" class="btn dan" data-a="cancel"${o.wydane === 'tak' ? ' disabled title="Zlecenie już wydane"' : ''}>Anuluj zlecenie (klient zrezygnował)</button>`) + '</div>',
+    [{ label: 'Zamknij', value: null }]);
+}
+$('dlgB').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const o = OA; if (!o) return; OA = null;
+  $('dlgA').querySelector('button').click();  // zamknij menu, potem wykonaj
+  setTimeout(() => ({ uw: () => editUwagi(o), print: () => printOrder(o), num: () => changeNumber(o), cancel: () => cancelOrder(o), restore: () => restoreOrder(o) })[b.dataset.a](), 0);
+});
+async function cancelOrder(o) {
+  const zal = zaliczka(o), paid = oplacone(o) && o.zlecenie === 'PEŁNE' ? wartosc(o) : zal;
+  const ok = await confirmDlg('Anulować ' + o.numer + '?',
+    'Zlecenie zostanie oznaczone jako ANULOWANE: zniknie z Realizacji, Wydań, sum i raportów, ale zostanie na Liście (filtr Anulowane). Numer nie zostanie użyty ponownie.' +
+    (paid ? ' Pamiętaj o zwrocie ' + fmt(paid) + ' zł klientowi.' : ''), 'Anuluj zlecenie', 'dan');
+  if (ok) run(api.updateOrder(o.id, { anulowane: 'tak', dataAnulowania: today(), uwaga: (o.uwaga ? o.uwaga + ' ' : '') + 'ANULOWANE' }), o.numer + ' anulowane');
+}
+function restoreOrder(o) {
+  run(api.updateOrder(o.id, { anulowane: '', dataAnulowania: '', uwaga: String(o.uwaga || '').replace(/\s*ANULOWANE$/, '') }), 'Przywrócono ' + o.numer);
+}
+async function changeNumber(o) {
+  const v = await dialog('Zmień numer – ' + o.numer,
+    `<label class="f" for="nN">Nowy numer (${esc(PREFIX[o.punkt] || '')}/…/____)</label><input id="nN" inputmode="numeric" maxlength="4" value="${esc(o.numerek || '')}"><div class="msg" id="nNm"></div>`,
+    [{ label: 'Anuluj', value: null }, { label: 'Zapisz', cls: 'pri', value: () => F('nN').replace(/\D/g, '') }]);
+  if (!v) return;
+  const numer = numerPelny(o.punkt, o.dataPrzyjecia, v);
+  if (numer === o.numer) return;
+  if (ZL.some(x => x.numer === numer)) { toast('✖ TAKI NUMER JUŻ ISTNIEJE: ' + numer); return; }
+  run(api.updateOrder(o.id, { numerek: v, numer }), 'Zmieniono numer na ' + numer);
+}
 
 /* ---------- Drukuj: potwierdzenie dla klienta (decyzja B) ---------- */
 function receipt(o, copy) {
@@ -854,16 +1108,20 @@ $('drukuj').addEventListener('click', () => {
 });
 
 /* =================== 2. REALIZACJA =================== */
+/** Karta zlecenia: najpierw Rzecz (z ikoną) i kwota, pod spodem usługa i ilość, potem numer, punkt, krawcowa. */
 function jobRows(o) {
-  return `<div class="r"><span class="nr">${esc(o.numer)}</span><span>${esc(o.punkt)}</span><span>${esc(dpl(o.dataPrzyjecia))}</span></div>` +
-    `<div class="r"><span class="rz">${esc(o.rzecz || '—')}</span><span>${esc(o.usluga || '—')}</span><span>${esc(o.ilosc)}</span><span>${esc(o.wykonawca || '—')}</span><span class="pay">${fmt(doZaplaty(o))} zł</span>${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</div>` +
-    `<div class="uw">${esc(o.uwaga || 'Brak uwag')}</div>`;
+  const n = parseInt(o.ilosc, 10) || 1;
+  return `<div class="jh">${rzIcon(o.rzecz)}<div><div class="jr">${esc(o.rzecz || (o.zlecenie === 'SKRÓCONE' ? 'Zlecenie skrócone' : '—'))}</div>` +
+      `<div class="ju">${esc(o.usluga || '—')}${n > 1 ? ` · <b>${n} szt.</b>` : ''}</div></div>` +
+      `<div class="jk"><b>${fmt(doZaplaty(o))} zł</b>${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</div></div>` +
+    `<div class="jm"><span class="jmt"><span class="nr">${esc(o.numer)}</span> · ${esc(o.wykonawca || 'bez krawcowej')} · ${esc(o.punkt)} · przyjęto ${esc(dpl(o.dataPrzyjecia).slice(0, 5))}</span>` +
+      '</div>' +
+    (o.uwaga ? `<div class="uw">Uwagi: ${esc(o.uwaga)}</div>` : '');
 }
 function renderRealizacja() {
-  const kw = fold(F('f2')), list = ZL.filter(o => o.wykonane !== 'tak' && kwHit(o, kw)).sort((a, b) => (a.dataOdbioru || '9').localeCompare(b.dataOdbioru || '9') || byNr(a, b));
-  $('r2').innerHTML = list.length ? list.map(o => `<div class="job" data-id="${esc(o.id)}"><div>${jobRows(o)}</div><div class="acts">` +
-    `<label class="${odbClass(o)}">Odbiór<input type="date" data-odb value="${esc(o.dataOdbioru)}" aria-label="Data odbioru ${esc(o.numer)}"></label>` +
-    `<button type="button" class="btn gr" data-uw>Edytuj uwagi</button><button type="button" class="btn gr" data-done>Oznacz jako zrealizowane</button></div></div>`).join('')
+  const kw = fold(F('f2')), list = ZL.filter(o => aktywne(o) && o.wykonane !== 'tak' && kwHit(o, kw)).sort((a, b) => (a.dataOdbioru || '9').localeCompare(b.dataOdbioru || '9') || byNr(a, b));
+  $('r2').innerHTML = list.length ? list.map(o => `<div class="job" data-id="${esc(o.id)}"><div style="display:grid;gap:8px">${jobRows(o)}</div><div class="acts">` + odbPill(o, true) +
+    `<button type="button" class="btn gr ib" data-done>${ib(IC_OK, 'Gotowe')}</button>${editBtn(o, 'data-more')}</div></div>`).join('')
     : '<div class="empty">Brak zleceń w realizacji.</div>';
 }
 $('f2').addEventListener('change', renderRealizacja);
@@ -874,6 +1132,7 @@ async function editUwagi(o) {
 $('r2').addEventListener('click', e => {
   const card = e.target.closest('.job'); if (!card) return; const o = ZL.find(x => x.id === card.dataset.id);
   if (e.target.closest('[data-uw]')) editUwagi(o);
+  if (e.target.closest('[data-more]')) orderActions(o);
   if (e.target.closest('[data-done]')) { e.target.disabled = true; run(api.updateOrder(o.id, { wykonane: 'tak', dataWykonania: today() }), '✓ ' + o.numer + ' zrealizowane'); }
 });
 $('r2').addEventListener('change', e => {
@@ -884,16 +1143,16 @@ $('r2').addEventListener('change', e => {
 /* =================== 3. WYDANIA =================== */
 function renderWydania() {
   const q = fold(F('q3')), hist = $('h3').checked;
-  const list = ZL.filter(o => o.wykonane === 'tak' && (hist || o.wydane !== 'tak') && searchHit(o, q)).sort((a, b) => (a.wydane === 'tak') - (b.wydane === 'tak') || byNr(a, b));
+  const list = ZL.filter(o => aktywne(o) && o.wykonane === 'tak' && (hist || o.wydane !== 'tak') && searchHit(o, q)).sort((a, b) => (a.wydane === 'tak') - (b.wydane === 'tak') || byNr(a, b));
   const formy = DANE.formy.filter(f => fold(f.nazwa) !== 'NIEOPLACONE');
   $('r3').innerHTML = list.length ? list.map(o => {
     const paid = oplacone(o), out = o.wydane === 'tak';
-    return `<div class="job" data-id="${esc(o.id)}"><div>${jobRows(o).replace('<span class="tag">NIEOPŁACONE</span>', '')}` +
-      `<div class="r" style="margin-top:4px"><span>${paid ? '<span class="tag ok">Opłacone</span>' : '<span class="tag">NIEOPŁACONE</span>'}</span>${out ? `<span>Wydano ${esc(dpl(o.dataWydania))}</span>` : `<span class="odb ${odbClass(o)}" style="display:inline-block">Odbiór ${esc(dpl(o.dataOdbioru) || '—')}</span>`}</div>` +
+    return `<div class="job" data-id="${esc(o.id)}"><div style="display:grid;gap:8px">${jobRows(o).replace('<span class="tag">NIEOPŁACONE</span>', paid ? '<span class="tag ok">Opłacone</span>' : '<span class="tag">NIEOPŁACONE</span>')}` +
+      `<div style="max-width:16em">${odbPill(o, false)}</div>` +
       (paid ? '' : `<div class="paybox" style="margin-top:6px"><span style="font-size:14px;font-weight:600">Klient płaci ${fmt(doZaplaty(o))} zł – wybierz formę:</span><div class="paychips" role="group" aria-label="Forma opłaty ${esc(o.numer)}">${formy.map(f => `<button type="button" class="chip" data-pay="${esc(f.nazwa)}">${esc(f.nazwa)}</button>`).join('')}</div></div>`) +
       `</div><div class="acts">` +
-      (out ? `<button type="button" class="btn" data-unout ${paid ? '' : 'disabled'}>Odznacz jako wydane</button>` : `<button type="button" class="btn pri" data-out ${paid ? '' : 'disabled'} title="${paid ? '' : 'Najpierw zapisz płatność'}">Oznacz jako wydane</button>`) +
-      `<button type="button" class="btn dan" data-rekl>Reklamacja</button><button type="button" class="btn" data-print>Drukuj</button></div></div>`;
+      (out ? `<button type="button" class="btn ib" data-unout ${paid ? '' : 'disabled'}>${ib(IC_BACK, 'Cofnij wydanie')}</button>` : `<button type="button" class="btn pri ib" data-out ${paid ? '' : 'disabled'} title="${paid ? 'Oznacz jako wydane' : 'Najpierw zapisz płatność'}">${ib(IC_OUT, 'Wydaj')}</button>`) +
+      `<button type="button" class="btn dan" data-rekl>Reklamacja</button>${editBtn(o, 'data-more')}</div></div>`;
   }).join('') : '<div class="empty">Brak zleceń do wydania.</div>';
 }
 $('q3').addEventListener('input', renderWydania); $('h3').addEventListener('change', renderWydania);
@@ -904,6 +1163,7 @@ $('r3').addEventListener('click', async e => {
   if (e.target.closest('[data-out]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'tak', dataWydania: t }), '✓ ' + o.numer + ' wydane');
   if (e.target.closest('[data-unout]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'nie', dataWydania: '' }), 'Cofnięto wydanie ' + o.numer);
   if (e.target.closest('[data-print]')) printOrder(o);
+  if (e.target.closest('[data-more]')) orderActions(o);
   if (e.target.closest('[data-rekl]') && await confirmDlg('Reklamacja', `Zlecenie ${o.numer} wróci do Realizacji, a do Uwag zostanie dopisane „REKLAMACJA”.`, 'Reklamacja', 'dan'))
     run(api.updateOrder(o.id, { wykonane: 'nie', wydane: 'nie', dataWykonania: '', dataWydania: '', uwaga: (o.uwaga ? o.uwaga + ' ' : '') + 'REKLAMACJA' }), o.numer + ' wróciło do Realizacji');
 });
@@ -923,18 +1183,21 @@ function renderKalendarz() { if (!F('m4')) $('m4').value = today().slice(0, 7); 
 $('m4').addEventListener('change', renderKalendarz);
 
 /* =================== 5. LISTA =================== */
-const ST = { todo: true, done: true, out: true }, STC = { todo: 'var(--yellow)', done: '#3fa36d', out: '#7db8ea' };
+const ST = { todo: true, done: true, out: true, cancel: false }, STC = { todo: 'var(--yellow)', done: '#3fa36d', out: '#7db8ea', cancel: '#b5bbb7' };
 function renderLista() {
   const kw = fold(F('f5')), q = fold(F('q5'));
   const rows = ZL.filter(o => ST[status(o)] && kwHit(o, kw) && searchHit(o, q))
     .sort((a, b) => (b.dataPrzyjecia || '').localeCompare(a.dataPrzyjecia || '') || byNr(b, a));
   $('r5').innerHTML = rows.length ? rows.map(o =>
-    `<div class="ord"><div class="t"><span class="stt" style="background:${STC[status(o)]}" aria-hidden="true"></span>${esc(o.numer)} <span style="font-weight:400;color:var(--muted)">· ${esc(o.punkt)} · ${esc(dpl(o.dataPrzyjecia))}</span></div>` +
-    `<div class="s">${esc([o.rzecz, o.usluga, o.ilosc, o.wykonawca || '—'].filter(Boolean).join(' · '))}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}${o.uwaga ? ' · ' + esc(o.uwaga) : ''}</div>` +
-    `<div class="odb ${odbClass(o)}"><small>Odbiór</small>${esc(dpl(o.dataOdbioru) || '—')}</div><div class="kw">${fmt(doZaplaty(o))}</div></div>`).join('')
+    `<div class="ord tap li2${anul(o) ? ' cx' : ''}" data-id="${esc(o.id)}" role="button" tabindex="0" aria-label="Działania: ${esc(o.numer)}">${rzIcon(o.rzecz, 'sm')}` +
+    `<div class="t"><span class="stt" style="background:${STC[status(o)]}" aria-hidden="true"></span>${esc(o.rzecz || 'SKRÓCONE')}<span class="u2"> · ${esc(o.usluga || '')}${(parseInt(o.ilosc, 10) || 1) > 1 ? ' · ' + esc(o.ilosc) + ' szt.' : ''}</span></div>` +
+    `<div class="s"><b class="nr">${esc(o.numer)}</b> · ${esc(o.wykonawca || '—')} · ${esc(o.punkt)}${anul(o) ? '<span class="tag cx">ANULOWANE</span>' : oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}${o.uwaga ? ' · ' + esc(o.uwaga) : ''}</div>` +
+    odbPill(o, false) + `<div class="kw">${fmt(doZaplaty(o))}</div>${editBtn(o, 'tabindex="-1"').replace('<span>Edytuj</span>', '')}</div>`).join('')
     : '<div class="empty">Brak zleceń dla wybranych filtrów.</div>';
 }
 document.querySelector('#s5 .st').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST[b.dataset.s] = !ST[b.dataset.s]; b.setAttribute('aria-pressed', String(ST[b.dataset.s])); renderLista(); });
+$('r5').addEventListener('click', e => { const r = e.target.closest('.ord[data-id]'); if (r) orderActions(ZL.find(o => o.id === r.dataset.id)); });
+$('r5').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ord[data-id]')) { e.preventDefault(); e.target.click(); } });
 $('f5').addEventListener('change', renderLista); $('q5').addEventListener('input', renderLista);
 
 /* =================== 6. CENNIK =================== */
@@ -944,18 +1207,20 @@ function renderCennik() {
 }
 
 /* =================== 7. RAPORTY =================== */
-let RAP = 'd';
+let RAP = 's', OKR = '7';
 const dates = o => [['przyjęto', o.dataPrzyjecia], ['zrealizowano', o.dataWykonania], ['wydano', o.dataWydania]].filter(x => x[1]).map(x => x[0] + ' ' + dpl(x[1])).join(' · ');
 const repList = l => l.length ? '<ul class="list">' + l.slice().sort(byNr).map(o => `<li><span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga, o.ilosc, o.wykonawca].filter(Boolean).join(' · '))} · ${esc(dates(o))}${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(wartosc(o))}</span><span></span></li>`).join('') + '</ul>' : '<div class="empty">Brak zleceń.</div>';
 function renderRaporty() {
   if (!F('d7')) $('d7').value = today(); if (!F('m7')) $('m7').value = today().slice(0, 7);
   if (!F('y7')) $('y7').value = today().slice(0, 4);
   $('w7d').hidden = RAP !== 'd'; $('w7m').hidden = !(RAP === 'm' || RAP === 'z'); $('w7y').hidden = RAP !== 'y';
-  const kw = fold(F('f7')), all = ZL.filter(o => kwHit(o, kw));
-  if (RAP === 'd') {
+  ['w7s', 'w7od', 'w7do', 'w7b', 'w7st', 'w7pl', 'w7t'].forEach(id => $(id).hidden = RAP !== 's');
+  const kw = fold(F('f7')), pk = F('p7'), wsz = ZL.filter(o => kwHit(o, kw) && (!pk || o.punkt === pk)), all = wsz.filter(aktywne);
+  if (RAP === 's') renderZestawienie(all, wsz);
+  else if (RAP === 'd') {
     const d = F('d7'), przy = all.filter(o => o.dataPrzyjecia === d), zrob = all.filter(o => o.dataWykonania === d), wyd = all.filter(o => o.dataWydania === d);
     const wydKw = kwoty(wyd.filter(o => o.dataOplatyZNieoplaconej === d));
-    const grp = (t, l, k) => `<div><h3>${t} <span class="tag ok">${l.length}</span></h3>${sumHtml(k)}${repList(l)}</div>`;
+    const grp = (t, l, k) => `<div><h3>${t} <span class="tag ok">${zlN(l.length)} · ${pozycje(l)} poz.</span></h3>${sumHtml(k)}${repList(l)}</div>`;
     $('r7').innerHTML = '<div class="grp3">' + grp('Przyjęte dziś', przy, kwoty(przy)) + grp('Zrobiono dziś', zrob, kwoty(zrob)) +
       grp('Wydano dziś', wyd, wydKw) + '<p class="hint">Wydano dziś: kwoty tylko ze zleceń opłaconych dziś przy wydaniu (NIEOPŁACONE → Opłacone).</p></div>';
   } else if (RAP === 'z') {
@@ -984,6 +1249,54 @@ function renderRaporty() {
       '<p class="hint">Zakres raportu wstępny (16.I): zlecenia według daty przyjęcia.</p>');
   }
 }
+/** Zestawienie: zlecenia dzień po dniu z filtrami, osobno Świetlana i podział na krawcowe. */
+function setOkres(k) {
+  const t = today(); OKR = k;
+  const [od, d0] = k === 'd' ? [t, t] : k === '7' ? [plusDni(t, -6), t] : k === 'm' ? [t.slice(0, 8) + '01', t]
+    : (() => { const d = new Date(t.slice(0, 8) + '01T12:00'); d.setMonth(d.getMonth() - 1); const f = ymd(d); return [f, plusDni(t.slice(0, 8) + '01', -1)]; })();
+  $('od7').value = od; $('do7').value = d0;
+  $('w7s').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.o === k)));
+}
+function renderZestawienie(all, wsz) {
+  if (!F('od7') || !F('do7')) setOkres(OKR || '7');
+  const od = F('od7'), d0 = F('do7'), by = F('b7'), st = F('st7'), pl = F('pl7'), rt = F('t7'), t = today();
+  if (od > d0) { $('r7').innerHTML = '<div class="empty">Data „Od” jest późniejsza niż „Do”.</div>'; return; }
+  const inR = o => (o[by] || '') >= od && (o[by] || '') <= d0;
+  const l = all.filter(o => inR(o) && (!st || status(o) === st) && (!pl || (pl === 'tak') === oplacone(o)) && (!rt || o.zlecenie === rt));
+  const cx = wsz.filter(o => anul(o) && inR(o));
+  const days = range(od, d0), span = days.length, sw = l.filter(o => isSw(o.wykonawca)), k = kwoty(l), swN = swName();
+  const rows = days.map(d => { const g = l.filter(o => o[by] === d), s = g.filter(o => isSw(o.wykonawca));
+    return { d, n: g.length, p: pozycje(g), q: kwoty(g), sn: s.length, sp: pozycje(s), sq: kwoty(s).suma, cx: cx.filter(o => o[by] === d).length }; });
+  const show = span <= 31 ? rows : rows.filter(r => r.n || r.cx);
+  const dn = d => DN[new Date(d + 'T12:00').getDay()];
+  const kp = (lab, v, cls, u) => `<div class="${cls || ''}"><small>${esc(lab)}</small><b>${v}</b>${u ? `<span class="u">${esc(u)}</span>` : ''}</div>`;
+  const swCols = !F('f7') || isSw(F('f7'));
+  const byK = (() => { const m = new Map(); l.forEach(o => { const n = o.wykonawca || '—'; if (!m.has(n)) m.set(n, []); m.get(n).push(o); });
+    return [...m].map(([imie, g]) => ({ imie, g })).sort(byKraw); })();
+  $('r7').innerHTML =
+    `<div class="kp" style="margin-bottom:10px">` + kp('Zleceń', l.length) + kp('Pozycji', pozycje(l)) + kp('Wartość', fmt(k.suma), 'money', 'zł') +
+      kp('Średnio dziennie', fmt(r2(l.length / span)), '', 'zleceń · ' + fmt(r2(pozycje(l) / span)) + ' poz.') + `</div>` +
+    (swCols ? `<div class="kp" style="margin-bottom:10px">` + kp(swN + ' – zleceń', sw.length, 'sw') + kp(swN + ' – pozycji', pozycje(sw), 'sw') +
+      kp(swN + ' – wartość', fmt(kwoty(sw).suma), 'sw', 'zł') + kp(swN + ' – średnio dziennie', fmt(r2(sw.length / span)), 'sw', 'zleceń · ' + fmt(r2(pozycje(sw) / span)) + ' poz.') + `</div>` : '') +
+    (span > 1 ? `<div class="card" style="box-shadow:none"><h3 style="font-size:15px">Zleceń dziennie</h3>` +
+      barsV(rows.map(r => ({ l: span <= 7 ? dn(r.d) + ' ' + +r.d.slice(8) : String(+r.d.slice(8)), t: dpl(r.d), v: r.n, hi: r.d === t })), ' zl.') + '</div>' : '') +
+    `<div class="scroll"><table class="zest"><thead><tr><th>Dzień</th><th class="n">Zleceń</th><th class="n">Pozycji</th>` +
+      (swCols ? `<th class="n sw" title="${esc(swN)}">${esc(swN)}<br>zleceń</th><th class="n sw" title="${esc(swN)}">${esc(swN)}<br>pozycji</th>` : '') +
+      `<th class="n">Wartość</th>` + (swCols ? `<th class="n sw">${esc(swN)}<br>zł</th>` : '') + `<th class="n">Otrzymano</th><th class="n">Pozostało</th><th class="n">Anul.</th></tr></thead><tbody>` +
+      (show.length ? show.map(r => `<tr class="${r.d === t ? 'today' : ''}"><td>${dn(r.d)} ${esc(dpl(r.d).slice(0, 5))}</td><td class="n">${r.n}</td><td class="n">${r.p}</td>` +
+        (swCols ? `<td class="n sw">${r.sn}</td><td class="n sw">${r.sp}</td>` : '') + `<td class="n">${fmt(r.q.suma)}</td>` + (swCols ? `<td class="n sw">${fmt(r.sq)}</td>` : '') +
+        `<td class="n">${fmt(r.q.otrz)}</td><td class="n">${fmt(r.q.poz)}</td><td class="n">${r.cx || ''}</td></tr>`).join('')
+        : `<tr><td colspan="${swCols ? 10 : 7}" class="empty">Brak zleceń w tym okresie.</td></tr>`) +
+      `</tbody><tfoot><tr><td>RAZEM</td><td class="n">${l.length}</td><td class="n">${pozycje(l)}</td>` +
+      (swCols ? `<td class="n sw">${sw.length}</td><td class="n sw">${pozycje(sw)}</td>` : '') + `<td class="n">${fmt(k.suma)}</td>` + (swCols ? `<td class="n sw">${fmt(kwoty(sw).suma)}</td>` : '') +
+      `<td class="n">${fmt(k.otrz)}</td><td class="n">${fmt(k.poz)}</td><td class="n">${cx.length || ''}</td></tr></tfoot></table></div>` +
+    (byK.length > 1 ? `<h3 style="font-size:15px;margin-top:14px">Według krawcowej</h3><div class="scroll"><table><thead><tr><th>Krawcowa</th><th class="n">Zleceń</th><th class="n">Pozycji</th><th class="n">Wartość</th></tr></thead><tbody>` +
+      byK.map(x => `<tr${isSw(x.imie) ? ' class="swr"' : ''}><td${isSw(x.imie) ? ' class="sw"' : ''}>${esc(x.imie)}</td><td class="n${isSw(x.imie) ? ' sw' : ''}">${x.g.length}</td><td class="n${isSw(x.imie) ? ' sw' : ''}">${pozycje(x.g)}</td><td class="n${isSw(x.imie) ? ' sw' : ''}">${fmt(kwoty(x.g).suma)}</td></tr>`).join('') + '</tbody></table></div>' : '') +
+    `<p class="hint">Pozycje = suma pola Ilość. Dni liczone wg daty ${esc($('b7').selectedOptions[0].textContent)}. Anulowane zlecenia nie wchodzą do sum (kolumna Anul. pokazuje ich liczbę).</p>`;
+}
+$('w7s').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setOkres(b.dataset.o); renderRaporty(); });
+['od7', 'do7'].forEach(id => $(id).addEventListener('change', () => { OKR = ''; $('w7s').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); renderRaporty(); }));
+['p7', 'b7', 'st7', 'pl7', 't7'].forEach(id => $(id).addEventListener('change', renderRaporty));
 $('sub7').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; RAP = b.dataset.r; $('sub7').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderRaporty(); });
 ['d7', 'm7', 'y7', 'f7'].forEach(id => $(id).addEventListener('change', renderRaporty));
 
@@ -1005,7 +1318,7 @@ const groupSum = (list, key, val) => { const m = new Map(); list.forEach(o => { 
 let PER = '7';
 function renderPulpit() {
   const t = today(), pk = F('p8'), kw = fold(F('f8'));
-  const base = ZL.filter(o => (!pk || o.punkt === pk) && kwHit(o, kw));
+  const base = ZL.filter(o => aktywne(o) && (!pk || o.punkt === pk) && kwHit(o, kw));
   const from = PER === 'd' ? t : PER === 'm' ? t.slice(0, 8) + '01' : addDays(t, -(+PER - 1));
   const inP = base.filter(o => o.dataPrzyjecia >= from && o.dataPrzyjecia <= t), k = kwoty(inP);
   const open = base.filter(o => o.wydane !== 'tak');
@@ -1026,6 +1339,10 @@ function renderPulpit() {
     `<div class="card"><h3>Przyjęte – ${esc(perLabel)}</h3><div class="kp">` +
       kp('Zleceń', inP.length, '') + kp('Wartość', fmt(k.suma), 'money', '', 'zł') + kp('Otrzymano', fmt(k.otrz), 'money', '', 'zł') + kp('Pozostało do zapłaty', fmt(k.poz), k.poz ? 'due' : '', '', 'zł') +
     `</div></div>` +
+    (kw && !isSw(kw) ? '' : (() => { const sw = inP.filter(o => isSw(o.wykonawca)), swT = base.filter(o => isSw(o.wykonawca) && o.dataPrzyjecia === t);
+      return `<div class="card"><h3>${esc(swName())}</h3><div class="kp">` + kp('Zleceń dziś', swT.length, 'sw') + kp('Pozycji dziś', pozycje(swT), 'sw') +
+        kp('Zleceń – ' + perLabel, sw.length, 'sw') + kp('Pozycji – ' + perLabel, pozycje(sw), 'sw', '', fmt(kwoty(sw).suma) + ' zł') + '</div></div>'; })()) +
+    `<div class="card"><h3>Zleceń dziennie</h3>${barsV(days.map((d, i) => ({ l: perDay[i].l, t: dpl(d), v: base.filter(o => o.dataPrzyjecia === d).length, hi: d === t })), ' zl.')}</div>` +
     `<div class="card"><h3>Wartość przyjęć dziennie</h3>${barsV(perDay, ' zł')}</div>` +
     `<div class="grid"><div class="card"><h3>Wartość wg krawcowej</h3>${barsH(groupSum(inP, o => o.wykonawca, wartosc), ' zł')}</div>` +
     `<div class="card"><h3>Najczęstsze rzeczy (sztuki)</h3>${barsH(groupSum(inP, o => o.rzecz || (o.zlecenie === 'SKRÓCONE' ? 'SKRÓCONE' : ''), o => n0(o.ilosc)).slice(0, 6), '')}</div></div>` +
@@ -1132,7 +1449,7 @@ $('r10').addEventListener('click', async e => {
 });
 
 /* ---------- Start ---------- */
-$('dataPrzyjecia').value = today();
+$('dataPrzyjecia').value = today(); autoOdb();
 const pp = store.get('pk.punkt', 'SADYBA'), pe = document.querySelector(`input[name=punkt][value="${pp}"]`); if (pe) pe.checked = true;
 const tt = store.get('pk.tryb', 'PEŁNE'), te = document.querySelector(`input[name=tryb][value="${tt}"]`); if (te) te.checked = true;
 showTab(location.hash.slice(1) || 's1');
