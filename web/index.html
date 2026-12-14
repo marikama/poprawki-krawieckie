@@ -343,6 +343,12 @@ body.skr .sk-hide{display:none!important}
   <button id="conn" class="pill" type="button" title="Odśwież dane">łączenie…</button>
   <div class="sect" id="secT" aria-live="polite"></div>
 </header>
+<div id="nojs" class="card" style="border-color:#e3a6a1">
+  <h3>Aplikacja się nie uruchomiła</h3>
+  <p>Ten plik trzeba otworzyć w przeglądarce (Chrome, Safari, Edge, Firefox). Podgląd pliku w poczcie, WhatsAppie albo w aplikacji Pliki nie uruchamia programu i pokazuje pustą stronę.</p>
+  <p class="hint">Telefon: pobierz plik i wybierz „Otwórz w…” → przeglądarka. Komputer: zapisz plik i kliknij go dwukrotnie.</p>
+  <p class="hint" id="nojsErr"></p>
+</div>
 <nav class="tabs" role="tablist" aria-label="Sekcje" id="tabs"></nav>
 
 <!-- ============ 1. PRZYJĘCIE ZLECENIA ============ -->
@@ -552,8 +558,12 @@ body.skr .sk-hide{display:none!important}
 <div id="printArea"></div>
 
 <script>
+window.onerror = function (m) { var e = document.getElementById('nojs'), t = document.getElementById('nojsErr'); if (e) { e.style.display = 'block'; e.hidden = false; e.querySelector('h3').textContent = 'Wystąpił błąd aplikacji'; if (t) t.textContent = 'Szczegóły: ' + m + '. Spróbuj odświeżyć stronę albo otworzyć ją w innej przeglądarce.'; } };
+</script>
+<script>
 {
 'use strict';
+document.getElementById('nojs').hidden = true;
 const $ = id => document.getElementById(id);
 
 const SEKCJE = [['s1','1','Przyjęcie zlecenia'],['s2','2','Realizacja'],['s3','3','Wydania'],['s4','4','Kalendarz'],['s5','5','Lista'],
@@ -592,9 +602,11 @@ const txt = x => String(r2(x)).replace('.', ',');
 const fold = s => String(s || '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/Ł/g, 'L').trim();
 const dpl = iso => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : (iso || ''); };
 const newId = () => { const a = new Uint8Array(32); crypto.getRandomValues(a); return 'i_' + Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); };
+/* Pamięć przeglądarki; gdy jest zablokowana (tryb prywatny, plik lokalny), dane trzymamy w pamięci do zamknięcia strony. */
+const MEM = {};
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { let v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v == null && k in MEM) v = MEM[k]; try { return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { const j = JSON.stringify(v); MEM[k] = j; try { localStorage.setItem(k, j); } catch (e) {} }
 };
 const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(l)}</option>`;
 let toastT;
