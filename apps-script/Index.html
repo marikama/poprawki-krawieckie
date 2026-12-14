@@ -523,6 +523,11 @@ body.skr .sk-hide{display:none!important}
 
 <!-- ============ 9. ADMIN ============ -->
 <section id="s9" role="tabpanel" hidden>
+<div class="card" id="demoCard" hidden>
+  <h3>Wersja demonstracyjna</h3>
+  <p class="hint">Dane są zapisywane tylko w tej przeglądarce. Przycisk poniżej usuwa wszystkie zmiany i przywraca dane przykładowe.</p>
+  <div class="bar"><button class="btn dan" type="button" id="demoReset">Przywróć dane przykładowe</button></div>
+</div>
 <div class="card">
   <h3>9.1 Kopia zapasowa</h3>
   <p class="hint">Przywrócenie nadpisuje wszystkie bieżące dane zawartością kopii.</p>
@@ -745,7 +750,8 @@ const demo = (() => {
     restore(createdAt) {
       const k = store.get('pk.kopie', []).find(x => x.createdAt === createdAt); if (!k) return Promise.reject(new Error('Brak kopii'));
       return put({ dane: { rzeczy: k.rzeczy, uslugi: k.uslugi, formy: k.formy, pracownicy: k.pracownicy, kalendarz: (k.kalendarz || {}).entries || [] }, zlecenia: k.orders });
-    }
+    },
+    reset() { ['pk.dane', 'pk.zlecenia', 'pk.kopie'].forEach(k => { delete MEM[k]; try { localStorage.removeItem(k); } catch (e) {} }); return put(st()); }
   };
 })();
 const api = IS_GAS ? {
@@ -838,8 +844,8 @@ function showTab(id) {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === id)));
   SEKCJE.forEach(([s]) => $(s).hidden = s !== id);
   renderTab();
-  const b = document.querySelector(`#tabs [data-t="${id}"]`); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  try { if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (e) {}
+  const b = document.querySelector(`#tabs [data-t="${id}"]`), tb = $('tabs'); if (b && tb) tb.scrollLeft = b.offsetLeft - (tb.clientWidth - b.offsetWidth) / 2;
+  try { if (location.hash !== '#/' + id) history.replaceState(null, '', '#/' + id); } catch (e) {}
 }
 function renderTab() {
   if (!DANE) return;
@@ -851,7 +857,9 @@ $('tabs').addEventListener('keydown', e => {
   const bs = [...document.querySelectorAll('#tabs button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
   const nb = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; nb.focus(); showTab(nb.dataset.t);
 });
-window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+/* '#/s1', nie '#s1': adres z '#s1' przewija stronę do sekcji po załadowaniu */
+const hashTab = () => { const h = location.hash.replace(/^#\/?/, ''); return SEKCJE.some(s => s[0] === h) ? h : 's1'; };
+window.addEventListener('hashchange', () => showTab(hashTab()));
 
 /* =================== 1. PRZYJĘCIE ZLECENIA =================== */
 const F = id => $(id).value;
@@ -1370,6 +1378,11 @@ function renderAdmin() {
     `<button type="button" class="btn sm odb" data-edit>Edytuj</button><button type="button" class="btn sm dan kw" data-del>Usuń</button></div>`).join('') || '<div class="empty">Brak zleceń.</div>';
 }
 $('bk').addEventListener('click', () => run(api.backup(), '✓ Utworzono kopię zapasową'));
+$('demoCard').hidden = !!IS_GAS;
+$('demoReset').addEventListener('click', async () => {
+  if (await confirmDlg('Przywrócić dane przykładowe?', 'Wszystkie zlecenia i zmiany wprowadzone w tej przeglądarce zostaną usunięte.', 'Przywróć', 'dan'))
+    run(demo.reset(), '✓ Przywrócono dane przykładowe');
+});
 $('r9k').addEventListener('click', async e => {
   const b = e.target.closest('[data-restore]'); if (!b) return;
   if (await confirmDlg('Przywrócić kopię?', 'Wszystkie bieżące dane zostaną nadpisane zawartością kopii z ' + new Date(b.dataset.restore).toLocaleString('pl-PL') + '. Tego nie da się cofnąć (chyba że najpierw utworzysz nową kopię).', 'Przywróć', 'dan'))
@@ -1452,7 +1465,7 @@ $('r10').addEventListener('click', async e => {
 $('dataPrzyjecia').value = today(); autoOdb();
 const pp = store.get('pk.punkt', 'SADYBA'), pe = document.querySelector(`input[name=punkt][value="${pp}"]`); if (pe) pe.checked = true;
 const tt = store.get('pk.tryb', 'PEŁNE'), te = document.querySelector(`input[name=tryb][value="${tt}"]`); if (te) te.checked = true;
-showTab(location.hash.slice(1) || 's1');
+showTab(hashTab());
 load();
 }
 </script>

@@ -11,6 +11,12 @@ built from the Polish specification *Specyfikacja Program Poprawki Krawieckie* (
   The Sheet stays fully editable by hand; the app re-reads it on every load or when you tap the status pill.
 - **Preview mode:** opened outside Apps Script (e.g. as a claude.ai artifact) the same page keeps data in the browser.
 
+## Client demo link (GitHub Pages)
+`.github/workflows/pages.yml` publishes `web/index.html` to GitHub Pages on every push to `main`
+(https://marikama.github.io/poprawki-krawieckie/). It is the preview mode: sample orders, data kept only in the
+visitor's browser, no Google account. **ADMIN → Przywróć dane przykładowe** wipes the visitor's changes.
+One-time setup: **Settings → Pages → Source: GitHub Actions**. On a free GitHub plan the repository must be public.
+
 ## Deploy (once)
 1. Open the Google Sheet → **Rozszerzenia → Apps Script** (Extensions → Apps Script).
 2. Replace `Code.gs` with `apps-script/Code.gs`. Add an HTML file named `Index` with `apps-script/Index.html`.
