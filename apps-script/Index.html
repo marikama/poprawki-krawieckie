@@ -273,6 +273,42 @@ li.cx .d,li.cx .k,.ord.cx .kw{color:var(--cx)}
 .ord.tap:hover{background:var(--field)}
 .oa{display:grid;gap:8px}
 .oa .btn{min-height:48px;text-align:left}
+/* Ikony rzeczy i karta zlecenia do szybkiego czytania */
+.rzi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:hsl(var(--h,150) 55% 93%);color:hsl(var(--h,150) 45% 30%)}
+.rzi svg{width:26px;height:26px}
+.rzi.sm{width:30px;height:30px;border-radius:8px}.rzi.sm svg{width:19px;height:19px}
+.chip .rzi{width:28px;height:28px;border-radius:8px;background:transparent;color:inherit}.chip .rzi svg{width:22px;height:22px}
+.chip.wi{display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left;padding-left:8px}
+.chip.wi[aria-pressed=true] .rzi{color:#fff}
+.jh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.jr{font-weight:700;font-size:16px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em}
+.ju{font-size:14px;color:var(--muted);line-height:1.3}
+.ju b{color:var(--ink)}
+.jk{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.jk b{font-size:21px;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jk .tag{margin:0}
+.jm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.jmt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job .jm .nr{font-size:14px;font-weight:700;color:var(--ink);line-height:1.2}
+.jm .ico{min-height:36px;min-width:44px;font-size:16px}
+.job .uw{font-size:14px;color:var(--ink);background:var(--warn-soft);border-radius:8px;padding:4px 8px}
+.odbp{position:relative;display:flex;align-items:center;gap:8px;border-radius:10px;background:var(--chip);padding:6px 10px;min-height:46px;text-align:left}
+.odbp svg{width:22px;height:22px;flex:none;color:var(--accent)}
+.odbp b{display:block;font-size:15px;line-height:1.15;white-space:nowrap}
+.odbp small{display:block;font-size:12px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.odbp.o-late svg,.odbp.o-late small{color:var(--err)}.odbp.o-today small{color:var(--warn);font-weight:600}
+.odbp input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer}
+.odbp.ed{border:1.5px dashed #b7c2bb}
+.ord .odbp{grid-row:1/3;grid-column:2;min-height:40px;padding:4px 8px}
+.ord.li2{grid-template-columns:auto minmax(0,1fr) auto auto}
+.ord.li2 .rzi{grid-row:1/3;grid-column:1}
+.ord.li2 .t,.ord.li2 .s{grid-column:2}
+.ord.li2 .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord.li2 .u2{font-weight:400;color:var(--muted)}
+.ord.li2 .s .nr{color:var(--ink)}
+.ord.li2 .odbp{grid-column:3}.ord.li2 .kw{grid-column:4}
+ul.list .rzi.sm{margin-right:-2px}
+ul.list.wi li{grid-template-columns:auto auto minmax(0,1fr) auto auto}
 [hidden]{display:none!important}
 body.skr .sk-hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -360,7 +396,7 @@ body.skr .sk-hide{display:none!important}
   <h2 id="todayHead">Przyjęte dziś</h2>
   <div id="todaySw"></div>
   <div class="sum" id="todaySum"></div>
-  <ul class="list" id="todayList"></ul>
+  <ul class="list wi" id="todayList"></ul>
 </div>
 </div>
 </section>
@@ -602,6 +638,38 @@ function odbClass(o) {
   if (!o.dataOdbioru) return '';
   return o.dataOdbioru < today() ? 'o-late' : o.dataOdbioru === today() ? 'o-today' : '';
 }
+/* Ikony rzeczy (rysowane w kodzie, bez internetu). Dopasowanie po nazwie, więc nowe rzeczy dostają ikonę wieszaka. */
+const RZ_IC = [
+  [/SPODN/, 210, '<path d="M7 3h10l1.2 18h-4.4L12 10l-1.8 11H5.8z"/><path d="M7 6.5h10"/>'],
+  [/SPODNIC/, 330, '<path d="M8 4h8l3.5 16h-15z"/><path d="M8 7.5h8M11 12l-1 8M13 12l1 8"/>'],
+  [/MARYNAR|ZAKIET/, 230, '<path d="M9 3L4 6v15h16V6l-5-3"/><path d="M9 3l3 8 3-8M12 11v10M6.5 15h2.5"/>'],
+  [/KOSZUL|T-SHIRT|BLUZK/, 195, '<path d="M9 3L4 6l2 4 2-1v12h8V9l2 1 2-4-5-3"/><path d="M9 3l3 3 3-3M12 6v15"/>'],
+  [/SUKIENK/, 290, '<path d="M9.5 3h5L14 8l5 13H5l5-13z"/><path d="M10 8h4"/>'],
+  [/PLASZCZ|KURTK/, 35, '<path d="M9 3L5 5 4 21h6V9M15 3l4 2 1 16h-6V9"/><path d="M9 3l3 4 3-4M12 7v14M6 15h2.5M15.5 15H18"/>'],
+  [/ZASLON|FIRAN/, 170, '<path d="M3 4h18M6 4v16M18 4v16M6 6c2 5 2 9 0 14M18 6c-2 5-2 9 0 14"/>']
+];
+const IC_HANGER = '<path d="M12 8V7a2 2 0 1 0-2-2"/><path d="M12 8l-9 8h18z"/>';
+const IC_CUT = '<path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/>';
+const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+function rzIcon(rzecz, cls) {
+  const f = fold(rzecz), hit = f ? RZ_IC.filter(x => x[0].test(f)).pop() : null;   // ostatnie trafienie: SPODNICA przed SPODNIE
+  const [h, d] = hit ? [hit[1], hit[2]] : f ? [150, IC_HANGER] : [100, IC_CUT];
+  return `<span class="rzi${cls ? ' ' + cls : ''}" style="--h:${h}">${svgI(d)}</span>`;
+}
+const IC_CAL = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>';
+/** Data odbioru do szybkiego czytania: „śr 16.12” + „za 2 dni / dziś / po terminie”. */
+function odbTxt(o) {
+  if (o.wydane === 'tak') return ['wydano', dpl(o.dataWydania).slice(0, 5)];
+  if (!o.dataOdbioru) return ['brak daty', 'ustaw termin'];
+  const d = new Date(o.dataOdbioru + 'T12:00'), n = Math.round((d - new Date(today() + 'T12:00')) / 864e5);
+  const rel = n === 0 ? 'dziś' : n === 1 ? 'jutro' : n === -1 ? 'po terminie (wczoraj)' : n < 0 ? 'po terminie ' + -n + ' dni' : 'za ' + n + ' dni';
+  return [DN[d.getDay()] + ' ' + dpl(o.dataOdbioru).slice(0, 5) + (o.dataOdbioru.slice(0, 4) !== today().slice(0, 4) ? '.' + o.dataOdbioru.slice(2, 4) : ''), rel];
+}
+function odbPill(o, edit) {
+  const [a, b] = odbTxt(o);
+  return `<span class="odbp ${odbClass(o)}${edit ? ' ed' : ''}">${svgI(IC_CAL)}<span><b>${esc(a)}</b><small>${esc(b)}</small></span>` +
+    (edit ? `<input type="date" data-odb value="${esc(o.dataOdbioru)}" aria-label="Zmień datę odbioru ${esc(o.numer)}">` : '') + '</span>';
+}
 const searchHit = (o, q) => { if (!q) return true; const dq = /^[\d\s+-]+$/.test(q) ? q.replace(/\D/g, '') : '';
   return [o.numer, o.rzecz, o.usluga, o.telefon, o.klient].some(v => fold(v).includes(q)) || (dq.length >= 3 && String(o.telefon || '').replace(/\D/g, '').includes(dq)); };
 const kwHit = (o, kw) => !kw || fold(o.wykonawca) === kw;
@@ -753,8 +821,8 @@ function fillSelects() {
 }
 /** Przyciski zamiast list: Rzecz i Forma opłaty (ukryte <select> trzymają wartość). Krawcowa to zwykła lista rozwijana. */
 function renderChips() {
-  const ch = (sel, cls) => [...$(sel).options].filter(o => o.value).map(o => `<button type="button" class="chip${cls || ''}" data-v="${esc(o.value)}" aria-pressed="${o.value === $(sel).value}">${esc(o.textContent)}</button>`).join('');
-  $('rzeczChips').innerHTML = ch('rzecz'); $('formaChips').innerHTML = ch('formaOplaty');
+  const ch = (sel, ic) => [...$(sel).options].filter(o => o.value).map(o => `<button type="button" class="chip${ic ? ' wi' : ''}" data-v="${esc(o.value)}" aria-pressed="${o.value === $(sel).value}">${ic ? rzIcon(o.value) : ''}<span>${esc(o.textContent)}</span></button>`).join('');
+  $('rzeczChips').innerHTML = ch('rzecz', true); $('formaChips').innerHTML = ch('formaOplaty');
 }
 function syncChips() {
   [['rzeczChips', 'rzecz'], ['formaChips', 'formaOplaty']].forEach(([c, s]) =>
@@ -916,7 +984,7 @@ function renderToday() {
   $('todaySw').innerHTML = swBox(list, swName() + ' – dziś');
   $('todaySum').outerHTML = sumHtml(kwoty(list)).replace('class="sum"', 'class="sum" id="todaySum"');
   $('todayList').innerHTML = all.length ? all.slice().reverse().map(o =>
-    `<li class="${anul(o) ? 'cx' : ''}"><span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga].filter(Boolean).join(' · ') || o.zlecenie)} · ${esc(o.ilosc)} szt. · ${esc(o.wykonawca || '—')} · ${esc(dpl(o.dataOdbioru) || '—')}${anul(o) ? '<span class="tag cx">ANULOWANE</span>' : oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(doZaplaty(o))}</span><button type="button" class="ico" data-act="${esc(o.id)}" aria-label="Działania: ${esc(o.numer)}">⋯</button></li>`).join('')
+    `<li class="${anul(o) ? 'cx' : ''}">${rzIcon(o.rzecz, 'sm')}<span class="nr">${esc(o.numer)}</span><span class="d">${esc([o.rzecz, o.usluga].filter(Boolean).join(' · ') || o.zlecenie)} · ${esc(o.ilosc)} szt. · ${esc(o.wykonawca || '—')} · ${esc(dpl(o.dataOdbioru) || '—')}${anul(o) ? '<span class="tag cx">ANULOWANE</span>' : oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</span><span class="k">${fmt(doZaplaty(o))}</span><button type="button" class="ico" data-act="${esc(o.id)}" aria-label="Działania: ${esc(o.numer)}">⋯</button></li>`).join('')
     : '<li class="empty">Dziś nie przyjęto jeszcze zleceń.</li>';
 }
 $('lastSaved').addEventListener('click', e => {
@@ -992,15 +1060,19 @@ $('drukuj').addEventListener('click', () => {
 });
 
 /* =================== 2. REALIZACJA =================== */
+/** Karta zlecenia: najpierw Rzecz (z ikoną) i kwota, pod spodem usługa i ilość, potem numer, punkt, krawcowa. */
 function jobRows(o) {
-  return `<div class="r"><span class="nr">${esc(o.numer)}</span><span>${esc(o.punkt)}</span><span>${esc(dpl(o.dataPrzyjecia))}</span></div>` +
-    `<div class="r"><span class="rz">${esc(o.rzecz || '—')}</span><span>${esc(o.usluga || '—')}</span><span>${esc(o.ilosc)}</span><span>${esc(o.wykonawca || '—')}</span><span class="pay">${fmt(doZaplaty(o))} zł</span>${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</div>` +
-    `<div class="uw">${esc(o.uwaga || 'Brak uwag')}</div>`;
+  const n = parseInt(o.ilosc, 10) || 1;
+  return `<div class="jh">${rzIcon(o.rzecz)}<div><div class="jr">${esc(o.rzecz || (o.zlecenie === 'SKRÓCONE' ? 'Zlecenie skrócone' : '—'))}</div>` +
+      `<div class="ju">${esc(o.usluga || '—')}${n > 1 ? ` · <b>${n} szt.</b>` : ''}</div></div>` +
+      `<div class="jk"><b>${fmt(doZaplaty(o))} zł</b>${oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}</div></div>` +
+    `<div class="jm"><span class="jmt"><span class="nr">${esc(o.numer)}</span> · ${esc(o.wykonawca || 'bez krawcowej')} · ${esc(o.punkt)} · przyjęto ${esc(dpl(o.dataPrzyjecia).slice(0, 5))}</span>` +
+      `<button type="button" class="ico" data-more aria-label="Więcej: numer, anuluj ${esc(o.numer)}">⋯</button></div>` +
+    (o.uwaga ? `<div class="uw">Uwagi: ${esc(o.uwaga)}</div>` : '');
 }
 function renderRealizacja() {
   const kw = fold(F('f2')), list = ZL.filter(o => aktywne(o) && o.wykonane !== 'tak' && kwHit(o, kw)).sort((a, b) => (a.dataOdbioru || '9').localeCompare(b.dataOdbioru || '9') || byNr(a, b));
-  $('r2').innerHTML = list.length ? list.map(o => `<div class="job" data-id="${esc(o.id)}"><div>${jobRows(o)}<button type="button" class="btn sm" data-more style="margin-top:6px">⋯ Numer / anuluj</button></div><div class="acts">` +
-    `<label class="${odbClass(o)}">Odbiór<input type="date" data-odb value="${esc(o.dataOdbioru)}" aria-label="Data odbioru ${esc(o.numer)}"></label>` +
+  $('r2').innerHTML = list.length ? list.map(o => `<div class="job" data-id="${esc(o.id)}"><div style="display:grid;gap:8px">${jobRows(o)}</div><div class="acts">` + odbPill(o, true) +
     `<button type="button" class="btn gr" data-uw>Edytuj uwagi</button><button type="button" class="btn gr" data-done>Oznacz jako zrealizowane</button></div></div>`).join('')
     : '<div class="empty">Brak zleceń w realizacji.</div>';
 }
@@ -1027,8 +1099,8 @@ function renderWydania() {
   const formy = DANE.formy.filter(f => fold(f.nazwa) !== 'NIEOPLACONE');
   $('r3').innerHTML = list.length ? list.map(o => {
     const paid = oplacone(o), out = o.wydane === 'tak';
-    return `<div class="job" data-id="${esc(o.id)}"><div>${jobRows(o).replace('<span class="tag">NIEOPŁACONE</span>', '')}` +
-      `<div class="r" style="margin-top:4px"><span>${paid ? '<span class="tag ok">Opłacone</span>' : '<span class="tag">NIEOPŁACONE</span>'}</span>${out ? `<span>Wydano ${esc(dpl(o.dataWydania))}</span>` : `<span class="odb ${odbClass(o)}" style="display:inline-block">Odbiór ${esc(dpl(o.dataOdbioru) || '—')}</span>`}</div>` +
+    return `<div class="job" data-id="${esc(o.id)}"><div style="display:grid;gap:8px">${jobRows(o).replace('<span class="tag">NIEOPŁACONE</span>', paid ? '<span class="tag ok">Opłacone</span>' : '<span class="tag">NIEOPŁACONE</span>')}` +
+      `<div style="max-width:16em">${odbPill(o, false)}</div>` +
       (paid ? '' : `<div class="paybox" style="margin-top:6px"><span style="font-size:14px;font-weight:600">Klient płaci ${fmt(doZaplaty(o))} zł – wybierz formę:</span><div class="paychips" role="group" aria-label="Forma opłaty ${esc(o.numer)}">${formy.map(f => `<button type="button" class="chip" data-pay="${esc(f.nazwa)}">${esc(f.nazwa)}</button>`).join('')}</div></div>`) +
       `</div><div class="acts">` +
       (out ? `<button type="button" class="btn" data-unout ${paid ? '' : 'disabled'}>Odznacz jako wydane</button>` : `<button type="button" class="btn pri" data-out ${paid ? '' : 'disabled'} title="${paid ? '' : 'Najpierw zapisz płatność'}">Oznacz jako wydane</button>`) +
@@ -1043,6 +1115,7 @@ $('r3').addEventListener('click', async e => {
   if (e.target.closest('[data-out]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'tak', dataWydania: t }), '✓ ' + o.numer + ' wydane');
   if (e.target.closest('[data-unout]') && oplacone(o)) run(api.updateOrder(o.id, { wydane: 'nie', dataWydania: '' }), 'Cofnięto wydanie ' + o.numer);
   if (e.target.closest('[data-print]')) printOrder(o);
+  if (e.target.closest('[data-more]')) orderActions(o);
   if (e.target.closest('[data-rekl]') && await confirmDlg('Reklamacja', `Zlecenie ${o.numer} wróci do Realizacji, a do Uwag zostanie dopisane „REKLAMACJA”.`, 'Reklamacja', 'dan'))
     run(api.updateOrder(o.id, { wykonane: 'nie', wydane: 'nie', dataWykonania: '', dataWydania: '', uwaga: (o.uwaga ? o.uwaga + ' ' : '') + 'REKLAMACJA' }), o.numer + ' wróciło do Realizacji');
 });
@@ -1068,9 +1141,10 @@ function renderLista() {
   const rows = ZL.filter(o => ST[status(o)] && kwHit(o, kw) && searchHit(o, q))
     .sort((a, b) => (b.dataPrzyjecia || '').localeCompare(a.dataPrzyjecia || '') || byNr(b, a));
   $('r5').innerHTML = rows.length ? rows.map(o =>
-    `<div class="ord tap${anul(o) ? ' cx' : ''}" data-id="${esc(o.id)}" role="button" tabindex="0" aria-label="Działania: ${esc(o.numer)}"><div class="t"><span class="stt" style="background:${STC[status(o)]}" aria-hidden="true"></span>${esc(o.numer)} <span style="font-weight:400;color:var(--muted)">· ${esc(o.punkt)} · ${esc(dpl(o.dataPrzyjecia))}</span></div>` +
-    `<div class="s">${esc([o.rzecz, o.usluga, o.ilosc, o.wykonawca || '—'].filter(Boolean).join(' · '))}${anul(o) ? '<span class="tag cx">ANULOWANE</span>' : oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}${o.uwaga ? ' · ' + esc(o.uwaga) : ''}</div>` +
-    `<div class="odb ${odbClass(o)}"><small>Odbiór</small>${esc(dpl(o.dataOdbioru) || '—')}</div><div class="kw">${fmt(doZaplaty(o))}</div></div>`).join('')
+    `<div class="ord tap li2${anul(o) ? ' cx' : ''}" data-id="${esc(o.id)}" role="button" tabindex="0" aria-label="Działania: ${esc(o.numer)}">${rzIcon(o.rzecz, 'sm')}` +
+    `<div class="t"><span class="stt" style="background:${STC[status(o)]}" aria-hidden="true"></span>${esc(o.rzecz || 'SKRÓCONE')}<span class="u2"> · ${esc(o.usluga || '')}${(parseInt(o.ilosc, 10) || 1) > 1 ? ' · ' + esc(o.ilosc) + ' szt.' : ''}</span></div>` +
+    `<div class="s"><b class="nr">${esc(o.numer)}</b> · ${esc(o.wykonawca || '—')} · ${esc(o.punkt)}${anul(o) ? '<span class="tag cx">ANULOWANE</span>' : oplacone(o) ? '' : '<span class="tag">NIEOPŁACONE</span>'}${o.uwaga ? ' · ' + esc(o.uwaga) : ''}</div>` +
+    odbPill(o, false) + `<div class="kw">${fmt(doZaplaty(o))}</div></div>`).join('')
     : '<div class="empty">Brak zleceń dla wybranych filtrów.</div>';
 }
 document.querySelector('#s5 .st').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST[b.dataset.s] = !ST[b.dataset.s]; b.setAttribute('aria-pressed', String(ST[b.dataset.s])); renderLista(); });
