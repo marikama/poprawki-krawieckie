@@ -17,6 +17,9 @@ built from the Polish specification *Specyfikacja Program Poprawki Krawieckie* (
 visitor's browser, no Google account. **ADMIN → Przywróć dane przykładowe** wipes the visitor's changes.
 One-time setup: **Settings → Pages → Source: GitHub Actions**. On a free GitHub plan the repository must be public.
 
+**Test version:** `web/test/index.html` is published at https://marikama.github.io/poprawki-krawieckie/test/ .
+It holds changes awaiting approval and keeps its data under separate browser keys (`pktest.*`), so it never touches the client demo.
+
 ## Deploy (once)
 1. Open the Google Sheet → **Rozszerzenia → Apps Script** (Extensions → Apps Script).
 2. Replace `Code.gs` with `apps-script/Code.gs`. Add an HTML file named `Index` with `apps-script/Index.html`.

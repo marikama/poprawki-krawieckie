@@ -1,6 +1,7 @@
 name: Publish demo to GitHub Pages
 # Publishes the browser-only demo (web/index.html: sample data kept in the
 # visitor's browser, no Google account needed) on every push to main.
+# web/test/index.html is the test version, served at /test/ with its own browser data.
 on:
   push:
     branches: [main]
@@ -24,7 +25,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site
-          cp web/index.html _site/index.html
+          cp -r web/. _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
